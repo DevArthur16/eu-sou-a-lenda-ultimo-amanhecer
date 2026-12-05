@@ -1,22 +1,12 @@
-name: Importar histórico e sincronizar planejamento
+name: Manutenção da autoria e referências
 
 on:
   workflow_dispatch:
     inputs:
-      project_url:
-        description: URL real do GitHub Project (opcional até a configuração)
-        required: false
+      expected_head:
+        description: SHA completo da main conferido antes de executar
+        required: true
         type: string
-      project_ready:
-        description: Project, 37 tarefas e Roadmap já foram conferidos
-        required: true
-        default: false
-        type: boolean
-      pages_ready:
-        description: Deploy do GitHub Pages já foi concluído e verificado
-        required: true
-        default: false
-        type: boolean
 
 permissions:
   contents: write
@@ -27,12 +17,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import:
-    if: github.ref == 'refs/heads/main'
+  maintain:
+    if: github.repository == 'DevArthur16/eu-sou-a-lenda-ultimo-amanhecer' && github.actor == 'DevArthur16' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      EXPECTED_HEAD: ${{ inputs.expected_head }}
+      CONTRIBUTOR_NAME: DevArthur16
+      CONTRIBUTOR_EMAIL: 191905348+DevArthur16@users.noreply.github.com
     steps:
-      - name: Abrir a branch main com histórico completo
+      - name: Abrir main com o histórico completo
         uses: actions/checkout@v6
         with:
           ref: main
@@ -41,161 +35,690 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Importar os commits originais sem reescrever histórico
+          cache: npm
+      - name: Reescrever metadados e atualizar referências
+        id: normalize
         shell: bash
         run: |
           set -euo pipefail
-          bundle_path='ultimo-amanhecer-history.bundle'
-          expected_bundle_sha='ff737f6b2c2aaadce88f086cf6f752fc845117430d7a834b92ce0e9c6936ed3a'
-          original_commit='a41ebe4802b2d1d96670efe7c5dcee8c08e16e84'
-          test -f "$bundle_path"
-          actual_bundle_sha="$(sha256sum "$bundle_path" | cut -d ' ' -f 1)"
-          test "$actual_bundle_sha" = "$expected_bundle_sha"
-          git bundle verify "$bundle_path"
-          git fetch "$bundle_path" refs/heads/main:refs/remotes/original-campaign/main
-          test "$(git rev-parse refs/remotes/original-campaign/main)" = "$original_commit"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git merge-base --is-ancestor "$original_commit" HEAD; then
-            echo 'O histórico original já está presente; importação preservada.'
-          else
-            git merge --no-ff --no-commit --allow-unrelated-histories "$original_commit"
-            if ! git diff --cached --quiet HEAD -- .github/workflows; then
-              git merge --abort
-              echo 'Importação recusada: os workflows devem ser previamente idênticos aos originais.' >&2
-              exit 1
-            fi
-            git commit -m 'chore: importa os oito commits originais preservando autoria e datas'
-            git push origin HEAD:main
+          test "$GITHUB_REPOSITORY" = 'DevArthur16/eu-sou-a-lenda-ultimo-amanhecer'
+          test "$GITHUB_ACTOR" = 'DevArthur16'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$GITHUB_SHA" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          git config user.name "$CONTRIBUTOR_NAME"
+          git config user.email "$CONTRIBUTOR_EMAIL"
+          cat > "$RUNNER_TEMP/rewrite_commits.py" <<'PY_REWRITE'
+          #!/usr/bin/env python3
+          """Rewrite selected Git identity metadata without moving any references.
+
+          Only commit objects are written. A complete old/new mapping is emitted for a
+          separate, explicitly leased publication step. Commit trees, messages, original
+          timestamps, timezone offsets, and parent order are preserved.
+          """
+
+          from __future__ import annotations
+
+          import argparse
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tempfile
+
+
+          TARGET_IDENTITIES = {
+              (b"OpenAI", b"noreply@openai.com"),
+              (
+                  b"github-actions[bot]",
+                  b"41898282+github-actions[bot]@users.noreply.github.com",
+              ),
+          }
+          SIGNATURE_HEADERS = {b"gpgsig", b"gpgsig-sha256", b"mergetag"}
+          IDENTITY_RE = re.compile(
+              rb"^(author|committer) (.*) <([^<>\r\n]*)> (-?\d+) ([+-]\d{4})$"
+          )
+
+
+          def require(condition: bool, message: str) -> None:
+              if not condition:
+                  raise RuntimeError(message)
+
+
+          def git(repo: Path, *args: str, data: bytes | None = None) -> bytes:
+              result = subprocess.run(
+                  ["git", "--no-replace-objects", "-C", str(repo), *args],
+                  input=data,
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE,
+                  check=False,
+              )
+              if result.returncode:
+                  detail = result.stderr.decode("utf-8", errors="replace").strip()
+                  raise RuntimeError(f"git {args[0]} failed ({result.returncode}): {detail}")
+              return result.stdout
+
+
+          def parse_commit(raw: bytes) -> tuple[list[bytes], bytes]:
+              header, separator, message = raw.partition(b"\n\n")
+              require(separator == b"\n\n", "Commit lacks its header/message separator")
+              records: list[bytes] = []
+              for line in header.split(b"\n"):
+                  if line.startswith(b" "):
+                      require(bool(records), "Orphaned commit header continuation")
+                      records[-1] += b"\n" + line
+                  else:
+                      require(b" " in line, "Malformed commit header")
+                      records.append(line)
+              for key in (b"tree", b"author", b"committer"):
+                  require(len(values(records, key)) == 1, f"Expected one {key.decode()} header")
+              return records, message
+
+
+          def key_of(record: bytes) -> bytes:
+              return record.split(b" ", 1)[0]
+
+
+          def values(records: list[bytes], key: bytes) -> list[bytes]:
+              return [record.split(b" ", 1)[1] for record in records if key_of(record) == key]
+
+
+          def identity(record: bytes) -> tuple[bytes, bytes, bytes, bytes, bytes]:
+              match = IDENTITY_RE.fullmatch(record)
+              require(match is not None, "Malformed author/committer identity")
+              assert match is not None
+              return match.groups()
+
+
+          def identity_for(records: list[bytes], key: bytes) -> tuple[bytes, bytes, bytes, bytes, bytes]:
+              return identity(next(record for record in records if key_of(record) == key))
+
+
+          def make_identity(parts: tuple[bytes, bytes, bytes, bytes, bytes],
+                            name: bytes, email: bytes) -> bytes:
+              key, _, _, timestamp, timezone = parts
+              return key + b" " + name + b" <" + email + b"> " + timestamp + b" " + timezone
+
+
+          def rewrite(args: argparse.Namespace) -> dict:
+              repo = Path(args.repo).resolve()
+              name = args.author_name.encode("utf-8")
+              email = args.author_email.encode("utf-8")
+              require(bool(name) and name.strip() == name, "Author name must be nonempty and trimmed")
+              require(not any(char in name for char in (b"\x00", b"\r", b"\n", b"<", b">")),
+                      "Author name contains invalid identity characters")
+              require(bool(email) and not re.search(rb"[\s<>\x00]", email), "Invalid author email")
+              require((name, email) not in TARGET_IDENTITIES, "Replacement identity is a target identity")
+
+              old_head = git(repo, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+              if args.expected_head is not None:
+                  require(args.expected_head == old_head, "HEAD does not match --expected-head; no rewrite performed")
+              refs_before = git(repo, "for-each-ref", "--format=%(refname) %(objectname)")
+              require(git(repo, "rev-parse", "--is-shallow-repository").strip() == b"false",
+                      "A complete, non-shallow repository is required")
+              old_order = git(repo, "rev-list", "--reverse", "--topo-order", old_head).decode("ascii").splitlines()
+              require(bool(old_order), "No commits found")
+
+              mapping: dict[str, str] = {}
+              changed: list[str] = []
+              direct_author_changes = 0
+              direct_committer_changes = 0
+              removed_signature_headers = 0
+
+              for old_sha in old_order:
+                  raw = git(repo, "cat-file", "commit", old_sha)
+                  old_records, message = parse_commit(raw)
+                  new_records: list[bytes] = []
+                  for record in old_records:
+                      key = key_of(record)
+                      if key == b"parent":
+                          old_parent = record.split(b" ", 1)[1].decode("ascii")
+                          require(old_parent in mapping, "Topological order has an unmapped parent")
+                          new_records.append(b"parent " + mapping[old_parent].encode("ascii"))
+                      elif key in (b"author", b"committer"):
+                          parts = identity(record)
+                          if (parts[1], parts[2]) in TARGET_IDENTITIES:
+                              new_records.append(make_identity(parts, name, email))
+                              direct_author_changes += int(key == b"author")
+                              direct_committer_changes += int(key == b"committer")
+                          else:
+                              new_records.append(record)
+                      else:
+                          new_records.append(record)
+
+                  if new_records != old_records:
+                      removed_signature_headers += sum(key_of(record) in SIGNATURE_HEADERS for record in new_records)
+                      new_records = [record for record in new_records if key_of(record) not in SIGNATURE_HEADERS]
+                      new_raw = b"\n".join(new_records) + b"\n\n" + message
+                      new_sha = git(repo, "hash-object", "-t", "commit", "-w", "--stdin", data=new_raw).decode("ascii").strip()
+                      changed.append(old_sha)
+                  else:
+                      new_raw = raw
+                      new_sha = old_sha
+
+                  stored_raw = git(repo, "cat-file", "commit", new_sha)
+                  require(stored_raw == new_raw, "Stored commit bytes differ from generated bytes")
+                  stored_records, stored_message = parse_commit(stored_raw)
+                  require(values(stored_records, b"tree") == values(old_records, b"tree"), "Commit tree changed")
+                  require(stored_message == message, "Commit message changed")
+                  old_parents = values(old_records, b"parent")
+                  expected_parents = [mapping[parent.decode("ascii")].encode("ascii") for parent in old_parents]
+                  require(values(stored_records, b"parent") == expected_parents, "Commit parent order/count changed")
+                  for key in (b"author", b"committer"):
+                      before = identity_for(old_records, key)
+                      after = identity_for(stored_records, key)
+                      expected_identity = (name, email) if (before[1], before[2]) in TARGET_IDENTITIES else before[1:3]
+                      require(after[1:3] == expected_identity, "Unexpected author/committer identity change")
+                      require(after[3:] == before[3:], "Author/committer date or timezone changed")
+                      require(after[1:3] not in TARGET_IDENTITIES, "Target identity remains in new history")
+                  if new_sha == old_sha:
+                      require(stored_raw == raw, "Unchanged commit was not preserved byte for byte")
+                  else:
+                      require(not any(key_of(record) in SIGNATURE_HEADERS for record in stored_records),
+                              "Changed commit retained a signature header")
+                  mapping[old_sha] = new_sha
+
+              new_head = mapping[old_head]
+              new_reachable = set(git(repo, "rev-list", new_head).decode("ascii").splitlines())
+              require(len(set(mapping.values())) == len(mapping), "Rewriting would collapse distinct commits")
+              require(new_reachable == set(mapping.values()), "New reachable graph differs from the mapped graph")
+              require(git(repo, "rev-parse", "HEAD").decode("ascii").strip() == old_head,
+                      "HEAD changed during the operation; do not publish this result")
+              require(git(repo, "for-each-ref", "--format=%(refname) %(objectname)") == refs_before,
+                      "References changed during the operation; do not publish this result")
+              return {
+                  "old_head": old_head,
+                  "new_head": new_head,
+                  "commits": len(mapping),
+                  "direct_author_changes": direct_author_changes,
+                  "direct_committer_changes": direct_committer_changes,
+                  "changed_commit_count": len(changed),
+                  "removed_signature_headers": removed_signature_headers,
+                  "refs_unchanged": True,
+                  "mapping": mapping,
+              }
+
+
+          def main() -> int:
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument("--repo", required=True)
+              parser.add_argument("--author-name", required=True)
+              parser.add_argument("--author-email", required=True)
+              parser.add_argument("--map-out", required=True)
+              parser.add_argument("--expected-head")
+              args = parser.parse_args()
+              try:
+                  result = rewrite(args)
+                  output = Path(args.map_out).resolve()
+                  output.parent.mkdir(parents=True, exist_ok=True)
+                  # Publish the mapping atomically only after every invariant has passed.
+                  descriptor, temporary = tempfile.mkstemp(prefix=output.name + ".", suffix=".tmp", dir=output.parent)
+                  try:
+                      with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+                          json.dump(result, handle, indent=2, ensure_ascii=False)
+                          handle.write("\n")
+                      os.replace(temporary, output)
+                  finally:
+                      if os.path.exists(temporary):
+                          os.unlink(temporary)
+                  print(json.dumps({key: value for key, value in result.items() if key != "mapping"}, sort_keys=True))
+                  return 0
+              except (RuntimeError, OSError, UnicodeError) as error:
+                  print(f"Rewrite refused: {error}", file=sys.stderr)
+                  return 1
+
+
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PY_REWRITE
+          cat > "$RUNNER_TEMP/update_references.py" <<'PY_REFERENCES'
+          #!/usr/bin/env python3
+          """Refresh current project references after an authorized metadata-only rewrite.
+
+          Run only after moving main to the rewritten history. This script does not push,
+          commit, edit workflows, alter game sources, or change Git author configuration.
+          Historical deployment evidence keeps the identifiers actually used by those runs.
+          """
+
+          from __future__ import annotations
+
+          import argparse
+          import csv
+          import io
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+
+
+          FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+          AUTHOR = "DevArthur16"
+          OLD_BUNDLE = "ultimo-amanhecer-history.bundle"
+          MARKER_START = "<!-- history-normalization:start -->"
+          MARKER_END = "<!-- history-normalization:end -->"
+          STATUS_NAMES = {
+              "completed": "Concluída",
+              "in_progress": "Em andamento",
+              "pending": "Pendente",
+              "blocked": "Bloqueada",
+          }
+
+
+          def fail(message: str) -> None:
+              raise ValueError(message)
+
+
+          def git(repo: Path, *args: str) -> str:
+              return subprocess.check_output(
+                  ["git", "-C", str(repo), *args], text=True, stderr=subprocess.PIPE
+              ).strip()
+
+
+          def read_text(repo: Path, name: str) -> str:
+              target = repo / name
+              if target.is_symlink() or not target.is_file():
+                  fail("Arquivo esperado ausente ou simbólico: " + name)
+              return target.read_text(encoding="utf-8")
+
+
+          def replace_section(text: str, heading: str, next_heading: str, body: str) -> str:
+              pattern = re.escape(heading) + r"\n[\s\S]*?(?=" + re.escape(next_heading) + r"\n)"
+              output, count = re.subn(pattern, lambda _: body, text)
+              if count != 1:
+                  fail("Seção única não localizada: " + heading)
+              return output
+
+
+          def append_managed_block(text: str, content: str) -> str:
+              block = MARKER_START + "\n" + content.rstrip() + "\n" + MARKER_END
+              has_start, has_end = MARKER_START in text, MARKER_END in text
+              if has_start != has_end or text.count(MARKER_START) > 1 or text.count(MARKER_END) > 1:
+                  fail("Bloco de normalização incompleto ou duplicado.")
+              if has_start:
+                  pattern = re.escape(MARKER_START) + r"[\s\S]*?" + re.escape(MARKER_END)
+                  return re.sub(pattern, lambda _: block, text)
+              return text.rstrip() + "\n\n" + block + "\n"
+
+
+          def validate_map(repo: Path, payload: dict) -> tuple[str, str, dict[str, str], list[str]]:
+              old_head = payload.get("old_head")
+              new_head = payload.get("new_head")
+              mapping = payload.get("mapping")
+              if not isinstance(mapping, dict) or not mapping:
+                  fail("O campo mapping deve ser um objeto old_SHA -> new_SHA não vazio.")
+              if not isinstance(old_head, str) or not isinstance(new_head, str):
+                  fail("old_head e new_head devem ser strings.")
+              if not FULL_SHA.fullmatch(old_head) or not FULL_SHA.fullmatch(new_head):
+                  fail("Cabeçalhos do mapa não são SHAs completos.")
+              if mapping.get(old_head) != new_head:
+                  fail("new_head não corresponde ao mapeamento de old_head.")
+              for old, new in mapping.items():
+                  if not isinstance(old, str) or not isinstance(new, str):
+                      fail("Cada entrada do mapa deve conter dois SHAs completos.")
+                  if not FULL_SHA.fullmatch(old) or not FULL_SHA.fullmatch(new):
+                      fail("SHA inválido no mapa de commits.")
+              if len(set(mapping.values())) != len(mapping):
+                  fail("Mapa de commits não é um para um.")
+              if len({sha[:7] for sha in mapping}) != len(mapping):
+                  fail("Colisão de prefixos de sete caracteres no histórico anterior.")
+              if len({sha[:7] for sha in mapping.values()}) != len(mapping):
+                  fail("Colisão de prefixos de sete caracteres no histórico novo.")
+
+              ordered = git(repo, "rev-list", "--reverse", "--topo-order", old_head).splitlines()
+              if set(ordered) != set(mapping):
+                  fail("O mapa deve cobrir exatamente todos os commits de old_head.")
+              # Accept an idempotent rerun after a later documentation commit, but never an
+              # unrelated checkout or a main that still points to the old lineage.
+              if subprocess.run(
+                  ["git", "-C", str(repo), "merge-base", "--is-ancestor", new_head, "HEAD"],
+                  stdout=subprocess.DEVNULL,
+                  stderr=subprocess.DEVNULL,
+              ).returncode:
+                  fail("HEAD ainda não contém a versão reescrita.")
+              if git(repo, "rev-parse", "refs/heads/main") != git(repo, "rev-parse", "HEAD"):
+                  fail("refs/heads/main deve apontar para HEAD antes de atualizar os downloads.")
+              for old in ordered:
+                  new = mapping[old]
+                  fields = "%T%x00%aI%x00%cI%x00%P%x00%B"
+                  before = git(repo, "show", "-s", "--format=" + fields, old).split("\0", 4)
+                  after = git(repo, "show", "-s", "--format=" + fields, new).split("\0", 4)
+                  if before[:3] != after[:3] or before[4] != after[4]:
+                      fail("Árvore, datas ou mensagem mudaram na reescrita: " + old[:7])
+                  if " ".join(mapping[parent] for parent in before[3].split()) != after[3]:
+                      fail("Topologia de pais alterada inesperadamente: " + old[:7])
+                  if git(repo, "show", "-s", "--format=%an", new) != AUTHOR:
+                      fail("Autor inesperado no histórico reescrito: " + new[:7])
+              return old_head, new_head, mapping, ordered
+
+
+          def main() -> None:
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument("--repo", required=True, type=Path)
+              parser.add_argument("--map", required=True, type=Path, dest="map_path")
+              args = parser.parse_args()
+              repo = args.repo.resolve()
+              if Path(git(repo, "rev-parse", "--show-toplevel")).resolve() != repo:
+                  fail("--repo deve apontar para a raiz do checkout.")
+              payload = json.loads(args.map_path.read_text(encoding="utf-8"))
+              old_head, new_head, mapping, ordered = validate_map(repo, payload)
+
+              substitutions = dict(mapping)
+              substitutions.update({old[:7]: new[:7] for old, new in mapping.items()})
+              pattern = re.compile(
+                  r"(?<![0-9A-Za-z])(?:"
+                  + "|".join(re.escape(key) for key in sorted(substitutions, key=len, reverse=True))
+                  + r")(?![0-9A-Za-z])"
+              )
+
+              def replace_hashes(text: str) -> str:
+                  return pattern.sub(lambda match: substitutions[match.group(0)], text)
+
+              outputs: dict[str, str] = {}
+              plan = json.loads(replace_hashes(read_text(repo, "docs/tarefas.json")))
+              tasks = plan.get("tasks", [])
+              expected_ids = {"T" + str(i).zfill(2) for i in range(1, 38)}
+              if len(tasks) != 37 or {task.get("id") for task in tasks} != expected_ids:
+                  fail("Plano precisa conter exatamente T01–T37, sem duplicatas.")
+              by_id = {task["id"]: task for task in tasks}
+              if any(task.get("status") not in STATUS_NAMES for task in tasks):
+                  fail("Estado de tarefa desconhecido.")
+              first = mapping[ordered[0]][:7]
+              # There are two roots; use the original game's initial commit when present.
+              first = next((new[:7] for old, new in mapping.items() if old.startswith("6e94497")), first)
+              by_id["T04"]["evidence"] = [
+                  "Commits incrementais de desenvolvimento disponíveis desde " + first
+                  + "; estrutura, livro/plano, arte, regras, integração, correções e documentação "
+                  + "mantêm conteúdo e datas. A identidade registrada foi normalizada para "
+                  + AUTHOR + " por autorização do proprietário; ver docs/historico.md."
+              ]
+              by_id["T32"]["acceptance"] = [
+                  "Preservar datas, conteúdo e sequência real de desenvolvimento; documentar ajustes de metadados de autoria."
+                  if item == "Preservar autoria e datas reais sem recriar evolução fictícia." else item
+                  for item in by_id["T32"]["acceptance"]
+              ]
+              normalization_evidence = (
+                  "Autoria registrada normalizada para " + AUTHOR
+                  + ", com datas, mensagens e árvores dos commits de desenvolvimento preservadas; "
+                  + "correspondência de identificadores documentada em docs/historico.md."
+              )
+              if normalization_evidence not in by_id["T32"]["evidence"]:
+                  by_id["T32"]["evidence"].append(normalization_evidence)
+              source_commit = plan["publication"]["source_commit"]
+              if source_commit not in mapping.values():
+                  fail("source_commit do plano não corresponde a um commit do mapa.")
+              by_id["T33"]["evidence"] = [
+                  (
+                      "Histórico de desenvolvimento disponível até " + source_commit
+                      + ". A importação inicial usou push normal; a normalização posterior da autoria "
+                      + "para " + AUTHOR + " foi autorizada pelo proprietário e alterou os identificadores. "
+                      + "Consulte docs/historico.md."
+                  ) if item.startswith("Histórico original importado e verificado até ")
+                  or item.startswith("Histórico de desenvolvimento disponível até ") else item
+                  for item in by_id["T33"]["evidence"]
+              ]
+              outputs["docs/tarefas.json"] = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+
+              issues = json.loads(replace_hashes(read_text(repo, "docs/github-issues.json")))
+              if len(issues.get("issues", [])) != 37:
+                  fail("Registro de issues deve conter 37 itens.")
+              outputs["docs/github-issues.json"] = json.dumps(issues, ensure_ascii=False, indent=2) + "\n"
+
+              csv_buffer = io.StringIO(newline="")
+              writer = csv.writer(csv_buffer, quoting=csv.QUOTE_ALL, lineterminator="\n")
+              writer.writerow(["ID", "Title", "Phase", "Start date", "Target date", "Start time", "End time", "Timezone", "Dependencies", "Status", "Acceptance", "Evidence"])
+              for task in tasks:
+                  writer.writerow([
+                      task["id"], task["title"], task["phase"], task["start_date"], task["target_date"],
+                      task["start_time"], task["end_time"], plan["timezone"],
+                      " | ".join(task["dependencies"]), task["status"],
+                      " | ".join(task["acceptance"]), " | ".join(task["evidence"]),
+                  ])
+              outputs["docs/tarefas.csv"] = "\ufeff" + csv_buffer.getvalue()
+
+              schedule = replace_hashes(read_text(repo, "docs/cronograma.md"))
+              schedule = schedule.replace("O repositório e os commits originais estão publicados.", "O repositório e o histórico de desenvolvimento estão publicados.")
+              schedule = schedule.replace(
+                  "O histórico preserva autores e datas reais.",
+                  "O histórico mantém conteúdo e datas dos commits de desenvolvimento. "
+                  "A autoria registrada foi normalizada para DevArthur16; consulte [o registro técnico](historico.md).",
+              )
+              table = "## Dependências e critérios de aceite\n\n| ID | Entrega | Estado | Dependências | Aceite |\n| --- | --- | --- | --- | --- |\n"
+              table += "\n".join(
+                  "| " + " | ".join([
+                      task["id"], task["title"], STATUS_NAMES[task["status"]],
+                      ", ".join(task["dependencies"]) or "—", " ".join(task["acceptance"]),
+                  ]) + " |" for task in tasks
+              ) + "\n\n"
+              schedule = replace_section(schedule, "## Dependências e critérios de aceite", "## Commits reais conferidos", table)
+              evidence = "## Evidências por tarefa\n\n" + "\n\n".join(
+                  "### " + task["id"] + " — " + task["title"]
+                  + "\n\n**Estado:** " + STATUS_NAMES[task["status"]] + ".\n\n"
+                  + "\n".join("- " + item for item in task["evidence"])
+                  for task in tasks
+              ) + "\n\n"
+              schedule = replace_section(schedule, "## Evidências por tarefa", "## Como registrar o andamento", evidence)
+              outputs["docs/cronograma.md"] = schedule
+
+              readme = replace_hashes(read_text(repo, "README.md"))
+              readme = readme.replace(
+                  "O histórico original foi importado preservando os commits.",
+                  "O histórico de desenvolvimento está publicado. A identidade registrada dos commits foi "
+                  "normalizada para **DevArthur16**, com conteúdo e datas preservados; "
+                  "veja [o registro técnico](docs/historico.md).",
+              )
+              outputs["README.md"] = readme
+
+              # Do not map SHAs here: they identify the objects observed by historical runs.
+              validation = read_text(repo, "docs/validacao.md")
+              validation = validation.replace("## Publicação externa\n", "## Publicação externa — verificação anterior à normalização\n")
+              validation = validation.replace("## Verificação do pacote\n", "## Verificação do pacote — registro anterior à normalização\n")
+              note = (
+                  "## Normalização posterior da autoria\n\n"
+                  "Por autorização do proprietário, a identidade registrada dos commits foi normalizada "
+                  "para **DevArthur16**. A reescrita preservou as árvores de arquivos, mensagens, datas "
+                  "de autoria, datas de gravação e relações entre os commits de desenvolvimento. "
+                  "Os identificadores foram alterados quando necessário. A revisão documental posterior "
+                  "atualiza as referências e os arquivos de distribuição.\n\n"
+                  "Os SHAs e links de execução das seções históricas acima permanecem exatamente ligados "
+                  "às verificações realizadas naquelas versões. Esta manutenção de metadados não é "
+                  "apresentada como uma nova execução dos testes nem como confirmação de um novo deploy. "
+                  "A correspondência entre as versões está em [historico.md](historico.md)."
+              )
+              outputs["docs/validacao.md"] = append_managed_block(validation, note)
+
+              prepare = read_text(repo, "scripts/prepare-public.mjs")
+              old_export = "git('bundle','create',resolve(downloads,'ultimo-amanhecer-history.bundle'),'--all')"
+              new_export = "git('bundle','create',resolve(downloads,'ultimo-amanhecer-history.bundle'),'refs/heads/main','HEAD')"
+              if old_export not in prepare and new_export not in prepare:
+                  fail("Exportação de bundle esperada não localizada.")
+              prepare = prepare.replace(old_export, new_export)
+              old_copy = "'tarefas.csv','validacao.md','publicacao.md'"
+              new_copy = "'tarefas.csv','validacao.md','historico.md','publicacao.md'"
+              if old_copy not in prepare and new_copy not in prepare:
+                  fail("Lista esperada de documentos públicos não localizada.")
+              outputs["scripts/prepare-public.mjs"] = prepare.replace(old_copy, new_copy)
+
+              changed = sum(old != new for old, new in mapping.items())
+              history = (
+                  "# Normalização dos metadados Git\n\n"
+                  "Em 5 de dezembro de 2026, o proprietário autorizou normalizar a identidade registrada "
+                  "dos commits para **DevArthur16**. O ajuste mantém os arquivos, as mensagens, as datas "
+                  "e a topologia de desenvolvimento. Os commits posteriores de manutenção atualizam "
+                  "somente a documentação, as referências e a distribuição.\n\n"
+                  f"A operação reescreveu **{changed} de {len(mapping)} identificadores**, incluindo "
+                  "descendentes cujo vínculo com os pais mudou. As assinaturas vinculadas aos objetos "
+                  "anteriores não são apresentadas como assinaturas dos objetos reescritos.\n\n"
+                  f"- HEAD anterior: `{old_head}`.\n"
+                  f"- HEAD equivalente após a normalização: `{new_head}`.\n\n"
+                  "## Correspondência de commits\n\n"
+                  "| Identificador anterior | Identificador correspondente |\n"
+                  "| --- | --- |\n"
+                  + "\n".join(f"| `{old}` | `{mapping[old]}` |" for old in ordered)
+                  + "\n\n## Evidências e distribuição\n\n"
+                  "As referências correntes do plano foram atualizadas. Os registros de testes e deploys "
+                  "anteriores mantêm os SHAs usados naquelas execuções; não se atribui uma execução antiga "
+                  "a um objeto criado depois. As 37 tarefas, seus números de issue e suas datas planejadas "
+                  "permanecem preservados.\n\n"
+                  "O bundle de distribuição é gerado somente a partir de `refs/heads/main` e `HEAD`, apontando à mesma versão. A cópia "
+                  "utilizada na importação inicial foi retirada da versão corrente, evitando seu uso "
+                  "acidental em futuras importações. Esta revisão não altera as regras, os assets ou os "
+                  "controles do jogo.\n"
+              )
+              outputs["docs/historico.md"] = history
+
+              bundle = repo / OLD_BUNDLE
+              if bundle.is_symlink():
+                  fail("Bundle de importação é um link simbólico inesperado.")
+              for name in outputs:
+                  target = repo / name
+                  if target.is_symlink():
+                      fail("Destino simbólico não permitido: " + name)
+              # All validation and text transformations finish before the first write.
+              changed_files = []
+              for name, content in outputs.items():
+                  target = repo / name
+                  if not target.exists() or target.read_text(encoding="utf-8") != content:
+                      target.write_text(content, encoding="utf-8")
+                      changed_files.append(name)
+              if bundle.exists():
+                  bundle.unlink()
+                  changed_files.append(OLD_BUNDLE + " (removido)")
+              print(json.dumps({"updated": changed_files, "tasks": len(tasks), "rewritten_ids": changed}, ensure_ascii=False))
+
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except (ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+                  print("Atualização de referências recusada: " + str(error), file=sys.stderr)
+                  sys.exit(1)
+          PY_REFERENCES
+          python3 "$RUNNER_TEMP/rewrite_commits.py" --repo . --author-name "$CONTRIBUTOR_NAME" --author-email "$CONTRIBUTOR_EMAIL" --expected-head "$EXPECTED_HEAD" --map-out "$RUNNER_TEMP/commit-map.json"
+          REWRITTEN_HEAD=$(python3 -c 'import json,os; print(json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"commit-map.json")))["new_head"])')
+          if [ "$REWRITTEN_HEAD" != "$EXPECTED_HEAD" ]; then
+            git reset --hard "$REWRITTEN_HEAD"
+            python3 "$RUNNER_TEMP/update_references.py" --repo . --map "$RUNNER_TEMP/commit-map.json"
+            node scripts/render-schedule.mjs
+            git add -A -- README.md docs scripts/prepare-public.mjs public/cronograma.html ultimo-amanhecer-history.bundle
+            git commit -m 'chore: atualiza autoria referencias e distribuicao do historico'
           fi
-          git merge-base --is-ancestor "$original_commit" HEAD
-      - name: Criar ou atualizar as issues e evidências
+          git diff --exit-code "$EXPECTED_HEAD" HEAD -- .github/workflows src tests public/art index.html package.json package-lock.json tsconfig.json vite.config.ts
+          test "$(git log --format='%an' | sort -u)" = "$CONTRIBUTOR_NAME"
+          test "$(git rev-parse refs/heads/main)" = "$(git rev-parse HEAD)"
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Instalar dependências fixadas
+        run: npm ci
+      - name: Validar regras e progressão
+        run: npm test
+      - name: Gerar site e pacotes atualizados
+        run: npm run build
+      - name: Conferir bundle e publicar com proteção de concorrência
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD
+          git bundle verify public/downloads/ultimo-amanhecer-history.bundle
+          git clone --quiet public/downloads/ultimo-amanhecer-history.bundle "$RUNNER_TEMP/history-check"
+          test "$(git -C "$RUNNER_TEMP/history-check" rev-parse HEAD)" = "$(git rev-parse HEAD)"
+          test "$(git -C "$RUNNER_TEMP/history-check" log --format='%an' | sort -u)" = "$CONTRIBUTOR_NAME"
+          git push --force-with-lease="refs/heads/main:$EXPECTED_HEAD" origin HEAD:refs/heads/main
+      - name: Atualizar as referências nas issues existentes
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PUBLISH_PROJECT_URL: ${{ inputs.project_url }}
-          PUBLISH_PROJECT_READY: ${{ inputs.project_ready }}
-          PUBLISH_PAGES_READY: ${{ inputs.pages_ready }}
         run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync, writeFileSync } from 'node:fs';
-          const repo = process.env.GITHUB_REPOSITORY;
-          const expectedRepo = 'DevArthur16/eu-sou-a-lenda-ultimo-amanhecer';
-          if (repo !== expectedRepo) throw new Error('Repositório inesperado.');
-          if (!process.env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN ausente.');
-          const repoURL = 'https://github.com/' + repo;
-          const plan = JSON.parse(readFileSync('docs/tarefas.json', 'utf8'));
-          if (plan.tasks.length !== 37 || new Set(plan.tasks.map(t => t.id)).size !== 37) throw new Error('Plano inválido.');
-          const previous = plan.publication || {};
-          const pagesReady = process.env.PUBLISH_PAGES_READY === 'true' || previous.pages_verified === true;
-          const projectReady = process.env.PUBLISH_PROJECT_READY === 'true' || previous.project_verified === true;
-          const projectURL = (process.env.PUBLISH_PROJECT_URL || previous.project_url || '').trim();
-          if (projectURL) {
-            const parsed = new URL(projectURL);
-            if (parsed.origin !== 'https://github.com' || !/^\/users\/DevArthur16\/projects\/\d+(?:\/views\/\d+)?\/?$/i.test(parsed.pathname) || parsed.search || parsed.hash) throw new Error('URL de Project inválida.');
-          }
-          if (projectReady && !projectURL) throw new Error('Confirmação de Project exige sua URL.');
-          const runURL = repoURL + '/actions/runs/' + process.env.GITHUB_RUN_ID;
-          const importedSHA = 'a41ebe4802b2d1d96670efe7c5dcee8c08e16e84';
-          plan.publication = { ...previous, repository_url: repoURL, source_commit: importedSHA, import_run_url: previous.import_run_url || runURL, project_url: projectURL || null, pages_verified: pagesReady, project_verified: projectReady };
-          if (pagesReady && !previous.pages_verified) plan.publication.pages_confirmation_run = runURL;
-          if (projectReady && !previous.project_verified) plan.publication.project_confirmation_run = runURL;
-          const byTask = new Map(plan.tasks.map(t => [t.id, t]));
-          function setTask(id, complete, evidence) { const t = byTask.get(id); t.status = complete ? 'completed' : 'in_progress'; t.evidence = evidence; }
-          setTask('T33', true, ['Repositório público: ' + repoURL, 'Histórico original importado e verificado até ' + importedSHA + ', preservando os commits; push normal sem force.', 'Execução de importação: ' + plan.publication.import_run_url]);
-          setTask('T34', pagesReady, pagesReady ? ['GitHub Pages publicado e verificado antes da confirmação explícita neste despacho.', 'Registro da confirmação: ' + plan.publication.pages_confirmation_run] : ['Repositório e workflow de Pages preparados; publicação e verificação ainda em andamento.']);
-          setTask('T35', projectReady, projectReady ? ['As 37 tarefas foram organizadas no GitHub Project: ' + projectURL, 'Configuração confirmada antes deste despacho.'] : ['As 37 tarefas estão sendo registradas como issues com critérios, datas e dependências.', projectURL ? 'Project em configuração: ' + projectURL : 'Criação/configuração do Project em andamento.']);
-          setTask('T36', projectReady, projectReady ? ['Roadmap conferido com Start date e Target date: ' + projectURL, 'Detalhamento por horas preservado no Gantt do site.'] : ['Gantt do site pronto; configuração e verificação do Roadmap no GitHub em andamento.']);
-          setTask('T37', pagesReady && projectReady, ['Jogo, código, documentação e histórico preservados no repositório: ' + repoURL, projectURL ? 'Project: ' + projectURL : 'Link do Project ainda em preparação.', pagesReady && projectReady ? 'Pages e Project confirmados; links e instruções de entrega disponíveis.' : 'Entrega dos endereços definitivos em andamento.']);
-          for (const id of ['T22', 'T24']) byTask.get(id).evidence = byTask.get(id).evidence.map(s => s.replace('A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29.', 'HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md.').replace('Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29.', 'Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md.'));
-          plan.notes = plan.notes.map(s => s.includes('autenticação e publicação dependem') ? 'Publicação e Project só são concluídos após confirmação explícita e verificação externa.' : s);
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/sync_issue_references.py" <<'PY_ISSUES'
+          #!/usr/bin/env python3
+          """Synchronize only the existing managed issue bodies from the current task file."""
+          import json
+          import os
+          from pathlib import Path
+          import urllib.request
 
-          async function api(method, path, body) {
-            const response = await fetch('https://api.github.com/repos/' + repo + path, { method, headers: { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-            if (!response.ok) throw new Error('GitHub API ' + response.status + ': ' + method + ' ' + path + '. Não houve repetição automática da mutação.');
-            return response.status === 204 ? null : response.json();
-          }
-          const existing = [];
-          for (let page = 1; ; page++) { const batch = await api('GET', '/issues?state=all&per_page=100&page=' + page); existing.push(...batch.filter(i => !i.pull_request)); if (batch.length < 100) break; }
-          const map = new Map();
-          for (const task of plan.tasks) {
-            const start = '<!-- ultimo-amanhecer:' + task.id + ' -->';
-            const matches = existing.filter(i => (i.body || '').includes(start));
-            if (matches.length > 1) throw new Error('Issues duplicadas para ' + task.id);
-            if (matches.length) map.set(task.id, matches[0]);
-            else if (existing.some(i => i.title === '[' + task.id + '] ' + task.title)) throw new Error('Título existente sem marcador: ' + task.id + '. Revisar antes de importar.');
-          }
-          for (const task of plan.tasks) {
-            const start = '<!-- ultimo-amanhecer:' + task.id + ' -->';
-            const end = '<!-- /ultimo-amanhecer:' + task.id + ' -->';
-            const done = task.status === 'completed';
-            const dependencies = task.dependencies.map(id => map.has(id) ? id + ': #' + map.get(id).number : id);
-            const managed = [start, '## ' + task.id + ' — ' + task.title, '', '## Planejamento', '', '- **Fase:** ' + task.phase, '- **Início planejado:** ' + task.start_date + ' às ' + task.start_time, '- **Término planejado:** ' + task.target_date + ' às ' + task.end_time, '- **Fuso:** America/Manaus (UTC−4)', '- **Estado registrado:** ' + (done ? 'Concluída' : 'Em andamento'), '', 'As horas pertencem à linha-base planejada; não são apontamentos de horas trabalhadas.', '', '## Dependências', '', dependencies.length ? dependencies.map(s => '- ' + s).join('\n') : 'Sem dependências.', '', '## Critérios de aceite', '', ...task.acceptance.map(s => '- [' + (done ? 'x' : ' ') + '] ' + s), '', '## Evidências', '', ...task.evidence.map(s => '- ' + s), '', 'Fonte: `docs/tarefas.json`. Execução registrada separadamente das estimativas.', end].join('\n');
-            let issue = map.get(task.id);
-            let body = managed;
-            if (issue) { const old = issue.body || ''; const a = old.indexOf(start), b = old.indexOf(end, a); if (a < 0 || b < 0) throw new Error('Bloco gerenciado incompleto: ' + task.id); body = old.slice(0, a) + managed + old.slice(b + end.length); }
-            const title = '[' + task.id + '] ' + task.title;
-            if (!issue) { issue = await api('POST', '/issues', { title, body }); map.set(task.id, issue); }
-            const patch = {};
-            if (issue.body !== body) patch.body = body;
-            if (issue.title !== title) patch.title = title;
-            if (done && (issue.state !== 'closed' || issue.state_reason !== 'completed')) { patch.state = 'closed'; patch.state_reason = 'completed'; }
-            if (!done && issue.state !== 'open') { patch.state = 'open'; patch.state_reason = 'reopened'; }
-            if (Object.keys(patch).length) { issue = await api('PATCH', '/issues/' + issue.number, patch); map.set(task.id, issue); }
-            console.log(task.id + ': #' + issue.number + ' ' + issue.state);
-          }
-          const issueRecords = plan.tasks.map(t => { const i = map.get(t.id); return { task_id: t.id, number: i.number, url: i.html_url, node_id: i.node_id, state: i.state, project_status: t.status === 'completed' ? 'Done' : 'In progress', phase: t.phase, start_date: t.start_date, target_date: t.target_date }; });
-          writeFileSync('docs/github-issues.json', JSON.stringify({ repository: repo, source_commit: importedSHA, project_url: projectURL || null, issues: issueRecords }, null, 2) + '\n');
-          writeFileSync('docs/tarefas.json', JSON.stringify(plan, null, 2) + '\n');
-          const csv = value => '"' + String(value).replaceAll('"', '""') + '"';
-          const rows = [['ID','Title','Phase','Start date','Target date','Start time','End time','Timezone','Dependencies','Status','Acceptance','Evidence'], ...plan.tasks.map(t => [t.id,t.title,t.phase,t.start_date,t.target_date,t.start_time,t.end_time,plan.timezone,t.dependencies.join(' | '),t.status,t.acceptance.join(' | '),t.evidence.join(' | ')])];
-          writeFileSync('docs/tarefas.csv', '\uFEFF' + rows.map(row => row.map(csv).join(',')).join('\n') + '\n');
-          const statusNames = { completed: 'Concluída', in_progress: 'Em andamento', pending: 'Pendente', blocked: 'Bloqueada' };
-          let schedule = readFileSync('docs/cronograma.md', 'utf8');
-          const completed = plan.tasks.filter(t => t.status === 'completed').length;
-          const summary = '## Situação documentada da execução\n\n**' + completed + ' de 37 tarefas concluídas.** O repositório e os commits originais estão publicados. Pages: ' + (pagesReady ? 'verificado' : 'em andamento') + '. Project/Roadmap: ' + (projectReady ? 'verificado' : 'em andamento') + '.\n\n[Repositório](' + repoURL + ')' + (projectURL ? ' · [Project/Roadmap](' + projectURL + ')' : '') + '\n\nAs datas e horas das barras são a linha-base planejada, não horas trabalhadas. A confirmação de Pages e Project depende dos campos explícitos do despacho e não é inferida da criação das issues.\n\n';
-          schedule = schedule.replace(/## Situação documentada da execução\n[\s\S]*?(?=## Diagrama de Gantt)/, summary);
-          for (const t of plan.tasks) { const marker = t.status === 'completed' ? 'done, ' : t.status === 'in_progress' ? 'active, ' : ''; schedule = schedule.replace(new RegExp('(:)(?:done, |active, |crit, )?' + t.id.toLowerCase() + ',', 'g'), ':' + marker + t.id.toLowerCase() + ','); }
-          const table = '## Dependências e critérios de aceite\n\n| ID | Entrega | Estado | Dependências | Aceite |\n| --- | --- | --- | --- | --- |\n' + plan.tasks.map(t => '| ' + [t.id,t.title,statusNames[t.status],t.dependencies.join(', ') || '—',t.acceptance.join(' ')].join(' | ') + ' |').join('\n') + '\n\n';
-          schedule = schedule.replace(/## Dependências e critérios de aceite\n[\s\S]*?(?=## Commits)/, table);
-          const evidence = '## Evidências por tarefa\n\n' + plan.tasks.map(t => '### ' + t.id + ' — ' + t.title + '\n\n**Estado:** ' + statusNames[t.status] + '.\n\n' + t.evidence.map(s => '- ' + s).join('\n')).join('\n\n') + '\n\n';
-          schedule = schedule.replace(/## Evidências por tarefa\n[\s\S]*?(?=## Como registrar)/, evidence);
-          schedule = schedule.replace('A publicação depende da autenticação e das permissões do GitHub.', 'O estado da publicação é confirmado separadamente para repositório, Pages e Project.');
-          writeFileSync('docs/cronograma.md', schedule);
-          let readme = readFileSync('README.md', 'utf8');
-          const publication = '## Estado da publicação\n\n[Repositório e commits](' + repoURL + ')' + (projectURL ? ' · [Project/Roadmap](' + projectURL + ')' : '') + '\n\nO histórico original foi importado preservando os commits. **GitHub Pages:** ' + (pagesReady ? 'publicado e verificado' : 'publicação/verificação em andamento') + '. **GitHub Project/Roadmap:** ' + (projectReady ? 'configurado e verificado' : 'configuração/verificação em andamento') + '.\n\nAs 37 tarefas estão registradas em [docs/github-issues.json](docs/github-issues.json), com datas, critérios e evidências nos corpos das issues. O Gantt por horas está em [docs/cronograma.md](docs/cronograma.md) e em `cronograma.html` no site.\n\nO pedido menciona Google Sites e Google Projects, mas fornece links de GitHub Pages e GitHub Projects; a entrega segue os serviços dos links.\n\n';
-          if (!/## Estado da publicação\n[\s\S]*?(?=## Jogar)/.test(readme)) throw new Error('Seção de publicação do README não localizada.');
-          writeFileSync('README.md', readme.replace(/## Estado da publicação\n[\s\S]*?(?=## Jogar)/, publication));
-          let prepare = readFileSync('scripts/prepare-public.mjs', 'utf8');
-          const oldParagraph = 'O jogo e esta documentação estão disponíveis nesta versão de revisão. A criação do repositório no GitHub, o endereço GitHub Pages e o quadro GitHub Projects aguardam a autenticação no navegador. O cronograma registra essas etapas como bloqueadas; elas serão atualizadas após a publicação.';
-          const htmlEscape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-          const publicText = 'Código e histórico disponíveis no <a href="' + htmlEscape(repoURL) + '">repositório GitHub</a>.' + (projectURL ? ' Cronograma remoto: <a href="' + htmlEscape(projectURL) + '">GitHub Project / Roadmap</a>.' : ' O GitHub Project está em configuração.') + ' GitHub Pages: ' + (pagesReady ? 'publicação verificada.' : 'publicação em andamento.') + ' Project/Roadmap: ' + (projectReady ? 'configuração verificada.' : 'verificação em andamento.');
-          const safePublicText = publicText.replaceAll('`', '\\`').replaceAll('${', '\\${');
-          const replacement = '<!-- publication-status:start -->' + safePublicText + '<!-- publication-status:end -->';
-          if (prepare.includes(oldParagraph)) prepare = prepare.replace(oldParagraph, replacement);
-          else if (prepare.includes('<!-- publication-status:start -->')) prepare = prepare.replace(/<!-- publication-status:start -->[\s\S]*?<!-- publication-status:end -->/, () => replacement);
-          else throw new Error('Parágrafo de publicação do site não localizado.');
-          writeFileSync('scripts/prepare-public.mjs', prepare);
-          console.log('Plano sincronizado: ' + completed + '/37 concluídas; Pages=' + pagesReady + '; Project=' + projectReady + '.');
-          NODE
-      - name: Atualizar o Gantt estático e verificar a sintaxe
+          repo = os.environ['GITHUB_REPOSITORY']
+          if repo != 'DevArthur16/eu-sou-a-lenda-ultimo-amanhecer':
+              raise RuntimeError('Unexpected repository')
+          plan = json.loads(Path('docs/tarefas.json').read_text())
+          records = json.loads(Path('docs/github-issues.json').read_text())['issues']
+          if len(plan['tasks']) != 37 or len(records) != 37:
+              raise RuntimeError('Expected the existing 37 tasks and issue records')
+          by_id = {record['task_id']: record for record in records}
+          token = os.environ['GITHUB_TOKEN']
+
+          def api(method, path, body=None):
+              request = urllib.request.Request(
+                  'https://api.github.com/repos/' + repo + path,
+                  data=None if body is None else json.dumps(body, ensure_ascii=False).encode(),
+                  method=method,
+                  headers={'Authorization': 'Bearer ' + token,
+                           'Accept': 'application/vnd.github+json',
+                           'X-GitHub-Api-Version': '2022-11-28',
+                           'Content-Type': 'application/json'},
+              )
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          updates = []
+          for task in plan['tasks']:
+              task_id = task['id']
+              record = by_id[task_id]
+              issue = api('GET', '/issues/' + str(record['number']))
+              if issue.get('pull_request') or issue['node_id'] != record['node_id']:
+                  raise RuntimeError('Issue identity mismatch: ' + task_id)
+              start = '<!-- ultimo-amanhecer:' + task_id + ' -->'
+              end = '<!-- /ultimo-amanhecer:' + task_id + ' -->'
+              old = issue.get('body') or ''
+              if old.count(start) != 1 or old.count(end) != 1:
+                  raise RuntimeError('Managed block is missing or duplicated: ' + task_id)
+              a, b = old.index(start), old.index(end)
+              if b <= a:
+                  raise RuntimeError('Invalid managed block: ' + task_id)
+              done = task['status'] == 'completed'
+              dependencies = [item + ': #' + str(by_id[item]['number']) for item in task['dependencies']]
+              managed = '\n'.join([
+                  start, '## ' + task_id + ' — ' + task['title'], '', '## Planejamento', '',
+                  '- **Fase:** ' + task['phase'],
+                  '- **Início planejado:** ' + task['start_date'] + ' às ' + task['start_time'],
+                  '- **Término planejado:** ' + task['target_date'] + ' às ' + task['end_time'],
+                  '- **Fuso:** America/Manaus (UTC−4)',
+                  '- **Estado registrado:** ' + ('Concluída' if done else 'Em andamento'), '',
+                  'As horas pertencem à linha-base planejada; não são apontamentos de horas trabalhadas.', '',
+                  '## Dependências', '', '\n'.join('- ' + item for item in dependencies) if dependencies else 'Sem dependências.', '',
+                  '## Critérios de aceite', '',
+                  *['- [' + ('x' if done else ' ') + '] ' + item for item in task['acceptance']], '',
+                  '## Evidências', '', *['- ' + item for item in task['evidence']], '',
+                  'Fonte: `docs/tarefas.json`. Execução registrada separadamente das estimativas.', end,
+              ])
+              body = old[:a] + managed + old[b + len(end):]
+              if body != old:
+                  updates.append((task_id, issue['number'], old, body))
+
+          # All existing identities and blocks are checked before the first edit.
+          for task_id, number, expected, body in updates:
+              current = api('GET', '/issues/' + str(number))
+              if (current.get('body') or '') != expected:
+                  raise RuntimeError('Issue changed concurrently; no overwrite: ' + task_id)
+              updated = api('PATCH', '/issues/' + str(number), {'body': body})
+              if updated['body'] != body:
+                  raise RuntimeError('Issue body verification failed: ' + task_id)
+              print(task_id + ': referências atualizadas em #' + str(number))
+          print(str(len(updates)) + ' issues atualizadas; números, estados e Project preservados.')
+          PY_ISSUES
+          python3 "$RUNNER_TEMP/sync_issue_references.py"
+      - name: Registrar resultado
         shell: bash
         run: |
-          set -euo pipefail
-          node --check scripts/prepare-public.mjs
-          node scripts/render-schedule.mjs
-      - name: Publicar apenas os registros e links alterados
-        shell: bash
-        run: |
-          set -euo pipefail
-          git add -- docs/github-issues.json docs/tarefas.json docs/tarefas.csv docs/cronograma.md README.md scripts/prepare-public.mjs public/cronograma.html
-          if ! git diff --cached --quiet HEAD -- .github/workflows; then
-            echo 'Atualização inesperada de workflow; nenhuma publicação realizada.' >&2
-            exit 1
-          fi
-          if git diff --cached --quiet; then
-            echo 'O plano já está atualizado; nenhum commit vazio foi criado.'
-          else
-            git commit -m 'docs: sincroniza issues planejamento e evidencias da publicacao'
-            git push origin HEAD:main
-          fi
+          {
+            echo '## Histórico atualizado'
+            echo
+            echo "Versão publicada: $(git rev-parse HEAD)."
+            echo
+            echo 'Autoria registrada: DevArthur16. Datas, mensagens e arquivos dos commits de desenvolvimento preservados.'
+            echo 'As issues existentes mantêm seus números, estados e vínculos ao Project.'
+            echo 'Execute Publicar GitHub Pages na main para publicar os downloads e o site desta versão.'
+          } >> "$GITHUB_STEP_SUMMARY"
