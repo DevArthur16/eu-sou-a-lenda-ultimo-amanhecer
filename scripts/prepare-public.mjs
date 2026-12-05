@@ -6,7 +6,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 mkdirSync(resolve(root,'public/legal'),{recursive:true});
 for(const file of ['LICENSE','THIRD_PARTY_NOTICES.md'])copyFileSync(resolve(root,file),resolve(root,'public/legal',file));
 mkdirSync(resolve(root,'public/docs'),{recursive:true});
-for(const file of ['adaptacao-literaria.md','como-jogar.md','arquitetura.md','assets.md','cronograma.md','tarefas.json','tarefas.csv','validacao.md','publicacao.md'])copyFileSync(resolve(root,'docs',file),resolve(root,'public/docs',file));
+for(const file of ['adaptacao-literaria.md','como-jogar.md','arquitetura.md','assets.md','cronograma.md','tarefas.json','tarefas.csv','validacao.md','historico.md','publicacao.md'])copyFileSync(resolve(root,'docs',file),resolve(root,'public/docs',file));
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 let commit=null;
 try{commit=git('rev-parse','HEAD');}catch{/* Source ZIPs remain buildable without Git metadata. */}
@@ -15,7 +15,7 @@ const downloads=resolve(root,'public/downloads');
 mkdirSync(downloads,{recursive:true});
 if(commit)git('archive','--format=zip','--prefix=ultimo-amanhecer/','--output='+resolve(downloads,'ultimo-amanhecer-fonte.zip'),'HEAD');
 const fullHistory=!!commit&&git('rev-parse','--is-shallow-repository')==='false';
-if(fullHistory)git('bundle','create',resolve(downloads,'ultimo-amanhecer-history.bundle'),'--all');
+if(fullHistory)git('bundle','create',resolve(downloads,'ultimo-amanhecer-history.bundle'),'refs/heads/main','HEAD');
 writeFileSync(resolve(downloads,'manifest.json'),JSON.stringify({commit,fullHistory,commits},null,2)+'\n');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',dateStyle:'short',timeStyle:'short'}).format(new Date(s));

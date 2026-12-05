@@ -10,7 +10,7 @@ Toda a arte de ambientação, os personagens, os ícones e os efeitos sonoros fo
 
 [Repositório e commits](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer) · [Project/Roadmap](https://github.com/users/DevArthur16/projects/1/views/1)
 
-O histórico original foi importado preservando os commits. **GitHub Pages:** publicado e verificado. **GitHub Project/Roadmap:** configurado e verificado.
+O histórico de desenvolvimento está publicado. A identidade registrada dos commits foi normalizada para **DevArthur16**, com conteúdo e datas preservados; veja [o registro técnico](docs/historico.md). **GitHub Pages:** publicado e verificado. **GitHub Project/Roadmap:** configurado e verificado.
 
 As 37 tarefas estão registradas em [docs/github-issues.json](docs/github-issues.json), com datas, critérios e evidências nos corpos das issues. O Gantt por horas está em [docs/cronograma.md](docs/cronograma.md) e em `cronograma.html` no site.
 

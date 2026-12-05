@@ -10,7 +10,7 @@ A fonte editável é [tarefas.json](tarefas.json). A versão [tarefas.csv](taref
 
 ## Situação documentada da execução
 
-**37 de 37 tarefas concluídas.** O repositório e os commits originais estão publicados. Pages: verificado. Project/Roadmap: verificado.
+**37 de 37 tarefas concluídas.** O repositório e o histórico de desenvolvimento estão publicados. Pages: verificado. Project/Roadmap: verificado.
 
 [Repositório](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer) · [Project/Roadmap](https://github.com/users/DevArthur16/projects/1/views/1)
 
@@ -111,7 +111,7 @@ gantt
 | T29 | Corrigir falhas e equilibrar a campanha | Concluída | T27, T28 | Resolver falhas observadas em navegação, combate e progressão. Confirmar que a campanha é compreensível, alcançável e reiniciável. |
 | T30 | Consolidar documentação e evidências | Concluída | T29 | Documentar execução, arquitetura, comandos, assets e limitações. Atualizar status das tarefas somente com evidências verificadas. |
 | T31 | Executar build final e empacotar entrega | Concluída | T30 | Executar typecheck, testes e build finais do mesmo código entregue. Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias. |
-| T32 | Conferir commits e rastreabilidade | Concluída | T31 | Revisar histórico real e associar etapas às alterações. Preservar autoria e datas reais sem recriar evolução fictícia. |
+| T32 | Conferir commits e rastreabilidade | Concluída | T31 | Revisar histórico real e associar etapas às alterações. Preservar datas, conteúdo e sequência real de desenvolvimento; documentar ajustes de metadados de autoria. |
 | T33 | Autenticar GitHub e publicar o repositório | Concluída | T32 | Validar conta, proprietário e nome do repositório. Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível. |
 | T34 | Publicar e verificar GitHub Pages | Concluída | T33 | Habilitar Pages com GitHub Actions e executar workflow. Confirmar deploy bem-sucedido e acesso pelo endereço real do site. |
 | T35 | Criar GitHub Projects e popular tarefas | Concluída | T03, T33 | Criar ou reutilizar projeto com issues, datas, status e dependências descritas. Vincular o projeto ao repositório e preservar itens existentes. |
@@ -122,15 +122,15 @@ gantt
 
 | Commit | Alteração registrada |
 | --- | --- |
-| `6e94497` | chore: inicia projeto Excalibur e registra escopo de adaptacao |
-| `701e8a5` | docs: analisa os 21 capitulos e planeja 37 entregas rastreaveis |
-| `ef2ec8f` | art: desenha bairro personagens e ilustracao original em Canvas e SVG |
-| `4cfefb7` | feat: implementa sobrevivencia pesquisa combate e finais com 23 testes |
-| `ed905a1` | feat: integra jogo Excalibur site editorial audio e cronograma interativo |
-| `81e1c72` | fix: estabiliza renderizacao controles e HUD e valida campanha completa |
-| `09ffef2` | docs: entrega guia licencas evidencias e downloads com historico Git |
+| `12e2d2a` | chore: inicia projeto Excalibur e registra escopo de adaptacao |
+| `24970a5` | docs: analisa os 21 capitulos e planeja 37 entregas rastreaveis |
+| `1cff12f` | art: desenha bairro personagens e ilustracao original em Canvas e SVG |
+| `67f4979` | feat: implementa sobrevivencia pesquisa combate e finais com 23 testes |
+| `e98364e` | feat: integra jogo Excalibur site editorial audio e cronograma interativo |
+| `7a1e44b` | fix: estabiliza renderizacao controles e HUD e valida campanha completa |
+| `85d7e99` | docs: entrega guia licencas evidencias e downloads com historico Git |
 
-O histórico preserva autores e datas reais. A página de entrega gera a lista completa a partir do HEAD de cada build, incluindo o fechamento documental posterior.
+O histórico mantém conteúdo e datas dos commits de desenvolvimento. A autoria registrada foi normalizada para DevArthur16; consulte [o registro técnico](historico.md). A página de entrega gera a lista completa a partir do HEAD de cada build, incluindo o fechamento documental posterior.
 
 ## Evidências por tarefa
 
@@ -138,184 +138,184 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 
 **Estado:** Concluída.
 
-- Commit 701e8a5: docs/adaptacao-literaria.md registra leitura dos 21 capítulos, quatro partes e 148 páginas do PDF, com referências de páginas e distinção entre romance e adaptação.
+- Commit 24970a5: docs/adaptacao-literaria.md registra leitura dos 21 capítulos, quatro partes e 148 páginas do PDF, com referências de páginas e distinção entre romance e adaptação.
 
 ### T02 — Definir a adaptação e o escopo da campanha
 
 **Estado:** Concluída.
 
-- Commits 6e94497 e 701e8a5: docs/visao.md e docs/adaptacao-literaria.md definem escopo e liberdades da adaptação.
-- Commit 4cfefb7: src/game/story.ts reúne textos autorais, fontes literárias e desfechos alternativos.
+- Commits 12e2d2a e 24970a5: docs/visao.md e docs/adaptacao-literaria.md definem escopo e liberdades da adaptação.
+- Commit 67f4979: src/game/story.ts reúne textos autorais, fontes literárias e desfechos alternativos.
 
 ### T03 — Criar cronograma, tarefas e critérios de aceite
 
 **Estado:** Concluída.
 
-- Commit 701e8a5: docs/tarefas.json, docs/tarefas.csv e docs/cronograma.md entregam 37 tarefas com dependências, planejamento e critérios de aceite.
+- Commit 24970a5: docs/tarefas.json, docs/tarefas.csv e docs/cronograma.md entregam 37 tarefas com dependências, planejamento e critérios de aceite.
 - Validação local confirmou IDs únicos, ausência de ciclos e coerência das dependências com a linha-base.
 
 ### T04 — Iniciar repositório e política de commits
 
 **Estado:** Concluída.
 
-- Commits incrementais reais preservados desde 6e94497; git log e o bundle registram estrutura, livro/plano, arte, regras, integração, correções e documentação com autoria e datas originais.
+- Commits incrementais de desenvolvimento disponíveis desde 12e2d2a; estrutura, livro/plano, arte, regras, integração, correções e documentação mantêm conteúdo e datas. A identidade registrada foi normalizada para DevArthur16 por autorização do proprietário; ver docs/historico.md.
 
 ### T05 — Preparar Excalibur, TypeScript e build
 
 **Estado:** Concluída.
 
-- Commit 6e94497: package.json, tsconfig.json e vite.config.ts preparam Excalibur, TypeScript e Vite.
-- Commit 701e8a5: package-lock.json fixa a instalação reproduzível; package.json contém dev, typecheck, test e build.
+- Commit 12e2d2a: package.json, tsconfig.json e vite.config.ts preparam Excalibur, TypeScript e Vite.
+- Commit 24970a5: package-lock.json fixa a instalação reproduzível; package.json contém dev, typecheck, test e build.
 
 ### T06 — Definir identidade visual e paleta
 
 **Estado:** Concluída.
 
-- Commit ef2ec8f: docs/assets.md e src/art/painter.ts registram arte original, paleta e categorias desenhadas para o projeto.
+- Commit 1cff12f: docs/assets.md e src/art/painter.ts registram arte original, paleta e categorias desenhadas para o projeto.
 
 ### T07 — Desenhar cenário, edifícios e vegetação
 
 **Estado:** Concluída.
 
-- Commit ef2ec8f: src/art/painter.ts desenha solo, edifícios, árvores, carros e detalhes do bairro.
-- Commit ed905a1: src/game/renderer.ts integra cenário, iluminação e detalhes do abrigo.
+- Commit 1cff12f: src/art/painter.ts desenha solo, edifícios, árvores, carros e detalhes do bairro.
+- Commit e98364e: src/game/renderer.ts integra cenário, iluminação e detalhes do abrigo.
 
 ### T08 — Desenhar personagens, recursos e efeitos
 
 **Estado:** Concluída.
 
-- Commit ef2ec8f: src/art/painter.ts desenha Neville, vampiros, Ruth, cão e recursos.
-- Commit ed905a1: renderer e runtime integram efeitos e indicações de interação.
+- Commit 1cff12f: src/art/painter.ts desenha Neville, vampiros, Ruth, cão e recursos.
+- Commit e98364e: renderer e runtime integram efeitos e indicações de interação.
 
 ### T09 — Desenhar capa e ícone do site
 
 **Estado:** Concluída.
 
-- Commit ef2ec8f: public/art/hero-scene.svg e public/art/favicon.svg contêm ilustrações originais.
-- Commit ed905a1: src/ui/landing.ts integra a capa ao site.
+- Commit 1cff12f: public/art/hero-scene.svg e public/art/favicon.svg contêm ilustrações originais.
+- Commit e98364e: src/ui/landing.ts integra a capa ao site.
 
 ### T10 — Implementar estado de jogo e campanha
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: src/game/model.ts implementa GameState, createGame, step, dificuldade, progressão e desfechos.
-- Commit ed905a1: src/game/runtime.ts integra início, pausa, retomada, derrota e conclusão.
+- Commit 67f4979: src/game/model.ts implementa GameState, createGame, step, dificuldade, progressão e desfechos.
+- Commit e98364e: src/game/runtime.ts integra início, pausa, retomada, derrota e conclusão.
 
 ### T11 — Construir mapa, câmera e colisões
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: src/game/world.ts define mapa, obstáculos, colisões e navegação A*.
-- Commit ed905a1: src/game/renderer.ts implementa câmera, mapa e minimapa; tests/model.test.ts verifica rotas e limites.
+- Commit 67f4979: src/game/world.ts define mapa, obstáculos, colisões e navegação A*.
+- Commit e98364e: src/game/renderer.ts implementa câmera, mapa e minimapa; tests/model.test.ts verifica rotas e limites.
 
 ### T12 — Implementar movimento e interação
 
 **Estado:** Concluída.
 
-- Commit ed905a1: src/game/runtime.ts normaliza teclado, mouse e toque, e interrompe a simulação em modais.
-- Commit 4cfefb7: nearestInteraction e move verificam proximidade e colisão.
+- Commit e98364e: src/game/runtime.ts normaliza teclado, mouse e toque, e interrompe a simulação em modais.
+- Commit 67f4979: nearestInteraction e move verificam proximidade e colisão.
 
 ### T13 — Implementar coleta e inventário
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: src/game/model.ts implementa busca, coleta, inventário e lootTaken.
+- Commit 67f4979: src/game/model.ts implementa busca, coleta, inventário e lootTaken.
 - tests/model.test.ts verifica coleta única, cancelamento por distância e preservação após salvar.
 
 ### T14 — Implementar combate e dano
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: src/game/model.ts implementa estaca, pistola, custo, intervalo, linha de visão, dano e invulnerabilidade temporária.
+- Commit 67f4979: src/game/model.ts implementa estaca, pistola, custo, intervalo, linha de visão, dano e invulnerabilidade temporária.
 - tests/model.test.ts cobre alcance/direção, paredes, munição e redução de dano.
 
 ### T15 — Implementar IA e pressão inimiga
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: modelo e world.ts implementam perseguição, cerco, navegação, separação e limite de 28 inimigos.
+- Commit 67f4979: modelo e world.ts implementam perseguição, cerco, navegação, separação e limite de 28 inimigos.
 - tests/campaign.test.ts verifica a campanha com IA ativa, sem remover inimigos ou conceder invulnerabilidade.
 
 ### T16 — Implementar relógio, dia e noite
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: isNight e step implementam noite às 18h e contagem do dia no amanhecer às 6h.
-- Commit ed905a1: HUD e renderer apresentam relógio, transições e iluminação; testes cobrem meia-noite, anoitecer e amanhecer.
+- Commit 67f4979: isNight e step implementam noite às 18h e contagem do dia no amanhecer às 6h.
+- Commit e98364e: HUD e renderer apresentam relógio, transições e iluminação; testes cobrem meia-noite, anoitecer e amanhecer.
 
 ### T17 — Implementar abrigo, oficina e defesa
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: craft implementa reparos, gerador, alho, pesquisa, melhoria e descanso com verificação de custos e proximidade.
-- Commit ed905a1: runtime implementa a interface da bancada; testes verificam recursos e preservação das transições.
+- Commit 67f4979: craft implementa reparos, gerador, alho, pesquisa, melhoria e descanso com verificação de custos e proximidade.
+- Commit e98364e: runtime implementa a interface da bancada; testes verificam recursos e preservação das transições.
 
 ### T18 — Implementar pesquisa e diário
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: pesquisa exige manual e reagentes; story.ts contém diário autoral com fontes por capítulo/página.
-- Commit ed905a1: runtime implementa o diário e as notificações de descoberta.
+- Commit 67f4979: pesquisa exige manual e reagentes; story.ts contém diário autoral com fontes por capítulo/página.
+- Commit e98364e: runtime implementa o diário e as notificações de descoberta.
 
 ### T19 — Implementar Ruth, escolhas e desfechos
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: chooseRuth e ENDINGS implementam compreensão, lenda e derrota, distinguindo adaptação e romance.
+- Commit 67f4979: chooseRuth e ENDINGS implementam compreensão, lenda e derrota, distinguindo adaptação e romance.
 - tests/model.test.ts verifica exigência de pesquisa e escolha; tests/campaign.test.ts chega a Ruth por deslocamento normal.
 
 ### T20 — Integrar arte, animações e atmosfera
 
 **Estado:** Concluída.
 
-- Commits ef2ec8f e ed905a1: painter, renderer e runtime integram arte original, personagens, partículas, ataque, iluminação e câmera.
+- Commits 1cff12f e e98364e: painter, renderer e runtime integram arte original, personagens, partículas, ataque, iluminação e câmera.
 
 ### T21 — Criar efeitos sonoros e controles de áudio
 
 **Estado:** Concluída.
 
-- Commit ed905a1: src/game/audio.ts sintetiza efeitos e ambiência com Web Audio, sem samples externos.
+- Commit e98364e: src/game/audio.ts sintetiza efeitos e ambiência com Web Audio, sem samples externos.
 - src/game/runtime.ts oferece volume/silêncio, início após interação e descarte do áudio ao sair.
 
 ### T22 — Implementar HUD, tutorial e pausa
 
 **Estado:** Concluída.
 
-- Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.
-- HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md.
+- Commit e98364e: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.
+- HUD compacto corrigido e reinspecionado no commit 7a1e44b; ver docs/validacao.md.
 
 ### T23 — Implementar salvamento local e retomada
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: serialize e loadSave implementam save versionado e validação; tests/model.test.ts cobre retomada e dados corrompidos.
-- Commit ed905a1: runtime integra localStorage, salvamento periódico e continuação.
+- Commit 67f4979: serialize e loadSave implementam save versionado e validação; tests/model.test.ts cobre retomada e dados corrompidos.
+- Commit e98364e: runtime integra localStorage, salvamento periódico e continuação.
 
 ### T24 — Adaptar controles de toque e acessibilidade
 
 **Estado:** Concluída.
 
-- Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.
+- Commit e98364e: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.
 - Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md.
 
 ### T25 — Construir site de apresentação e acesso ao jogo
 
 **Estado:** Concluída.
 
-- Commit ed905a1: src/ui/landing.ts, landing.css, main.ts e index.html implementam apresentação, controles, créditos e abertura do jogo por importação dinâmica.
+- Commit e98364e: src/ui/landing.ts, landing.css, main.ts e index.html implementam apresentação, controles, créditos e abertura do jogo por importação dinâmica.
 
 ### T26 — Integrar cronograma e documentação ao site
 
 **Estado:** Concluída.
 
-- Commit ed905a1: scripts/render-schedule.mjs e public/cronograma.html implementam Gantt interativo com as 37 tarefas e status derivados do JSON.
+- Commit e98364e: scripts/render-schedule.mjs e public/cronograma.html implementam Gantt interativo com as 37 tarefas e status derivados do JSON.
 - src/ui/landing.ts contém o acesso ao cronograma; scripts/prepare-public.mjs prepara documentação para o site.
 
 ### T27 — Escrever testes de regras e progressão
 
 **Estado:** Concluída.
 
-- Commit 4cfefb7: tests/model.test.ts reúne 23 testes de regras, progressão, navegação, combate e persistência.
+- Commit 67f4979: tests/model.test.ts reúne 23 testes de regras, progressão, navegação, combate e persistência.
 - tests/campaign.test.ts acrescenta o 24º teste: campanha completa em Sobrevivência por entradas normais, sem teleporte, alteração do relógio, injeção de recursos ou exclusão de inimigos.
 - Execução verificada na sessão: 24 testes aprovados; campanha de 595,9 segundos simulados, 41 eliminações e saúde mínima 54. Esses segundos pertencem à simulação automatizada, não ao tempo real de desenvolvimento nem a uma partida manual.
 
@@ -323,13 +323,13 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 
 **Estado:** Concluída.
 
-- QA no navegador: site em 390×844 e 844×390; jogo com mapa, diário, oficina, retomada, pistola e passagem às 18:00. HUD compacto reinspecionado sem sobreposição. Limite: toque em aparelho físico não testado. Ver docs/validacao.md e commit 81e1c72.
+- QA no navegador: site em 390×844 e 844×390; jogo com mapa, diário, oficina, retomada, pistola e passagem às 18:00. HUD compacto reinspecionado sem sobreposição. Limite: toque em aparelho físico não testado. Ver docs/validacao.md e commit 7a1e44b.
 
 ### T29 — Corrigir falhas e equilibrar a campanha
 
 **Estado:** Concluída.
 
-- Commit 81e1c72: renderização Canvas 2D corrigida, cenário estático em cache, subpassos de simulação, coordenadas de mira e HUD compacto. Os 24 testes passaram; campanha legítima alcançou Compreensão em 595,9 segundos simulados.
+- Commit 7a1e44b: renderização Canvas 2D corrigida, cenário estático em cache, subpassos de simulação, coordenadas de mira e HUD compacto. Os 24 testes passaram; campanha legítima alcançou Compreensão em 595,9 segundos simulados.
 
 ### T30 — Consolidar documentação e evidências
 
@@ -341,22 +341,23 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 
 **Estado:** Concluída.
 
-- Build de produção e typecheck aprovados no commit 09ffef2; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.
+- Build de produção e typecheck aprovados no commit 85d7e99; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.
 - scripts/prepare-public.mjs gera downloads do código e histórico; git bundle verify confirmou histórico completo e válido.
 
 ### T32 — Conferir commits e rastreabilidade
 
 **Estado:** Concluída.
 
-- Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 81e1c72 registra correções e campanha completa; 09ffef2 registra guia, licenças e pacote.
+- Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 7a1e44b registra correções e campanha completa; 85d7e99 registra guia, licenças e pacote.
 - A página projeto.html apresenta automaticamente o log e SHA exatos do build; o bundle preserva todos os commits.
+- Autoria registrada normalizada para DevArthur16, com datas, mensagens e árvores dos commits de desenvolvimento preservadas; correspondência de identificadores documentada em docs/historico.md.
 
 ### T33 — Autenticar GitHub e publicar o repositório
 
 **Estado:** Concluída.
 
 - Repositório público: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer
-- Histórico original importado e verificado até a41ebe4802b2d1d96670efe7c5dcee8c08e16e84, preservando os commits; push normal sem force.
+- Histórico de desenvolvimento disponível até 599ef7cce8b6a2e63a0b84f427b5f8b68b1aafc1. A importação inicial usou push normal; a normalização posterior da autoria para DevArthur16 foi autorizada pelo proprietário e alterou os identificadores. Consulte docs/historico.md.
 - Execução de importação: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684
 
 ### T34 — Publicar e verificar GitHub Pages
@@ -410,4 +411,4 @@ Fontes consultadas em 5 de dezembro de 2026.
 
 ## Fechamento da revisão visual
 
-O commit `81e1c72` corrige a renderização e o HUD; a revisão confirmou mapa, diário, preparação, save, troca de arma e passagem ao anoitecer. Os detalhes e limites estão em `docs/validacao.md`. T28–T30 estão concluídas.
+O commit `7a1e44b` corrige a renderização e o HUD; a revisão confirmou mapa, diário, preparação, save, troca de arma e passagem ao anoitecer. Os detalhes e limites estão em `docs/validacao.md`. T28–T30 estão concluídas.

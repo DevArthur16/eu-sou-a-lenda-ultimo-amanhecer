@@ -77,7 +77,7 @@ O site foi inspecionado em viewports de **390 × 844** e **844 × 390**, cobrind
 
 Essas observações se referem ao Gantt do site, gerado a partir de `docs/tarefas.json`. Não comprovam importação no GitHub Projects nem criação de sua view Roadmap.
 
-## Publicação externa
+## Publicação externa — verificação anterior à normalização
 
 O login no GitHub foi concluído. O repositório público do projeto foi criado, e a execução de importação **47574235684** terminou com sucesso, preservando os oito commits originais. Na conferência posterior à importação, o planejamento continha **37 issues: 33 concluídas e 4 abertas**. Esses números registram aquele momento; a tabela abaixo apresenta o estado final conferido após Pages e Project.
 
@@ -113,7 +113,14 @@ node --import tsx --test tests/campaign.test.ts
 
 Ao alterar regras, mapa ou custos, execute novamente os testes pertinentes e atualize as métricas com o novo resultado. Ao concluir o ajuste de layout ou a publicação, acrescente a evidência observada e o SHA correspondente. Não transforme resultados desta versão em aprovação automática de mudanças posteriores.
 
-## Verificação do pacote
+## Verificação do pacote — registro anterior à normalização
 
 No commit `09ffef2`, o build de produção com typecheck e a suíte de 24 testes passaram. O ZIP de código foi extraído em uma pasta separada: continha 57 entradas, incluindo o runtime, o teste de campanha e a documentação, sem PDF ou dependências. O build da cópia sem `.git` passou usando as dependências já instaladas do projeto; não se afirma uma segunda instalação de rede. `git bundle verify` confirmou histórico completo. O fechamento seguinte altera apenas o registro de evidências, sem mudança nas regras ou na interface validadas.
 
+<!-- history-normalization:start -->
+## Normalização posterior da autoria
+
+Por autorização do proprietário, a identidade registrada dos commits foi normalizada para **DevArthur16**. A reescrita preservou as árvores de arquivos, mensagens, datas de autoria, datas de gravação e relações entre os commits de desenvolvimento. Os identificadores foram alterados quando necessário. A revisão documental posterior atualiza as referências e os arquivos de distribuição.
+
+Os SHAs e links de execução das seções históricas acima permanecem exatamente ligados às verificações realizadas naquelas versões. Esta manutenção de metadados não é apresentada como uma nova execução dos testes nem como confirmação de um novo deploy. A correspondência entre as versões está em [historico.md](historico.md).
+<!-- history-normalization:end -->

@@ -25,7 +25,7 @@
         "Referenciar páginas do PDF nas notas de adaptação sem redistribuir o livro."
       ],
       "evidence": [
-        "Commit 701e8a5: docs/adaptacao-literaria.md registra leitura dos 21 capítulos, quatro partes e 148 páginas do PDF, com referências de páginas e distinção entre romance e adaptação."
+        "Commit 24970a5: docs/adaptacao-literaria.md registra leitura dos 21 capítulos, quatro partes e 148 páginas do PDF, com referências de páginas e distinção entre romance e adaptação."
       ]
     },
     {
@@ -45,8 +45,8 @@
         "Distinguir alterações de gameplay e acontecimentos do romance."
       ],
       "evidence": [
-        "Commits 6e94497 e 701e8a5: docs/visao.md e docs/adaptacao-literaria.md definem escopo e liberdades da adaptação.",
-        "Commit 4cfefb7: src/game/story.ts reúne textos autorais, fontes literárias e desfechos alternativos."
+        "Commits 12e2d2a e 24970a5: docs/visao.md e docs/adaptacao-literaria.md definem escopo e liberdades da adaptação.",
+        "Commit 67f4979: src/game/story.ts reúne textos autorais, fontes literárias e desfechos alternativos."
       ]
     },
     {
@@ -64,7 +64,7 @@
         "Separar planejamento, evidências de execução e bloqueios externos."
       ],
       "evidence": [
-        "Commit 701e8a5: docs/tarefas.json, docs/tarefas.csv e docs/cronograma.md entregam 37 tarefas com dependências, planejamento e critérios de aceite.",
+        "Commit 24970a5: docs/tarefas.json, docs/tarefas.csv e docs/cronograma.md entregam 37 tarefas com dependências, planejamento e critérios de aceite.",
         "Validação local confirmou IDs únicos, ausência de ciclos e coerência das dependências com a linha-base."
       ]
     },
@@ -83,7 +83,7 @@
         "Registrar commits incrementais de etapas efetivamente implementadas."
       ],
       "evidence": [
-        "Commits incrementais reais preservados desde 6e94497; git log e o bundle registram estrutura, livro/plano, arte, regras, integração, correções e documentação com autoria e datas originais."
+        "Commits incrementais de desenvolvimento disponíveis desde 12e2d2a; estrutura, livro/plano, arte, regras, integração, correções e documentação mantêm conteúdo e datas. A identidade registrada foi normalizada para DevArthur16 por autorização do proprietário; ver docs/historico.md."
       ]
     },
     {
@@ -103,8 +103,8 @@
         "Disponibilizar comandos dev, typecheck, test e build."
       ],
       "evidence": [
-        "Commit 6e94497: package.json, tsconfig.json e vite.config.ts preparam Excalibur, TypeScript e Vite.",
-        "Commit 701e8a5: package-lock.json fixa a instalação reproduzível; package.json contém dev, typecheck, test e build."
+        "Commit 12e2d2a: package.json, tsconfig.json e vite.config.ts preparam Excalibur, TypeScript e Vite.",
+        "Commit 24970a5: package-lock.json fixa a instalação reproduzível; package.json contém dev, typecheck, test e build."
       ]
     },
     {
@@ -124,7 +124,7 @@
         "Usar apenas arte original desenhada ou assets identificados de itch.io."
       ],
       "evidence": [
-        "Commit ef2ec8f: docs/assets.md e src/art/painter.ts registram arte original, paleta e categorias desenhadas para o projeto."
+        "Commit 1cff12f: docs/assets.md e src/art/painter.ts registram arte original, paleta e categorias desenhadas para o projeto."
       ]
     },
     {
@@ -144,8 +144,8 @@
         "Documentar origem e arquivo-fonte de cada categoria de asset."
       ],
       "evidence": [
-        "Commit ef2ec8f: src/art/painter.ts desenha solo, edifícios, árvores, carros e detalhes do bairro.",
-        "Commit ed905a1: src/game/renderer.ts integra cenário, iluminação e detalhes do abrigo."
+        "Commit 1cff12f: src/art/painter.ts desenha solo, edifícios, árvores, carros e detalhes do bairro.",
+        "Commit e98364e: src/game/renderer.ts integra cenário, iluminação e detalhes do abrigo."
       ]
     },
     {
@@ -165,8 +165,8 @@
         "Distinguir recursos e estados de interação visualmente."
       ],
       "evidence": [
-        "Commit ef2ec8f: src/art/painter.ts desenha Neville, vampiros, Ruth, cão e recursos.",
-        "Commit ed905a1: renderer e runtime integram efeitos e indicações de interação."
+        "Commit 1cff12f: src/art/painter.ts desenha Neville, vampiros, Ruth, cão e recursos.",
+        "Commit e98364e: renderer e runtime integram efeitos e indicações de interação."
       ]
     },
     {
@@ -186,8 +186,8 @@
         "Manter legibilidade dos textos sobre a composição visual."
       ],
       "evidence": [
-        "Commit ef2ec8f: public/art/hero-scene.svg e public/art/favicon.svg contêm ilustrações originais.",
-        "Commit ed905a1: src/ui/landing.ts integra a capa ao site."
+        "Commit 1cff12f: public/art/hero-scene.svg e public/art/favicon.svg contêm ilustrações originais.",
+        "Commit e98364e: src/ui/landing.ts integra a capa ao site."
       ]
     },
     {
@@ -208,8 +208,8 @@
         "Definir estados de menu, jogo, pausa, derrota e conclusão."
       ],
       "evidence": [
-        "Commit 4cfefb7: src/game/model.ts implementa GameState, createGame, step, dificuldade, progressão e desfechos.",
-        "Commit ed905a1: src/game/runtime.ts integra início, pausa, retomada, derrota e conclusão."
+        "Commit 67f4979: src/game/model.ts implementa GameState, createGame, step, dificuldade, progressão e desfechos.",
+        "Commit e98364e: src/game/runtime.ts integra início, pausa, retomada, derrota e conclusão."
       ]
     },
     {
@@ -229,8 +229,8 @@
         "Impedir atravessar obstáculos sólidos e sair dos limites."
       ],
       "evidence": [
-        "Commit 4cfefb7: src/game/world.ts define mapa, obstáculos, colisões e navegação A*.",
-        "Commit ed905a1: src/game/renderer.ts implementa câmera, mapa e minimapa; tests/model.test.ts verifica rotas e limites."
+        "Commit 67f4979: src/game/world.ts define mapa, obstáculos, colisões e navegação A*.",
+        "Commit e98364e: src/game/renderer.ts implementa câmera, mapa e minimapa; tests/model.test.ts verifica rotas e limites."
       ]
     },
     {
@@ -250,8 +250,8 @@
         "Respeitar distância de interação e impedir entrada de jogo durante menus."
       ],
       "evidence": [
-        "Commit ed905a1: src/game/runtime.ts normaliza teclado, mouse e toque, e interrompe a simulação em modais.",
-        "Commit 4cfefb7: nearestInteraction e move verificam proximidade e colisão."
+        "Commit e98364e: src/game/runtime.ts normaliza teclado, mouse e toque, e interrompe a simulação em modais.",
+        "Commit 67f4979: nearestInteraction e move verificam proximidade e colisão."
       ]
     },
     {
@@ -271,7 +271,7 @@
         "Evitar duplicação de loot e recursos negativos."
       ],
       "evidence": [
-        "Commit 4cfefb7: src/game/model.ts implementa busca, coleta, inventário e lootTaken.",
+        "Commit 67f4979: src/game/model.ts implementa busca, coleta, inventário e lootTaken.",
         "tests/model.test.ts verifica coleta única, cancelamento por distância e preservação após salvar."
       ]
     },
@@ -292,7 +292,7 @@
         "Aplicar dano, proteção temporária e derrota de maneira consistente."
       ],
       "evidence": [
-        "Commit 4cfefb7: src/game/model.ts implementa estaca, pistola, custo, intervalo, linha de visão, dano e invulnerabilidade temporária.",
+        "Commit 67f4979: src/game/model.ts implementa estaca, pistola, custo, intervalo, linha de visão, dano e invulnerabilidade temporária.",
         "tests/model.test.ts cobre alcance/direção, paredes, munição e redução de dano."
       ]
     },
@@ -313,7 +313,7 @@
         "Controlar população e dificuldade para preservar desempenho e legibilidade."
       ],
       "evidence": [
-        "Commit 4cfefb7: modelo e world.ts implementam perseguição, cerco, navegação, separação e limite de 28 inimigos.",
+        "Commit 67f4979: modelo e world.ts implementam perseguição, cerco, navegação, separação e limite de 28 inimigos.",
         "tests/campaign.test.ts verifica a campanha com IA ativa, sem remover inimigos ou conceder invulnerabilidade."
       ]
     },
@@ -334,8 +334,8 @@
         "Alterar iluminação, risco e progressão conforme o período."
       ],
       "evidence": [
-        "Commit 4cfefb7: isNight e step implementam noite às 18h e contagem do dia no amanhecer às 6h.",
-        "Commit ed905a1: HUD e renderer apresentam relógio, transições e iluminação; testes cobrem meia-noite, anoitecer e amanhecer."
+        "Commit 67f4979: isNight e step implementam noite às 18h e contagem do dia no amanhecer às 6h.",
+        "Commit e98364e: HUD e renderer apresentam relógio, transições e iluminação; testes cobrem meia-noite, anoitecer e amanhecer."
       ]
     },
     {
@@ -356,8 +356,8 @@
         "Expor o efeito do gerador e da preparação na sobrevivência."
       ],
       "evidence": [
-        "Commit 4cfefb7: craft implementa reparos, gerador, alho, pesquisa, melhoria e descanso com verificação de custos e proximidade.",
-        "Commit ed905a1: runtime implementa a interface da bancada; testes verificam recursos e preservação das transições."
+        "Commit 67f4979: craft implementa reparos, gerador, alho, pesquisa, melhoria e descanso com verificação de custos e proximidade.",
+        "Commit e98364e: runtime implementa a interface da bancada; testes verificam recursos e preservação das transições."
       ]
     },
     {
@@ -377,8 +377,8 @@
         "Apresentar registros autorais com relação clara ao romance."
       ],
       "evidence": [
-        "Commit 4cfefb7: pesquisa exige manual e reagentes; story.ts contém diário autoral com fontes por capítulo/página.",
-        "Commit ed905a1: runtime implementa o diário e as notificações de descoberta."
+        "Commit 67f4979: pesquisa exige manual e reagentes; story.ts contém diário autoral com fontes por capítulo/página.",
+        "Commit e98364e: runtime implementa o diário e as notificações de descoberta."
       ]
     },
     {
@@ -398,7 +398,7 @@
         "Entregar desfechos coerentes e explicar liberdades da adaptação."
       ],
       "evidence": [
-        "Commit 4cfefb7: chooseRuth e ENDINGS implementam compreensão, lenda e derrota, distinguindo adaptação e romance.",
+        "Commit 67f4979: chooseRuth e ENDINGS implementam compreensão, lenda e derrota, distinguindo adaptação e romance.",
         "tests/model.test.ts verifica exigência de pesquisa e escolha; tests/campaign.test.ts chega a Ruth por deslocamento normal."
       ]
     },
@@ -422,7 +422,7 @@
         "Produzir feedback de movimento, ataque, coleta e mudança de período."
       ],
       "evidence": [
-        "Commits ef2ec8f e ed905a1: painter, renderer e runtime integram arte original, personagens, partículas, ataque, iluminação e câmera."
+        "Commits 1cff12f e e98364e: painter, renderer e runtime integram arte original, personagens, partículas, ataque, iluminação e câmera."
       ]
     },
     {
@@ -442,7 +442,7 @@
         "Iniciar áudio somente após interação do usuário."
       ],
       "evidence": [
-        "Commit ed905a1: src/game/audio.ts sintetiza efeitos e ambiência com Web Audio, sem samples externos.",
+        "Commit e98364e: src/game/audio.ts sintetiza efeitos e ambiência com Web Audio, sem samples externos.",
         "src/game/runtime.ts oferece volume/silêncio, início após interação e descarte do áudio ao sair."
       ]
     },
@@ -465,8 +465,8 @@
         "Explicar controles e permitir pausar ou reiniciar a campanha."
       ],
       "evidence": [
-        "Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.",
-        "HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md."
+        "Commit e98364e: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.",
+        "HUD compacto corrigido e reinspecionado no commit 7a1e44b; ver docs/validacao.md."
       ]
     },
     {
@@ -487,8 +487,8 @@
         "Tratar dados ausentes, incompatíveis ou corrompidos sem travar o jogo."
       ],
       "evidence": [
-        "Commit 4cfefb7: serialize e loadSave implementam save versionado e validação; tests/model.test.ts cobre retomada e dados corrompidos.",
-        "Commit ed905a1: runtime integra localStorage, salvamento periódico e continuação."
+        "Commit 67f4979: serialize e loadSave implementam save versionado e validação; tests/model.test.ts cobre retomada e dados corrompidos.",
+        "Commit e98364e: runtime integra localStorage, salvamento periódico e continuação."
       ]
     },
     {
@@ -508,7 +508,7 @@
         "Permitir navegação dos menus por teclado, contraste e redução de efeitos."
       ],
       "evidence": [
-        "Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.",
+        "Commit e98364e: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.",
         "Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md."
       ]
     },
@@ -530,7 +530,7 @@
         "Abrir o jogo no navegador e adaptar layout para telas menores."
       ],
       "evidence": [
-        "Commit ed905a1: src/ui/landing.ts, landing.css, main.ts e index.html implementam apresentação, controles, créditos e abertura do jogo por importação dinâmica."
+        "Commit e98364e: src/ui/landing.ts, landing.css, main.ts e index.html implementam apresentação, controles, créditos e abertura do jogo por importação dinâmica."
       ]
     },
     {
@@ -551,7 +551,7 @@
         "Mostrar estado real das etapas e links remotos apenas quando existentes."
       ],
       "evidence": [
-        "Commit ed905a1: scripts/render-schedule.mjs e public/cronograma.html implementam Gantt interativo com as 37 tarefas e status derivados do JSON.",
+        "Commit e98364e: scripts/render-schedule.mjs e public/cronograma.html implementam Gantt interativo com as 37 tarefas e status derivados do JSON.",
         "src/ui/landing.ts contém o acesso ao cronograma; scripts/prepare-public.mjs prepara documentação para o site."
       ]
     },
@@ -577,7 +577,7 @@
         "Incluir casos de borda que possam comprometer a campanha."
       ],
       "evidence": [
-        "Commit 4cfefb7: tests/model.test.ts reúne 23 testes de regras, progressão, navegação, combate e persistência.",
+        "Commit 67f4979: tests/model.test.ts reúne 23 testes de regras, progressão, navegação, combate e persistência.",
         "tests/campaign.test.ts acrescenta o 24º teste: campanha completa em Sobrevivência por entradas normais, sem teleporte, alteração do relógio, injeção de recursos ou exclusão de inimigos.",
         "Execução verificada na sessão: 24 testes aprovados; campanha de 595,9 segundos simulados, 41 eliminações e saúde mínima 54. Esses segundos pertencem à simulação automatizada, não ao tempo real de desenvolvimento nem a uma partida manual."
       ]
@@ -602,7 +602,7 @@
         "Verificar inicialização, controles, pausa, reinício e layout estreito."
       ],
       "evidence": [
-        "QA no navegador: site em 390×844 e 844×390; jogo com mapa, diário, oficina, retomada, pistola e passagem às 18:00. HUD compacto reinspecionado sem sobreposição. Limite: toque em aparelho físico não testado. Ver docs/validacao.md e commit 81e1c72."
+        "QA no navegador: site em 390×844 e 844×390; jogo com mapa, diário, oficina, retomada, pistola e passagem às 18:00. HUD compacto reinspecionado sem sobreposição. Limite: toque em aparelho físico não testado. Ver docs/validacao.md e commit 7a1e44b."
       ]
     },
     {
@@ -623,7 +623,7 @@
         "Confirmar que a campanha é compreensível, alcançável e reiniciável."
       ],
       "evidence": [
-        "Commit 81e1c72: renderização Canvas 2D corrigida, cenário estático em cache, subpassos de simulação, coordenadas de mira e HUD compacto. Os 24 testes passaram; campanha legítima alcançou Compreensão em 595,9 segundos simulados."
+        "Commit 7a1e44b: renderização Canvas 2D corrigida, cenário estático em cache, subpassos de simulação, coordenadas de mira e HUD compacto. Os 24 testes passaram; campanha legítima alcançou Compreensão em 595,9 segundos simulados."
       ]
     },
     {
@@ -663,7 +663,7 @@
         "Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias."
       ],
       "evidence": [
-        "Build de produção e typecheck aprovados no commit 09ffef2; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.",
+        "Build de produção e typecheck aprovados no commit 85d7e99; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.",
         "scripts/prepare-public.mjs gera downloads do código e histórico; git bundle verify confirmou histórico completo e válido."
       ]
     },
@@ -681,11 +681,12 @@
       "status": "completed",
       "acceptance": [
         "Revisar histórico real e associar etapas às alterações.",
-        "Preservar autoria e datas reais sem recriar evolução fictícia."
+        "Preservar datas, conteúdo e sequência real de desenvolvimento; documentar ajustes de metadados de autoria."
       ],
       "evidence": [
-        "Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 81e1c72 registra correções e campanha completa; 09ffef2 registra guia, licenças e pacote.",
-        "A página projeto.html apresenta automaticamente o log e SHA exatos do build; o bundle preserva todos os commits."
+        "Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 7a1e44b registra correções e campanha completa; 85d7e99 registra guia, licenças e pacote.",
+        "A página projeto.html apresenta automaticamente o log e SHA exatos do build; o bundle preserva todos os commits.",
+        "Autoria registrada normalizada para DevArthur16, com datas, mensagens e árvores dos commits de desenvolvimento preservadas; correspondência de identificadores documentada em docs/historico.md."
       ]
     },
     {
@@ -706,7 +707,7 @@
       ],
       "evidence": [
         "Repositório público: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
-        "Histórico original importado e verificado até a41ebe4802b2d1d96670efe7c5dcee8c08e16e84, preservando os commits; push normal sem force.",
+        "Histórico de desenvolvimento disponível até 599ef7cce8b6a2e63a0b84f427b5f8b68b1aafc1. A importação inicial usou push normal; a normalização posterior da autoria para DevArthur16 foi autorizada pelo proprietário e alterou os identificadores. Consulte docs/historico.md.",
         "Execução de importação: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684"
       ]
     },
@@ -800,7 +801,7 @@
   ],
   "publication": {
     "repository_url": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
-    "source_commit": "a41ebe4802b2d1d96670efe7c5dcee8c08e16e84",
+    "source_commit": "599ef7cce8b6a2e63a0b84f427b5f8b68b1aafc1",
     "import_run_url": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684",
     "project_url": "https://github.com/users/DevArthur16/projects/1/views/1",
     "pages_verified": true,
