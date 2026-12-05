@@ -101,3 +101,7 @@ node --import tsx --test tests/campaign.test.ts
 ```
 
 Ao alterar regras, mapa ou custos, execute novamente os testes pertinentes e atualize as métricas com o novo resultado. Ao concluir o ajuste de layout ou a publicação, acrescente a evidência observada e o SHA correspondente. Não transforme resultados desta versão em aprovação automática de mudanças posteriores.
+
+## Verificação do pacote
+
+No commit `09ffef2`, o build de produção com typecheck e a suíte de 24 testes passaram. O ZIP de código foi extraído em uma pasta separada: continha 57 entradas, incluindo o runtime, o teste de campanha e a documentação, sem PDF ou dependências. O build da cópia sem `.git` passou usando as dependências já instaladas do projeto; não se afirma uma segunda instalação de rede. `git bundle verify` confirmou histórico completo. O fechamento seguinte altera apenas o registro de evidências, sem mudança nas regras ou na interface validadas.

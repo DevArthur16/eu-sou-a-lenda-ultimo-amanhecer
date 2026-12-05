@@ -83,8 +83,7 @@
         "Registrar commits incrementais de etapas efetivamente implementadas."
       ],
       "evidence": [
-        "Commit 6e94497 iniciou a estrutura e o .gitignore.",
-        "git log confirma cinco commits incrementais reais: 6e94497, 701e8a5, ef2ec8f, 4cfefb7 e ed905a1."
+        "Commits incrementais reais preservados desde 6e94497; git log e o bundle registram estrutura, livro/plano, arte, regras, integração, correções e documentação com autoria e datas originais."
       ]
     },
     {
@@ -658,14 +657,14 @@
       "dependencies": [
         "T30"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Executar typecheck, testes e build finais do mesmo código entregue.",
         "Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias."
       ],
       "evidence": [
-        "package.json define build com TypeScript, geração do cronograma, preparação da documentação pública e Vite.",
-        "Build e empacotamento definitivos devem corresponder ao código após a QA; essa verificação final ainda está em andamento."
+        "Build de produção e typecheck aprovados no commit 09ffef2; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.",
+        "scripts/prepare-public.mjs gera downloads do código e histórico; git bundle verify confirmou histórico completo e válido."
       ]
     },
     {
@@ -679,14 +678,14 @@
       "dependencies": [
         "T31"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Revisar histórico real e associar etapas às alterações.",
         "Preservar autoria e datas reais sem recriar evolução fictícia."
       ],
       "evidence": [
-        "git log confirma cinco commits reais: 6e94497 (estrutura), 701e8a5 (leitura/plano), ef2ec8f (arte), 4cfefb7 (modelo/testes) e ed905a1 (integração).",
-        "Há ajustes e arquivos posteriores no checkout; revisão final e registro dessas alterações ainda em andamento."
+        "Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 81e1c72 registra correções e campanha completa; 09ffef2 registra guia, licenças e pacote.",
+        "A página projeto.html apresenta automaticamente o log e SHA exatos do build; o bundle preserva todos os commits."
       ]
     },
     {
@@ -786,13 +785,13 @@
         "T34",
         "T36"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "acceptance": [
         "Fornecer jogo, site, repositório e projeto quando realmente disponíveis.",
         "Informar separadamente qualquer etapa ainda bloqueada e como retomá-la."
       ],
       "evidence": [
-        "Entrega final pendente de fechamento da QA, empacotamento e apresentação dos resultados com os bloqueios externos claramente identificados."
+        "Jogo, Gantt, página de código/documentação e downloads preparados e verificados. Prévia hospedada em preparação; repositório GitHub, Pages e Project dependem de login no navegador."
       ]
     }
   ]

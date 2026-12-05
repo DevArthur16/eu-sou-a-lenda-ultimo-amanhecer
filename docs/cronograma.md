@@ -12,12 +12,12 @@ A fonte editável é [tarefas.json](tarefas.json). A versão [tarefas.csv](taref
 
 | Estado | Tarefas | Quantidade |
 | --- | --- | --- |
-| Concluídas | T01–T30 | 30 |
-| Em andamento | T31–T32 | 2 |
+| Concluídas | T01–T32 | 32 |
+| Em andamento | T37 | 1 |
 | Bloqueadas por acesso ao GitHub | T33–T36 | 4 |
-| Pendente | T37 | 1 |
+| Pendentes | — | 0 |
 
-**Conclusão documentada: 30 de 37 tarefas (81%, arredondado).** Implementação, QA visual e documentação foram concluídas dentro dos limites registrados em `docs/validacao.md`. O empacotamento e a conferência final dos commits estão em andamento.
+**Conclusão documentada: 32 de 37 tarefas (86%, arredondado).** Implementação, QA visual, documentação, build e pacote foram concluídos dentro dos limites de `docs/validacao.md`. A entrega da prévia jogável está em andamento; as quatro etapas do GitHub aguardam autenticação.
 
 A sessão confirmou 24 testes aprovados. `tests/campaign.test.ts` concluiu a campanha em modo Sobrevivência, com entradas normais, sem teleporte, manipulação do relógio, injeção de recursos, remoção de inimigos ou invulnerabilidade. O resultado foi **595,9 segundos simulados, 41 eliminações e saúde mínima 54**. Isso comprova a estratégia testada na simulação; não é uma medição de horas de trabalho nem uma afirmação de partida manual completa.
 
@@ -74,15 +74,15 @@ gantt
     T29 Corrigir falhas e equilibrar a campanha :done, t29, 2026-12-05 21:20, 25m
     section Entrega
     T30 Consolidar documentação e evidências :done, t30, 2026-12-05 21:45, 15m
-    T31 Executar build final e empacotar entrega :active, t31, 2026-12-05 22:00, 15m
-    T32 Conferir commits e rastreabilidade :active, t32, 2026-12-05 22:15, 10m
+    T31 Executar build final e empacotar entrega :done, t31, 2026-12-05 22:00, 15m
+    T32 Conferir commits e rastreabilidade :done, t32, 2026-12-05 22:15, 10m
     section Publicação
     T33 Autenticar GitHub e publicar o repositório :crit, t33, 2026-12-05 22:25, 10m
     T34 Publicar e verificar GitHub Pages :crit, t34, 2026-12-05 22:35, 15m
     T35 Criar GitHub Projects e popular tarefas :crit, t35, 2026-12-05 22:35, 20m
     T36 Configurar Roadmap e conferir Gantt :crit, t36, 2026-12-05 22:55, 10m
     section Entrega
-    T37 Entregar links, código e instruções :t37, 2026-12-05 23:05, 10m
+    T37 Entregar links, código e instruções :active, t37, 2026-12-05 23:05, 10m
 ```
 
 ## Dependências e critérios de aceite
@@ -119,13 +119,13 @@ gantt
 | T28 | Validar jogo no navegador e responsividade | Concluída | T20, T21, T24, T25 | Jogar os fluxos disponíveis, conferir console e inspecionar a tela. Verificar inicialização, controles, pausa, reinício e layout estreito. |
 | T29 | Corrigir falhas e equilibrar a campanha | Concluída | T27, T28 | Resolver falhas observadas em navegação, combate e progressão. Confirmar que a campanha é compreensível, alcançável e reiniciável. |
 | T30 | Consolidar documentação e evidências | Concluída | T29 | Documentar execução, arquitetura, comandos, assets e limitações. Atualizar status das tarefas somente com evidências verificadas. |
-| T31 | Executar build final e empacotar entrega | Em andamento | T30 | Executar typecheck, testes e build finais do mesmo código entregue. Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias. |
-| T32 | Conferir commits e rastreabilidade | Em andamento | T31 | Revisar histórico real e associar etapas às alterações. Preservar autoria e datas reais sem recriar evolução fictícia. |
+| T31 | Executar build final e empacotar entrega | Concluída | T30 | Executar typecheck, testes e build finais do mesmo código entregue. Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias. |
+| T32 | Conferir commits e rastreabilidade | Concluída | T31 | Revisar histórico real e associar etapas às alterações. Preservar autoria e datas reais sem recriar evolução fictícia. |
 | T33 | Autenticar GitHub e publicar o repositório | Bloqueada | T32 | Validar conta, proprietário e nome do repositório. Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível. |
 | T34 | Publicar e verificar GitHub Pages | Bloqueada | T33 | Habilitar Pages com GitHub Actions e executar workflow. Confirmar deploy bem-sucedido e acesso pelo endereço real do site. |
 | T35 | Criar GitHub Projects e popular tarefas | Bloqueada | T03, T33 | Criar ou reutilizar projeto com issues, datas, status e dependências descritas. Vincular o projeto ao repositório e preservar itens existentes. |
 | T36 | Configurar Roadmap e conferir Gantt | Bloqueada | T35 | Selecionar layout Roadmap e campos Start date e Target date. Conferir cronograma por datas; manter Gantt por horas na documentação. |
-| T37 | Entregar links, código e instruções | Pendente | T34, T36 | Fornecer jogo, site, repositório e projeto quando realmente disponíveis. Informar separadamente qualquer etapa ainda bloqueada e como retomá-la. |
+| T37 | Entregar links, código e instruções | Em andamento | T34, T36 | Fornecer jogo, site, repositório e projeto quando realmente disponíveis. Informar separadamente qualquer etapa ainda bloqueada e como retomá-la. |
 
 ## Commits reais conferidos
 
@@ -136,8 +136,10 @@ gantt
 | `ef2ec8f` | art: desenha bairro personagens e ilustracao original em Canvas e SVG |
 | `4cfefb7` | feat: implementa sobrevivencia pesquisa combate e finais com 23 testes |
 | `ed905a1` | feat: integra jogo Excalibur site editorial audio e cronograma interativo |
+| `81e1c72` | fix: estabiliza renderizacao controles e HUD e valida campanha completa |
+| `09ffef2` | docs: entrega guia licencas evidencias e downloads com historico Git |
 
-O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o teste completo de campanha. O histórico preserva autores e datas reais; não há commits retroativos.
+O histórico preserva autores e datas reais. A página de entrega gera a lista completa a partir do HEAD de cada build, incluindo o fechamento documental posterior.
 
 ## Evidências por tarefa
 
@@ -165,8 +167,7 @@ O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o
 
 **Estado:** Concluída.
 
-- Commit 6e94497 iniciou a estrutura e o .gitignore.
-- git log confirma cinco commits incrementais reais: 6e94497, 701e8a5, ef2ec8f, 4cfefb7 e ed905a1.
+- Commits incrementais reais preservados desde 6e94497; git log e o bundle registram estrutura, livro/plano, arte, regras, integração, correções e documentação com autoria e datas originais.
 
 ### T05 — Preparar Excalibur, TypeScript e build
 
@@ -290,7 +291,7 @@ O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o
 **Estado:** Concluída.
 
 - Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.
-- O HUD em telas baixas foi refinado e reinspecionado; os detalhes estão em docs/validacao.md.
+- A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29.
 
 ### T23 — Implementar salvamento local e retomada
 
@@ -304,7 +305,7 @@ O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o
 **Estado:** Concluída.
 
 - Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.
-- Responsividade e HUD compacto inspecionados; toque físico continua fora da validação.
+- Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29.
 
 ### T25 — Construir site de apresentação e acesso ao jogo
 
@@ -347,17 +348,17 @@ O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o
 
 ### T31 — Executar build final e empacotar entrega
 
-**Estado:** Em andamento.
+**Estado:** Concluída.
 
-- package.json define build com TypeScript, geração do cronograma, preparação da documentação pública e Vite.
-- Build e empacotamento definitivos devem corresponder ao código após a QA; essa verificação final ainda está em andamento.
+- Build de produção e typecheck aprovados no commit 09ffef2; 24 testes passaram. ZIP de 57 entradas inspecionado sem PDF ou node_modules; compilação da cópia extraída sem .git também passou, usando as dependências já instaladas.
+- scripts/prepare-public.mjs gera downloads do código e histórico; git bundle verify confirmou histórico completo e válido.
 
 ### T32 — Conferir commits e rastreabilidade
 
-**Estado:** Em andamento.
+**Estado:** Concluída.
 
-- git log confirma cinco commits reais: 6e94497 (estrutura), 701e8a5 (leitura/plano), ef2ec8f (arte), 4cfefb7 (modelo/testes) e ed905a1 (integração).
-- Há ajustes e arquivos posteriores no checkout; revisão final e registro dessas alterações ainda em andamento.
+- Histórico incremental conferido: estrutura, análise/plano, arte, modelo, integração, correções e documentação, com datas reais. Commit 81e1c72 registra correções e campanha completa; 09ffef2 registra guia, licenças e pacote.
+- A página projeto.html apresenta automaticamente o log e SHA exatos do build; o bundle preserva todos os commits.
 
 ### T33 — Autenticar GitHub e publicar o repositório
 
@@ -389,9 +390,9 @@ O commit `81e1c72` acrescentou correções de renderização, controles, HUD e o
 
 ### T37 — Entregar links, código e instruções
 
-**Estado:** Pendente.
+**Estado:** Em andamento.
 
-- Entrega final pendente de fechamento da QA, empacotamento e apresentação dos resultados com os bloqueios externos claramente identificados.
+- Jogo, Gantt, página de código/documentação e downloads preparados e verificados. Prévia hospedada em preparação; repositório GitHub, Pages e Project dependem de login no navegador.
 
 
 ## Como registrar o andamento
