@@ -79,9 +79,20 @@ Essas observações se referem ao Gantt do site, gerado a partir de `docs/tarefa
 
 ## Publicação externa
 
-**GitHub remoto, GitHub Pages e GitHub Projects continuam pendentes de autenticação neste registro.** Não há nesta seção uma confirmação de criação de repositório, sucesso de deploy ou configuração da view Roadmap.
+O login no GitHub foi concluído. O repositório público do projeto foi criado, e a execução de importação **47574235684** terminou com sucesso, preservando os oito commits originais. Na conferência posterior à importação, o planejamento continha **37 issues: 33 concluídas e 4 abertas**. Esses números registram aquele momento; a tabela abaixo apresenta o estado final conferido após Pages e Project.
 
-Os arquivos de workflow e o script de publicação são infraestrutura preparada. A conclusão dessas etapas exige respostas do GitHub, identificação do commit publicado, execução bem-sucedida do workflow e verificação dos endereços reais. O procedimento está em [publicação](publicacao.md).
+| Entrega | Estado final verificado | Evidência |
+| --- | --- | --- |
+| Repositório e histórico | Publicado; importação concluída com sucesso | [DevArthur16/eu-sou-a-lenda-ultimo-amanhecer](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer) · [Importação concluída](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684) |
+| GitHub Pages | Publicado; site e abertura da campanha conferidos no navegador | [Jogar](https://devarthur16.github.io/eu-sou-a-lenda-ultimo-amanhecer/) · [Deploy verificado](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574357770) |
+| GitHub Project e tarefas | Público; 37 tarefas em Done, vinculadas ao repositório | [Project / tabela](https://github.com/users/DevArthur16/projects/1/views/2) |
+| Roadmap / Gantt no GitHub | Visualização salva; 37 tarefas com Start date e Target date em 05/12/2026 | [Cronograma · Gantt](https://github.com/users/DevArthur16/projects/1/views/1) |
+| Estado final das issues | 37 concluídas / 0 abertas | [Sincronização final concluída](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47575695732) |
+| Versão verificada no deploy citado | Commit `5b7799b850ca8ce1d06a56865ce6b821f7e0a73c` | [Commit do primeiro deploy validado](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/commit/5b7799b850ca8ce1d06a56865ce6b821f7e0a73c) |
+
+A execução de Pages **47574357770** concluiu os jobs de build e deploy com sucesso. Os logs registram **24 testes aprovados e nenhuma falha**, incluindo a campanha de 595,9 segundos simulados. No endereço público, foram conferidos apresentação, cenário, início da campanha, mapa, pausa e salvamento ao voltar ao site. Nenhum erro originado pelo próprio site foi observado no console durante essa conferência. O SHA citado identifica o código desse deploy; a página `projeto.html` gera o SHA e o histórico exatos de cada build posterior.
+
+O histórico de desenvolvimento e as verificações locais continuam documentados nas outras seções. O procedimento de publicação e atualização está em [publicação](publicacao.md).
 
 ## Reproduzir e atualizar as evidências
 
@@ -105,3 +116,4 @@ Ao alterar regras, mapa ou custos, execute novamente os testes pertinentes e atu
 ## Verificação do pacote
 
 No commit `09ffef2`, o build de produção com typecheck e a suíte de 24 testes passaram. O ZIP de código foi extraído em uma pasta separada: continha 57 entradas, incluindo o runtime, o teste de campanha e a documentação, sem PDF ou dependências. O build da cópia sem `.git` passou usando as dependências já instaladas do projeto; não se afirma uma segunda instalação de rede. `git bundle verify` confirmou histórico completo. O fechamento seguinte altera apenas o registro de evidências, sem mudança nas regras ou na interface validadas.
+
