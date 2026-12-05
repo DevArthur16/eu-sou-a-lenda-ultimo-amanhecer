@@ -5,7 +5,7 @@
   "schedule_kind": "planned",
   "notes": [
     "As horas são estimativas de planejamento, não um registro retroativo de trabalho.",
-    "As etapas de autenticação e publicação dependem de acesso ao GitHub; os horários são condicionais.",
+    "Publicação e Project só são concluídos após confirmação explícita e verificação externa.",
     "Status devem ser atualizados apenas quando houver evidência de execução.",
     "Datas do GitHub Projects têm granularidade diária; o Gantt por horas fica nesta documentação."
   ],
@@ -466,7 +466,7 @@
       ],
       "evidence": [
         "Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.",
-        "A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29."
+        "HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md."
       ]
     },
     {
@@ -509,7 +509,7 @@
       ],
       "evidence": [
         "Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.",
-        "Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29."
+        "Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md."
       ]
     },
     {
@@ -699,14 +699,15 @@
       "dependencies": [
         "T32"
       ],
-      "status": "blocked",
+      "status": "completed",
       "acceptance": [
         "Validar conta, proprietário e nome do repositório.",
         "Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível."
       ],
       "evidence": [
-        "Conexão GitHub confirmada para DevArthur16, mas a integração disponível não oferece criação de repositório; a CLI gh está sem autenticação.",
-        "A tentativa em https://github.com/new foi redirecionada ao login. Nenhum repositório desta entrega foi publicado no GitHub."
+        "Repositório público: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
+        "Histórico original importado e verificado até a41ebe4802b2d1d96670efe7c5dcee8c08e16e84, preservando os commits; push normal sem force.",
+        "Execução de importação: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684"
       ]
     },
     {
@@ -720,14 +721,13 @@
       "dependencies": [
         "T33"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "acceptance": [
         "Habilitar Pages com GitHub Actions e executar workflow.",
         "Confirmar deploy bem-sucedido e acesso pelo endereço real do site."
       ],
       "evidence": [
-        "Commit 701e8a5: .github/workflows/pages.yml e scripts/github-publish.mjs estão preparados.",
-        "Bloqueada pela falta de repositório e sessão autorizada para publicação; deploy do GitHub Pages e URL acessível ainda não foram confirmados."
+        "Repositório e workflow de Pages preparados; publicação e verificação ainda em andamento."
       ]
     },
     {
@@ -742,14 +742,14 @@
         "T03",
         "T33"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "acceptance": [
         "Criar ou reutilizar projeto com issues, datas, status e dependências descritas.",
         "Vincular o projeto ao repositório e preservar itens existentes."
       ],
       "evidence": [
-        "As 37 tarefas estão em docs/tarefas.json, e scripts/github-publish.mjs prepara importação de issues, datas, fases e estados.",
-        "A integração conectada não oferece criação de Projects; o navegador exige login. Nenhum GitHub Project foi criado."
+        "As 37 tarefas estão sendo registradas como issues com critérios, datas e dependências.",
+        "Project em configuração: https://github.com/users/DevArthur16/projects/1/views/1"
       ]
     },
     {
@@ -763,14 +763,13 @@
       "dependencies": [
         "T35"
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "acceptance": [
         "Selecionar layout Roadmap e campos Start date e Target date.",
         "Conferir cronograma por datas; manter Gantt por horas na documentação."
       ],
       "evidence": [
-        "O Gantt local está implementado em public/cronograma.html, com dependências, filtros e critérios de aceite.",
-        "A view Roadmap no GitHub Projects ainda não foi criada nem configurada, pois o Project remoto está bloqueado por acesso."
+        "Gantt do site pronto; configuração e verificação do Roadmap no GitHub em andamento."
       ]
     },
     {
@@ -791,8 +790,18 @@
         "Informar separadamente qualquer etapa ainda bloqueada e como retomá-la."
       ],
       "evidence": [
-        "Jogo, Gantt, página de código/documentação e downloads preparados e verificados. Prévia hospedada em preparação; repositório GitHub, Pages e Project dependem de login no navegador."
+        "Jogo, código, documentação e histórico preservados no repositório: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
+        "Project: https://github.com/users/DevArthur16/projects/1/views/1",
+        "Entrega dos endereços definitivos em andamento."
       ]
     }
-  ]
+  ],
+  "publication": {
+    "repository_url": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
+    "source_commit": "a41ebe4802b2d1d96670efe7c5dcee8c08e16e84",
+    "import_run_url": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684",
+    "project_url": "https://github.com/users/DevArthur16/projects/1/views/1",
+    "pages_verified": false,
+    "project_verified": false
+  }
 }

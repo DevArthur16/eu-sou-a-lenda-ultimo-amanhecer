@@ -4,26 +4,17 @@
 **Data-base:** 5 de dezembro de 2026  
 **Fuso:** America/Manaus (UTC−4)
 
-Este é o planejamento da execução. As barras representam estimativas de início e término, incluindo trabalho paralelo; não afirmam que essas horas já foram trabalhadas. A evidência de execução é o histórico Git, os resultados de validação e o campo `evidence` de cada tarefa. A publicação depende da autenticação e das permissões do GitHub.
+Este é o planejamento da execução. As barras representam estimativas de início e término, incluindo trabalho paralelo; não afirmam que essas horas já foram trabalhadas. A evidência de execução é o histórico Git, os resultados de validação e o campo `evidence` de cada tarefa. O estado da publicação é confirmado separadamente para repositório, Pages e Project.
 
 A fonte editável é [tarefas.json](tarefas.json). A versão [tarefas.csv](tarefas.csv) pode ser aberta em uma planilha. O script [github-publish.mjs](../scripts/github-publish.mjs) cria issues e campos no GitHub Projects a partir do JSON. O CSV não pressupõe importação nativa pelo Projects.
 
 ## Situação documentada da execução
 
-| Estado | Tarefas | Quantidade |
-| --- | --- | --- |
-| Concluídas | T01–T32 | 32 |
-| Em andamento | T37 | 1 |
-| Bloqueadas por acesso ao GitHub | T33–T36 | 4 |
-| Pendentes | — | 0 |
+**33 de 37 tarefas concluídas.** O repositório e os commits originais estão publicados. Pages: em andamento. Project/Roadmap: em andamento.
 
-**Conclusão documentada: 32 de 37 tarefas (86%, arredondado).** Implementação, QA visual, documentação, build e pacote foram concluídos dentro dos limites de `docs/validacao.md`. A entrega da prévia jogável está em andamento; as quatro etapas do GitHub aguardam autenticação.
+[Repositório](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer) · [Project/Roadmap](https://github.com/users/DevArthur16/projects/1/views/1)
 
-A sessão confirmou 24 testes aprovados. `tests/campaign.test.ts` concluiu a campanha em modo Sobrevivência, com entradas normais, sem teleporte, manipulação do relógio, injeção de recursos, remoção de inimigos ou invulnerabilidade. O resultado foi **595,9 segundos simulados, 41 eliminações e saúde mínima 54**. Isso comprova a estratégia testada na simulação; não é uma medição de horas de trabalho nem uma afirmação de partida manual completa.
-
-O GitHub está conectado à conta **DevArthur16**, mas a integração disponível não cria repositórios, Pages ou Projects. A CLI está sem autenticação e a tentativa de criação pelo navegador chegou à tela de login. Por isso, as tarefas de publicação continuam bloqueadas; a presença de scripts e workflows não equivale a uma publicação realizada.
-
-As posições e durações das barras abaixo continuam sendo a **linha-base planejada**. Seus marcadores indicam o andamento documentado: `done` = concluída, `active` = em andamento e `crit` = bloqueada. Não foram acrescentados horários reais de início ou término.
+As datas e horas das barras são a linha-base planejada, não horas trabalhadas. A confirmação de Pages e Project depende dos campos explícitos do despacho e não é inferida da criação das issues.
 
 ## Diagrama de Gantt
 
@@ -77,10 +68,10 @@ gantt
     T31 Executar build final e empacotar entrega :done, t31, 2026-12-05 22:00, 15m
     T32 Conferir commits e rastreabilidade :done, t32, 2026-12-05 22:15, 10m
     section Publicação
-    T33 Autenticar GitHub e publicar o repositório :crit, t33, 2026-12-05 22:25, 10m
-    T34 Publicar e verificar GitHub Pages :crit, t34, 2026-12-05 22:35, 15m
-    T35 Criar GitHub Projects e popular tarefas :crit, t35, 2026-12-05 22:35, 20m
-    T36 Configurar Roadmap e conferir Gantt :crit, t36, 2026-12-05 22:55, 10m
+    T33 Autenticar GitHub e publicar o repositório :done, t33, 2026-12-05 22:25, 10m
+    T34 Publicar e verificar GitHub Pages :active, t34, 2026-12-05 22:35, 15m
+    T35 Criar GitHub Projects e popular tarefas :active, t35, 2026-12-05 22:35, 20m
+    T36 Configurar Roadmap e conferir Gantt :active, t36, 2026-12-05 22:55, 10m
     section Entrega
     T37 Entregar links, código e instruções :active, t37, 2026-12-05 23:05, 10m
 ```
@@ -121,10 +112,10 @@ gantt
 | T30 | Consolidar documentação e evidências | Concluída | T29 | Documentar execução, arquitetura, comandos, assets e limitações. Atualizar status das tarefas somente com evidências verificadas. |
 | T31 | Executar build final e empacotar entrega | Concluída | T30 | Executar typecheck, testes e build finais do mesmo código entregue. Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias. |
 | T32 | Conferir commits e rastreabilidade | Concluída | T31 | Revisar histórico real e associar etapas às alterações. Preservar autoria e datas reais sem recriar evolução fictícia. |
-| T33 | Autenticar GitHub e publicar o repositório | Bloqueada | T32 | Validar conta, proprietário e nome do repositório. Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível. |
-| T34 | Publicar e verificar GitHub Pages | Bloqueada | T33 | Habilitar Pages com GitHub Actions e executar workflow. Confirmar deploy bem-sucedido e acesso pelo endereço real do site. |
-| T35 | Criar GitHub Projects e popular tarefas | Bloqueada | T03, T33 | Criar ou reutilizar projeto com issues, datas, status e dependências descritas. Vincular o projeto ao repositório e preservar itens existentes. |
-| T36 | Configurar Roadmap e conferir Gantt | Bloqueada | T35 | Selecionar layout Roadmap e campos Start date e Target date. Conferir cronograma por datas; manter Gantt por horas na documentação. |
+| T33 | Autenticar GitHub e publicar o repositório | Concluída | T32 | Validar conta, proprietário e nome do repositório. Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível. |
+| T34 | Publicar e verificar GitHub Pages | Em andamento | T33 | Habilitar Pages com GitHub Actions e executar workflow. Confirmar deploy bem-sucedido e acesso pelo endereço real do site. |
+| T35 | Criar GitHub Projects e popular tarefas | Em andamento | T03, T33 | Criar ou reutilizar projeto com issues, datas, status e dependências descritas. Vincular o projeto ao repositório e preservar itens existentes. |
+| T36 | Configurar Roadmap e conferir Gantt | Em andamento | T35 | Selecionar layout Roadmap e campos Start date e Target date. Conferir cronograma por datas; manter Gantt por horas na documentação. |
 | T37 | Entregar links, código e instruções | Em andamento | T34, T36 | Fornecer jogo, site, repositório e projeto quando realmente disponíveis. Informar separadamente qualquer etapa ainda bloqueada e como retomá-la. |
 
 ## Commits reais conferidos
@@ -291,7 +282,7 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 **Estado:** Concluída.
 
 - Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.
-- A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29.
+- HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md.
 
 ### T23 — Implementar salvamento local e retomada
 
@@ -305,7 +296,7 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 **Estado:** Concluída.
 
 - Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.
-- Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29.
+- Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md.
 
 ### T25 — Construir site de apresentação e acesso ao jogo
 
@@ -362,38 +353,38 @@ O histórico preserva autores e datas reais. A página de entrega gera a lista c
 
 ### T33 — Autenticar GitHub e publicar o repositório
 
-**Estado:** Bloqueada.
+**Estado:** Concluída.
 
-- Conexão GitHub confirmada para DevArthur16, mas a integração disponível não oferece criação de repositório; a CLI gh está sem autenticação.
-- A tentativa em https://github.com/new foi redirecionada ao login. Nenhum repositório desta entrega foi publicado no GitHub.
+- Repositório público: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer
+- Histórico original importado e verificado até a41ebe4802b2d1d96670efe7c5dcee8c08e16e84, preservando os commits; push normal sem force.
+- Execução de importação: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684
 
 ### T34 — Publicar e verificar GitHub Pages
 
-**Estado:** Bloqueada.
+**Estado:** Em andamento.
 
-- Commit 701e8a5: .github/workflows/pages.yml e scripts/github-publish.mjs estão preparados.
-- Bloqueada pela falta de repositório e sessão autorizada para publicação; deploy do GitHub Pages e URL acessível ainda não foram confirmados.
+- Repositório e workflow de Pages preparados; publicação e verificação ainda em andamento.
 
 ### T35 — Criar GitHub Projects e popular tarefas
 
-**Estado:** Bloqueada.
+**Estado:** Em andamento.
 
-- As 37 tarefas estão em docs/tarefas.json, e scripts/github-publish.mjs prepara importação de issues, datas, fases e estados.
-- A integração conectada não oferece criação de Projects; o navegador exige login. Nenhum GitHub Project foi criado.
+- As 37 tarefas estão sendo registradas como issues com critérios, datas e dependências.
+- Project em configuração: https://github.com/users/DevArthur16/projects/1/views/1
 
 ### T36 — Configurar Roadmap e conferir Gantt
 
-**Estado:** Bloqueada.
+**Estado:** Em andamento.
 
-- O Gantt local está implementado em public/cronograma.html, com dependências, filtros e critérios de aceite.
-- A view Roadmap no GitHub Projects ainda não foi criada nem configurada, pois o Project remoto está bloqueado por acesso.
+- Gantt do site pronto; configuração e verificação do Roadmap no GitHub em andamento.
 
 ### T37 — Entregar links, código e instruções
 
 **Estado:** Em andamento.
 
-- Jogo, Gantt, página de código/documentação e downloads preparados e verificados. Prévia hospedada em preparação; repositório GitHub, Pages e Project dependem de login no navegador.
-
+- Jogo, código, documentação e histórico preservados no repositório: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer
+- Project: https://github.com/users/DevArthur16/projects/1/views/1
+- Entrega dos endereços definitivos em andamento.
 
 ## Como registrar o andamento
 

@@ -8,16 +8,13 @@ Toda a arte de ambientação, os personagens, os ícones e os efeitos sonoros fo
 
 ## Estado da publicação
 
-O código, o site, o Gantt e a infraestrutura de publicação estão preparados localmente. **A autenticação no GitHub ainda está pendente nesta versão da documentação.** A existência dos workflows e do script não confirma que o repositório remoto, o GitHub Pages ou o GitHub Project tenham sido criados.
+[Repositório e commits](https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer) · [Project/Roadmap](https://github.com/users/DevArthur16/projects/1/views/1)
 
-| Entrega | Onde conferir |
-| --- | --- |
-| Site e jogo executáveis | Servidor local iniciado com `npm run dev`; build em `dist/` |
-| Cronograma de 37 tarefas | `cronograma.html` no site, [Gantt](docs/cronograma.md) e [dados editáveis](docs/tarefas.json) |
-| Histórico de desenvolvimento | `git log --reverse --stat` no checkout com a pasta Git |
-| Repositório, Pages e Projects | Dependem de autenticação e de verificação remota; veja [publicação](docs/publicacao.md) |
+O histórico original foi importado preservando os commits. **GitHub Pages:** publicação/verificação em andamento. **GitHub Project/Roadmap:** configuração/verificação em andamento.
 
-O pedido original menciona “Google Sites” e “Google Projects”, mas fornece links de **GitHub Pages** e **GitHub Projects**. A configuração entregue segue os serviços dos links.
+As 37 tarefas estão registradas em [docs/github-issues.json](docs/github-issues.json), com datas, critérios e evidências nos corpos das issues. O Gantt por horas está em [docs/cronograma.md](docs/cronograma.md) e em `cronograma.html` no site.
+
+O pedido menciona Google Sites e Google Projects, mas fornece links de GitHub Pages e GitHub Projects; a entrega segue os serviços dos links.
 
 ## Jogar
 
