@@ -18,6 +18,8 @@ O pedido menciona Google Sites e Google Projects, mas fornece links de GitHub Pa
 
 ## Jogar
 
+**[Jogar agora — versão pública no GitHub Pages](https://devarthur16.github.io/eu-sou-a-lenda-ultimo-amanhecer/)**
+
 Abra o site e selecione **Jogar agora**. Escolha um modo e comece a campanha. Havendo uma partida válida salva neste navegador, **Continuar jornada** permite retomá-la. Um save de campanha encerrada inicia uma nova jornada.
 
 O primeiro dia começa às **09:00**. A noite chega às **18:00** e termina às **06:00**. Os dias contam no amanhecer. A campanha apresenta sua decisão narrativa a partir do terceiro dia e encerra, no máximo, ao amanhecer seguinte ao terceiro ciclo. A estimativa exibida na abertura é de **10–18 minutos**; pausas, modo, descanso e a opção de aguardar o anoitecer alteram a duração real da sessão. Consulte o [guia sem spoilers](docs/como-jogar.md).
@@ -188,3 +190,4 @@ O **código, os textos de adaptação e os assets originais** são disponibiliza
 O romance *Eu Sou a Lenda*, seu título, personagens e demais elementos literários permanecem sujeitos aos direitos de seus respectivos titulares. A licença do projeto não concede direitos sobre o livro nem autoriza sua redistribuição. O PDF e sua extração integral não integram o repositório.
 
 **Excalibur 1.0.1** é uma dependência de terceiros sob BSD 2-Clause. Seu aviso e sua licença estão reproduzidos em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), separados da licença do código original.
+
