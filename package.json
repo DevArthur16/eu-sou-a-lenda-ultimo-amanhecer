@@ -1,0 +1,27 @@
+{
+  "name": "eu-sou-a-lenda-ultimo-amanhecer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Uma campanha de sobrevivência topdown inspirada no romance de Richard Matheson.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && node scripts/render-schedule.mjs && node scripts/prepare-public.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "publish:github": "node scripts/github-publish.mjs"
+  },
+  "dependencies": {
+    "excalibur": "1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

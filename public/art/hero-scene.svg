@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#12262F"/><stop offset=".48" stop-color="#45605F"/><stop offset=".82" stop-color="#697665"/><stop offset="1" stop-color="#202E2D"/></linearGradient>
+    <linearGradient id="road" x1="900" y1="472" x2="900" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#64716A"/><stop offset="1" stop-color="#142525"/></linearGradient>
+    <linearGradient id="roof" x1="1060" y1="365" x2="1080" y2="526" gradientUnits="userSpaceOnUse"><stop stop-color="#5F7168"/><stop offset="1" stop-color="#253C3C"/></linearGradient>
+    <linearGradient id="wall" x1="1051" y1="464" x2="1051" y2="683" gradientUnits="userSpaceOnUse"><stop stop-color="#829080"/><stop offset="1" stop-color="#445C53"/></linearGradient>
+    <linearGradient id="window" x1="1130" y1="500" x2="1130" y2="590" gradientUnits="userSpaceOnUse"><stop stop-color="#E8C98A"/><stop offset="1" stop-color="#C58845"/></linearGradient>
+    <linearGradient id="beam" x1="840" y1="709" x2="1100" y2="756" gradientUnits="userSpaceOnUse"><stop stop-color="#EDD5A1" stop-opacity=".45"/><stop offset="1" stop-color="#C9C395" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="450" x2="950" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#08161D" stop-opacity=".94"/><stop offset=".45" stop-color="#0A1B24" stop-opacity=".77"/><stop offset="1" stop-color="#0A1B24" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bottom" x1="800" y1="630" x2="800" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#0B1C21" stop-opacity="0"/><stop offset="1" stop-color="#0B1C21" stop-opacity=".83"/></linearGradient>
+    <radialGradient id="moonGlow"><stop stop-color="#B6C6A2" stop-opacity=".25"/><stop offset="1" stop-color="#B6C6A2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warmGlow"><stop stop-color="#E8BD6D" stop-opacity=".28"/><stop offset="1" stop-color="#E8BD6D" stop-opacity="0"/></radialGradient>
+    <pattern id="shingles" width="28" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H28M0 15H28M14 0V7M0 7H28M0 7V15M28 7V15" stroke="#B7C2A4" stroke-opacity=".14" stroke-width="1"/></pattern>
+    <pattern id="boards" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5H18" stroke="#203B35" stroke-opacity=".5"/><path d="M0 1H18" stroke="#BFC4A0" stroke-opacity=".15"/></pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch" seed="29"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".065"/></feComponentTransfer><feBlend mode="soft-light" in2="SourceGraphic"/></filter>
+    <g id="farTree"><path d="M-5 5L-2-30-28-35-10-45-37-49-15-61-30-66-9-80-16-86 0-108 15-84 9-80 32-65 14-60 37-47 12-43 31-31 4-29 7 5Z" fill="#1F3839"/><path d="M0-77V5M0-49-16-57M1-33 19-43" stroke="#42564D" stroke-width="2"/></g>
+    <g id="grass"><path d="M0 0-12-29-5-15-7-40 1-18 9-32 5-12 19-24 9 0Z" fill="#2E4438"/><path d="M-1 0-3-23M4 0 9-20" stroke="#657156" stroke-opacity=".6"/></g>
+    <g id="watcher"><ellipse cx="0" cy="-44" rx="7" ry="9" fill="#1A2A2C"/><path d="M-9-36-15-7-8-6-6-22-6 0-8 25-1 26 2 4 7 25 13 24 9-3 9-24 16-9 20-14 12-34 3-38Z" fill="#1A2A2C"/><path d="M-6-42-2-41M3-41 6-42" stroke="#B9A785" stroke-width="1.4"/></g>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="url(#sky)" d="M0 0H1600V900H0Z"/>
+    <circle cx="1274" cy="155" r="265" fill="url(#moonGlow)"/>
+    <circle cx="1274" cy="155" r="48" fill="#C5D0AF"/>
+    <path d="M1244 122C1223 146 1229 174 1254 191 1230 181 1219 154 1236 130Z" fill="#A2B79C"/>
+    <g fill="#A4B897" opacity=".3"><ellipse cx="1287" cy="140" rx="11" ry="9"/><ellipse cx="1256" cy="169" rx="8" ry="6"/><ellipse cx="1279" cy="182" rx="14" ry="5"/><circle cx="1267" cy="131" r="4"/></g>
+    <!-- Long, hand-drawn cloud banks. -->
+    <path d="M701 139C788 122 852 132 911 144 980 137 1015 139 1085 153 1175 145 1235 157 1358 168 1272 180 1189 179 1115 177 1017 181 950 162 861 166 802 164 741 154 701 139Z" fill="#44605E" opacity=".59"/>
+    <path d="M1089 225C1172 209 1235 215 1294 230 1399 216 1490 238 1600 225V259C1489 265 1433 251 1375 256 1269 244 1203 252 1089 225Z" fill="#728272" opacity=".28"/>
+    <path d="M345 279C452 256 524 276 601 278 673 264 744 279 829 300 887 294 959 300 1017 318 911 324 830 311 771 319 639 306 489 312 345 279Z" fill="#8D9780" opacity=".14"/>
+    <!-- A deserted, distant city. -->
+    <path d="M0 438 93 421 126 428 177 407 226 420 286 399 352 422 421 402 482 418 538 395 601 410 647 387 698 404 749 387 788 405 849 383 896 402 953 389 1010 408 1063 393 1119 417 1187 397 1241 421 1291 410 1333 426 1403 399 1471 429 1539 416 1600 436V545H0Z" fill="#334D4D"/>
+    <g fill="#2A4547"><path d="M629 433V354H663V433M674 434V376H702V434M717 438V321H755V438M764 439V365H789V439M802 439V343H846V439M859 440V382H887V440M914 443V355H937V443M955 442V396H982V442"/><path d="M731 321V308H738V321M741 308V290H744V321"/></g>
+    <g stroke="#7D8B73" stroke-opacity=".25" stroke-width="2"><path d="M636 365H657M636 374H657M636 383H657M724 333H747M724 343H747M724 353H747M724 363H747M810 355H839M810 365H839M810 375H839M919 367H932M919 377H932"/></g>
+    <path d="M0 478C266 451 412 462 637 477 853 455 1017 468 1169 478 1389 455 1459 467 1600 469V900H0Z" fill="#2D4540"/>
+    <!-- Road recedes into the one surviving house. -->
+    <path d="M709 474 802 474 1361 900H216Z" fill="url(#road)"/>
+    <path d="M709 474 731 474 329 900H216Z" fill="#3C5148"/>
+    <path d="M794 474 804 475 1375 900H1284Z" fill="#657260" opacity=".48"/>
+    <path d="M744 485 750 485 759 514 749 514ZM754 539 767 539 789 593 772 593ZM789 637 810 637 851 724 824 724ZM846 779 879 779 925 900H882Z" fill="#B1AD80" opacity=".44"/>
+    <g stroke="#1C3532" stroke-opacity=".58" stroke-width="2"><path d="M492 781 560 757 588 763 617 747 645 748 684 727M987 815 948 799 933 768 916 756M735 612 716 633 687 637 663 655M501 850 546 829 560 810M1047 863 1091 859 1106 873"/></g>
+    <g fill="#9CA189" opacity=".28"><path d="M522 812 533 808 538 811 526 814Z"/><path d="M689 687 697 685 699 687 692 689Z"/><path d="M891 755 904 757 899 759 890 758Z"/><path d="M1019 848 1025 845 1033 847 1027 850Z"/><path d="M468 881 479 879 482 882 471 884Z"/></g>
+    <!-- Houses opposite the shelter, all shutters closed. -->
+    <path d="M247 470 365 426 481 473 471 594 255 617Z" fill="#41544A" stroke="#233C36" stroke-width="3"/>
+    <path d="M224 474 361 404 501 468 492 485 363 431 238 492Z" fill="#233D3C" stroke="#718170" stroke-opacity=".4" stroke-width="2"/>
+    <path d="M263 489 263 605M281 484V603M299 479V600M317 474V598M335 468V595M352 462V593M370 463V590M388 470V588M406 477V585M424 484V582M442 491V580M460 497V578" stroke="#91A087" stroke-opacity=".15"/>
+    <path d="M285 499 319 492V533L285 539ZM402 496 438 508V545L402 536Z" fill="#132C2B" stroke="#819078" stroke-width="3"/>
+    <path d="M280 507 323 518M281 526 324 503M396 516 442 537M397 538 443 517" stroke="#657156" stroke-width="7"/>
+    <path d="M348 537 376 535V591L348 595Z" fill="#243D32" stroke="#819078" stroke-width="2"/>
+    <path d="M491 475 546 452 608 477 603 547 495 560Z" fill="#3B5349"/>
+    <path d="M476 478 546 438 621 478 611 487 546 457 488 491Z" fill="#294440"/>
+    <path d="M512 491 534 485V514L512 519ZM570 489 592 497V523L570 518Z" fill="#193630"/>
+    <use href="#farTree" transform="translate(625 506) scale(.73)"/><use href="#farTree" transform="translate(662 493) scale(.51)"/><use href="#farTree" transform="translate(817 482) scale(.46)"/>
+    <!-- Neville's house: the only warm light on the street. -->
+    <ellipse cx="1152" cy="579" rx="269" ry="196" fill="url(#warmGlow)"/>
+    <path d="M1002 476 1217 459 1369 535 1366 671 1005 678Z" fill="url(#wall)" stroke="#223D36" stroke-width="4"/>
+    <path d="M1217 459 1369 535 1366 671 1216 647Z" fill="#3D554B"/>
+    <path d="M1002 476 1217 459V652L1005 678Z" fill="url(#boards)"/>
+    <path d="M1217 459 1369 535 1366 671 1216 647Z" fill="url(#boards)" opacity=".6"/>
+    <path d="M963 490 1090 355 1268 367 1397 530 1370 546 1210 486 1000 513Z" fill="#142F32" stroke="#8E9B80" stroke-width="3"/>
+    <path d="M971 485 1093 358 1264 370 1207 481 997 507Z" fill="url(#roof)"/>
+    <path d="M971 485 1093 358 1264 370 1207 481 997 507Z" fill="url(#shingles)"/>
+    <path d="M1264 370 1386 527 1207 481Z" fill="#354D49"/>
+    <path d="M1264 370 1386 527 1207 481Z" fill="url(#shingles)" opacity=".55"/>
+    <path d="M1090 355 1268 367 1264 374 1095 362Z" fill="#99A48B"/>
+    <path d="M970 486 999 508 1207 482 1386 528" stroke="#A5AC8F" stroke-width="3"/>
+    <path d="M1164 393V330L1201 333V409Z" fill="#6B6F57" stroke="#263E35" stroke-width="3"/>
+    <path d="M1160 330V322L1206 325V336Z" fill="#A3A386"/>
+    <path d="M1164 347 1201 350M1164 362 1201 365M1164 377 1201 380M1182 348V363M1172 363V378M1190 377V393" stroke="#283E34" stroke-width="2" opacity=".7"/>
+    <path d="M1185 320C1168 299 1189 286 1171 267 1155 247 1168 234 1156 210" stroke="#95A18B" stroke-opacity=".14" stroke-width="18" stroke-linecap="round"/>
+    <!-- A boarded picture window. -->
+    <path d="M1034 524 1102 515V590L1034 599Z" fill="#24382B" stroke="#BAC09C" stroke-width="5"/>
+    <path d="M1040 529 1096 522V585L1040 592Z" fill="url(#window)"/>
+    <path d="M1068 526V590M1039 559 1097 553" stroke="#596747" stroke-width="4"/>
+    <path d="M1030 542 1108 561M1030 580 1108 532" stroke="#756448" stroke-width="10"/>
+    <path d="M1030 541 1108 560M1030 578 1108 530" stroke="#C2A371" stroke-width="3"/>
+    <g fill="#394534"><circle cx="1040" cy="544" r="2"/><circle cx="1098" cy="559" r="2"/><circle cx="1040" cy="574" r="2"/><circle cx="1098" cy="536" r="2"/></g>
+    <!-- Door and porch, bulb, garlic garland. -->
+    <path d="M1138 515 1190 509V647L1138 654Z" fill="#B4B18B"/>
+    <path d="M1144 520 1184 515V645L1144 650Z" fill="#263E33"/>
+    <path d="M1149 526 1179 523V572L1149 575Z" fill="#C7A464" opacity=".8"/>
+    <path d="M1149 590 1179 586V634L1149 638Z" stroke="#536448" stroke-width="2"/>
+    <circle cx="1178" cy="581" r="2.5" fill="#C4BA87"/>
+    <path d="M1133 508Q1161 521 1196 500" stroke="#A09A68" stroke-width="2"/>
+    <g fill="#D0CFAB"><ellipse cx="1138" cy="511" rx="3" ry="5"/><ellipse cx="1149" cy="515" rx="3" ry="5"/><ellipse cx="1161" cy="516" rx="3" ry="5"/><ellipse cx="1173" cy="514" rx="3" ry="5"/><ellipse cx="1185" cy="509" rx="3" ry="5"/></g>
+    <path d="M1115 507 1205 496 1213 511 1117 524Z" fill="#66765A" stroke="#273F33" stroke-width="3"/>
+    <path d="M1119 522V654M1204 512V648" stroke="#B3B18B" stroke-width="5"/>
+    <path d="M1119 522V654M1204 512V648" stroke="#5B7057" stroke-width="2"/>
+    <path d="M1122 650 1207 641 1238 662 1142 676Z" fill="#717A5D" stroke="#2E4737" stroke-width="3"/>
+    <path d="M1142 677 1238 663V674L1142 688Z" fill="#465D48"/>
+    <path d="M1143 688 1240 673 1251 682 1148 699 1122 683Z" fill="#7C8262"/>
+    <path d="M1148 699 1251 682V690L1148 709Z" fill="#394F3D"/>
+    <path d="M1208 534 1220 536V554L1208 551Z" fill="#E9C982" stroke="#B3AA7C" stroke-width="2"/>
+    <path d="M1206 532 1213 526 1223 535Z" fill="#334D3E"/>
+    <ellipse cx="1215" cy="544" rx="55" ry="55" fill="url(#warmGlow)"/>
+    <path d="M1280 542 1328 562V616L1280 600Z" fill="#162F2A" stroke="#9DA58B" stroke-width="4"/>
+    <path d="M1286 550 1322 565V609L1286 596Z" fill="#908A5C"/>
+    <path d="M1303 556V602M1284 572 1324 587" stroke="#415940" stroke-width="3"/>
+    <path d="M1276 572 1333 584M1279 594 1331 568" stroke="#566447" stroke-width="8"/>
+    <path d="M1370 541 1370 674" stroke="#A0A789" stroke-width="3"/>
+    <!-- Low picket fence breaks along the garden. -->
+    <path d="M946 685 1104 685M1266 704 1490 750" stroke="#899074" stroke-width="6"/>
+    <path d="M946 704 1104 704M1266 725 1490 772" stroke="#5F755A" stroke-width="5"/>
+    <g fill="#A0A486" stroke="#3F5741" stroke-width="2"><path d="M947 720V672L951 666 956 672V720ZM971 720V674L976 668 981 674V720ZM997 720V673L1002 667 1007 673V720ZM1024 721V674L1029 668 1034 674V722ZM1051 722V674L1056 668 1061 674V722ZM1078 724V674L1083 668 1088 674V724Z"/><path d="M1274 739V694L1278 687 1283 696V741ZM1305 745V700L1310 694 1315 702V748ZM1338 752V707L1343 701 1348 709V755ZM1371 760V714L1376 708 1381 716V763ZM1404 767V721L1409 715 1414 723V770ZM1437 774V728L1442 722 1447 730V777ZM1470 781V735L1475 729 1480 737V784Z"/></g>
+    <!-- Street light leans, powerless. -->
+    <path d="M649 681 653 375Q655 359 671 359L700 363" stroke="#203A36" stroke-width="8"/>
+    <path d="M646 681 651 375Q653 358 670 357L700 361" stroke="#809079" stroke-width="3"/>
+    <path d="M687 359 708 361 713 369 687 366Z" fill="#435B4E" stroke="#7D8F75" stroke-width="2"/>
+    <path d="M655 410C845 425 930 383 1069 396" stroke="#2A4540" stroke-width="2"/>
+    <!-- Abandoned station wagon. -->
+    <path d="M346 705 375 662 475 643 533 668 552 716 530 738 366 750 337 733Z" fill="#253B33" stroke="#1B322C" stroke-width="4"/>
+    <path d="M375 667 474 649 511 671 479 689 359 710Z" fill="#7D876A"/>
+    <path d="M381 672 411 666 403 690 368 699ZM419 664 471 655 496 672 412 688Z" fill="#233F3C" stroke="#A2A88A" stroke-width="2"/>
+    <path d="M355 710 479 689 531 697 544 721 365 742 345 731Z" fill="#727F60"/>
+    <path d="M479 691 510 673 531 697Z" fill="#91A085"/>
+    <path d="M402 695 402 733M448 688 450 727" stroke="#354F39" stroke-width="2"/>
+    <path d="M410 704 421 702M455 696 465 695" stroke="#C4BFA0" stroke-width="3"/>
+    <path d="M348 730 531 709M359 716 471 697" stroke="#B9B498" stroke-width="2" opacity=".6"/>
+    <ellipse cx="384" cy="739" rx="17" ry="21" fill="#142A25"/><ellipse cx="384" cy="739" rx="8" ry="12" fill="#6D7D65"/><ellipse cx="505" cy="723" rx="16" ry="20" fill="#142A25"/><ellipse cx="505" cy="723" rx="7" ry="11" fill="#758067"/>
+    <path d="M530 705 538 708 542 719 532 718Z" fill="#B7B99B"/><path d="M348 715 355 715V726L347 727Z" fill="#A36649"/>
+    <path d="M480 657 488 667 477 674M439 661 435 670 440 677" stroke="#8FA592" stroke-width="1.5"/>
+    <path d="M371 713 379 715 375 721M455 715 463 713 468 717" stroke="#A7986E" stroke-width="3"/>
+    <!-- Waiting figures are small, almost confused, beneath the trees. -->
+    <use href="#watcher" transform="translate(905 583) scale(.68)"/>
+    <use href="#watcher" transform="translate(959 622) scale(.82)"/>
+    <use href="#watcher" transform="translate(1413 660) scale(.89)"/>
+    <use href="#watcher" transform="translate(586 610) scale(.56)"/>
+    <use href="#watcher" transform="translate(905 513) scale(.39)"/>
+    <!-- Neville, coat and stake, seen from behind. -->
+    <ellipse cx="817" cy="800" rx="64" ry="13" fill="#142826" opacity=".65"/>
+    <path d="M803 737 795 793 807 799 821 754 828 798 842 797 836 737Z" fill="#24372F" stroke="#101F1E" stroke-width="3"/>
+    <path d="M793 793 790 802 809 803 810 794M827 797 828 805 849 804 842 796" fill="#182A25"/>
+    <path d="M797 666 781 680 771 714 783 721 799 697 795 743Q818 755 841 741L836 694 851 717 865 712 849 676 830 666Z" fill="#A49464" stroke="#22382E" stroke-width="3"/>
+    <path d="M798 677 792 720 798 744Q818 753 838 741L831 681Z" fill="#7B7E54"/>
+    <path d="M784 685 777 712 782 714M842 682 856 709" stroke="#C2AF79" stroke-width="3"/>
+    <path d="M803 677 801 719M825 679 832 719" stroke="#364A33" stroke-width="5"/>
+    <path d="M799 686Q814 680 829 687L833 719Q817 728 799 720Z" fill="#536343" stroke="#2A412E" stroke-width="3"/>
+    <path d="M803 693 826 693 828 713 803 716Z" fill="#71805A"/>
+    <path d="M807 694V711M822 694V711" stroke="#B1A57A" stroke-width="3"/>
+    <path d="M806 669 805 657 827 657 827 671" fill="#B8A77E"/>
+    <path d="M803 653Q799 635 812 631Q830 627 833 644L830 661 820 666 807 663Z" fill="#BBAA80" stroke="#2B3D2E" stroke-width="2"/>
+    <path d="M802 649 800 638 809 629 823 628 832 636 835 647 828 651 825 642 810 645 808 654Z" fill="#3B4130"/>
+    <path d="M782 715 777 723 782 730 790 721Z" fill="#C6B38A"/>
+    <path d="M777 726 760 767 758 776 765 770 784 728Z" fill="#D0BD8C" stroke="#3B4A32" stroke-width="2"/>
+    <path d="M855 711 862 720 871 716 865 708Z" fill="#CFBD91"/>
+    <path d="M864 712 879 713 878 720 865 719Z" fill="#2F4536" stroke="#899774"/>
+    <path d="M878 713 1170 663 1161 812 877 721Z" fill="url(#beam)"/>
+    <path d="M878 713V720" stroke="#E6D7AA" stroke-width="3"/>
+    <!-- Foreground trees frame the illustration. -->
+    <path d="M1504 893 1486 705 1495 529 1485 354 1458 281 1469 262 1506 339 1510 442 1547 360 1558 350 1547 399 1525 465 1529 571 1568 490 1584 488 1550 563 1539 656 1556 900Z" fill="#102B2D"/>
+    <path d="M1495 533 1444 474 1421 427 1403 417 1422 465 1489 551M1513 442 1568 398 1594 348 1600 374 1581 423 1527 470" fill="#102B2D"/>
+    <path d="M1507 883 1502 703 1514 532M1514 449 1500 353" stroke="#607361" stroke-opacity=".35" stroke-width="3"/>
+    <g fill="#173738"><path d="M1376 308 1390 265 1420 258 1436 226 1482 220 1507 198 1543 217 1577 205 1600 232V370L1557 382 1519 367 1478 386 1454 353 1416 357Z"/><path d="M1397 379 1371 357 1335 360 1318 334 1332 303 1369 293 1392 269 1428 283 1451 321 1435 353Z"/><path d="M1509 229 1488 190 1503 150 1544 136 1571 150 1600 143V252Z"/></g>
+    <g fill="#3C5548" opacity=".42"><path d="M1371 302 1390 289 1407 294 1404 302 1388 310Z"/><path d="M1435 252 1461 239 1485 243 1480 253 1453 261Z"/><path d="M1522 229 1553 224 1571 232 1549 239Z"/><path d="M1479 333 1495 327 1512 332 1498 339Z"/><path d="M1554 175 1575 169 1590 173 1581 181Z"/></g>
+    <path d="M47 900 83 709 91 503 68 339 14 226 27 210 91 321 103 402 148 331 161 331 126 406 118 504 122 629 145 716 138 900Z" fill="#10292D"/>
+    <path d="M98 455 37 398 0 385V369L52 390 92 424M118 535 164 476 183 433 199 425 183 479 127 555" fill="#10292D"/>
+    <g fill="#18363A"><path d="M0 70 61 52 108 78 142 68 189 102 179 148 215 175 202 228 160 243 131 281 77 267 40 287 0 264Z"/><path d="M0 244 62 229 104 251 125 293 109 330 66 334 44 361 0 351Z"/><path d="M122 158 162 128 211 143 230 175 219 212 175 231 143 206Z"/></g>
+    <g fill="#314F48" opacity=".45"><path d="M48 96 80 85 111 102 87 114 57 109Z"/><path d="M125 176 160 161 183 168 167 182 139 187Z"/><path d="M18 264 49 252 73 260 48 278 26 277Z"/></g>
+    <!-- Overgrowth, seeds, leaves. -->
+    <g><use href="#grass" x="287" y="814"/><use href="#grass" x="314" y="835" transform="rotate(-12 314 835)"/><use href="#grass" x="356" y="785"/><use href="#grass" x="562" y="711"/><use href="#grass" x="645" y="653"/><use href="#grass" x="971" y="704"/><use href="#grass" x="1296" y="797"/><use href="#grass" x="1358" y="839"/><use href="#grass" x="1415" y="824"/><use href="#grass" x="1467" y="850"/><use href="#grass" x="264" y="872" transform="scale(1.1)"/></g>
+    <path d="M0 837 45 815 69 828 106 790 137 814 171 791 219 814 248 855 287 847 335 889 372 878 414 900H0ZM1197 900 1264 866 1305 874 1355 854 1387 870 1445 826 1470 850 1517 811 1568 838 1600 824V900Z" fill="#142D2B"/>
+    <path d="M0 0H1600V900H0Z" fill="url(#edge)"/>
+    <path d="M0 0H1600V900H0Z" fill="url(#bottom)"/>
+    <!-- Fine floating dust catches the flashlight and moon. -->
+    <g fill="#D3D1A5" opacity=".46"><circle cx="979" cy="706" r="1.2"/><circle cx="1014" cy="727" r="1"/><circle cx="1089" cy="695" r="1.5"/><circle cx="1052" cy="765" r=".8"/><circle cx="1105" cy="737" r="1"/><circle cx="1140" cy="715" r="1.2"/><circle cx="922" cy="728" r=".8"/><circle cx="936" cy="695" r=".8"/><circle cx="1473" cy="197" r=".8"/><circle cx="1140" cy="93" r=".8"/><circle cx="1398" cy="92" r=".8"/><circle cx="1086" cy="188" r=".7"/><circle cx="897" cy="79" r=".7"/><circle cx="1454" cy="132" r="1"/></g>
+  </g>
+</svg>
