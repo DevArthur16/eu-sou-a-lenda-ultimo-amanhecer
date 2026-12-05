@@ -6,10 +6,10 @@
   "description": "Uma campanha de sobrevivência topdown inspirada no romance de Richard Matheson.",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/render-schedule.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
     "publish:github": "node scripts/github-publish.mjs"
   },
   "dependencies": {"excalibur": "1.0.1"},
