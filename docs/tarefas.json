@@ -19,12 +19,14 @@
       "start_time": "17:15",
       "end_time": "17:45",
       "dependencies": [],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Ler os 21 capítulos e registrar as quatro partes do PDF de 148 páginas.",
         "Referenciar páginas do PDF nas notas de adaptação sem redistribuir o livro."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 701e8a5: docs/adaptacao-literaria.md registra leitura dos 21 capítulos, quatro partes e 148 páginas do PDF, com referências de páginas e distinção entre romance e adaptação."
+      ]
     },
     {
       "id": "T02",
@@ -37,12 +39,15 @@
       "dependencies": [
         "T01"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Relacionar mecânicas a Neville, à pesquisa, ao abrigo, a Ruth e à inversão do monstro.",
         "Distinguir alterações de gameplay e acontecimentos do romance."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits 6e94497 e 701e8a5: docs/visao.md e docs/adaptacao-literaria.md definem escopo e liberdades da adaptação.",
+        "Commit 4cfefb7: src/game/story.ts reúne textos autorais, fontes literárias e desfechos alternativos."
+      ]
     },
     {
       "id": "T03",
@@ -53,12 +58,15 @@
       "start_time": "17:15",
       "end_time": "17:45",
       "dependencies": [],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Entregar JSON, CSV e Gantt com todas as etapas e dependências.",
         "Separar planejamento, evidências de execução e bloqueios externos."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 701e8a5: docs/tarefas.json, docs/tarefas.csv e docs/cronograma.md entregam 37 tarefas com dependências, planejamento e critérios de aceite.",
+        "Validação local confirmou IDs únicos, ausência de ciclos e coerência das dependências com a linha-base."
+      ]
     },
     {
       "id": "T04",
@@ -69,12 +77,15 @@
       "start_time": "17:15",
       "end_time": "17:25",
       "dependencies": [],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Configurar branch main, .gitignore e identidade de autoria transparente.",
         "Registrar commits incrementais de etapas efetivamente implementadas."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 6e94497 iniciou a estrutura e o .gitignore.",
+        "git log confirma cinco commits incrementais reais: 6e94497, 701e8a5, ef2ec8f, 4cfefb7 e ed905a1."
+      ]
     },
     {
       "id": "T05",
@@ -87,12 +98,15 @@
       "dependencies": [
         "T04"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Fixar dependências e incluir lockfile reproduzível.",
         "Disponibilizar comandos dev, typecheck, test e build."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 6e94497: package.json, tsconfig.json e vite.config.ts preparam Excalibur, TypeScript e Vite.",
+        "Commit 701e8a5: package-lock.json fixa a instalação reproduzível; package.json contém dev, typecheck, test e build."
+      ]
     },
     {
       "id": "T06",
@@ -105,12 +119,14 @@
       "dependencies": [
         "T02"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Estabelecer direção visual coerente com subúrbio abandonado e ameaça noturna.",
         "Usar apenas arte original desenhada ou assets identificados de itch.io."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ef2ec8f: docs/assets.md e src/art/painter.ts registram arte original, paleta e categorias desenhadas para o projeto."
+      ]
     },
     {
       "id": "T07",
@@ -123,12 +139,15 @@
       "dependencies": [
         "T06"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Desenhar ruas, casas, carros, árvores e detalhes de decadência.",
         "Documentar origem e arquivo-fonte de cada categoria de asset."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ef2ec8f: src/art/painter.ts desenha solo, edifícios, árvores, carros e detalhes do bairro.",
+        "Commit ed905a1: src/game/renderer.ts integra cenário, iluminação e detalhes do abrigo."
+      ]
     },
     {
       "id": "T08",
@@ -141,12 +160,15 @@
       "dependencies": [
         "T06"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Representar Neville, vampiros e personagens necessários à campanha.",
         "Distinguir recursos e estados de interação visualmente."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ef2ec8f: src/art/painter.ts desenha Neville, vampiros, Ruth, cão e recursos.",
+        "Commit ed905a1: renderer e runtime integram efeitos e indicações de interação."
+      ]
     },
     {
       "id": "T09",
@@ -159,12 +181,15 @@
       "dependencies": [
         "T06"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Entregar ilustração original de abertura e favicon.",
         "Manter legibilidade dos textos sobre a composição visual."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ef2ec8f: public/art/hero-scene.svg e public/art/favicon.svg contêm ilustrações originais.",
+        "Commit ed905a1: src/ui/landing.ts integra a capa ao site."
+      ]
     },
     {
       "id": "T10",
@@ -178,12 +203,15 @@
         "T02",
         "T05"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Centralizar regras, inventário e progressão em estado consistente.",
         "Definir estados de menu, jogo, pausa, derrota e conclusão."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: src/game/model.ts implementa GameState, createGame, step, dificuldade, progressão e desfechos.",
+        "Commit ed905a1: src/game/runtime.ts integra início, pausa, retomada, derrota e conclusão."
+      ]
     },
     {
       "id": "T11",
@@ -196,12 +224,15 @@
       "dependencies": [
         "T10"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Explorar um mapa com marcos reconhecíveis e abrigo localizável.",
         "Impedir atravessar obstáculos sólidos e sair dos limites."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: src/game/world.ts define mapa, obstáculos, colisões e navegação A*.",
+        "Commit ed905a1: src/game/renderer.ts implementa câmera, mapa e minimapa; tests/model.test.ts verifica rotas e limites."
+      ]
     },
     {
       "id": "T12",
@@ -214,12 +245,15 @@
       "dependencies": [
         "T11"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Mover, correr e interagir por controles documentados.",
         "Respeitar distância de interação e impedir entrada de jogo durante menus."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: src/game/runtime.ts normaliza teclado, mouse e toque, e interrompe a simulação em modais.",
+        "Commit 4cfefb7: nearestInteraction e move verificam proximidade e colisão."
+      ]
     },
     {
       "id": "T13",
@@ -232,12 +266,15 @@
       "dependencies": [
         "T12"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Coletar recursos com retorno visual e uso posterior.",
         "Evitar duplicação de loot e recursos negativos."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: src/game/model.ts implementa busca, coleta, inventário e lootTaken.",
+        "tests/model.test.ts verifica coleta única, cancelamento por distância e preservação após salvar."
+      ]
     },
     {
       "id": "T14",
@@ -250,12 +287,15 @@
       "dependencies": [
         "T12"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Oferecer ataque com alcance, intervalo e retorno visual.",
         "Aplicar dano, proteção temporária e derrota de maneira consistente."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: src/game/model.ts implementa estaca, pistola, custo, intervalo, linha de visão, dano e invulnerabilidade temporária.",
+        "tests/model.test.ts cobre alcance/direção, paredes, munição e redução de dano."
+      ]
     },
     {
       "id": "T15",
@@ -268,12 +308,15 @@
       "dependencies": [
         "T14"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Inimigos perseguem, atacam e respeitam obstáculos relevantes.",
         "Controlar população e dificuldade para preservar desempenho e legibilidade."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: modelo e world.ts implementam perseguição, cerco, navegação, separação e limite de 28 inimigos.",
+        "tests/campaign.test.ts verifica a campanha com IA ativa, sem remover inimigos ou conceder invulnerabilidade."
+      ]
     },
     {
       "id": "T16",
@@ -286,12 +329,15 @@
       "dependencies": [
         "T11"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Exibir horário e sinalizar a transição para o anoitecer.",
         "Alterar iluminação, risco e progressão conforme o período."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: isNight e step implementam noite às 18h e contagem do dia no amanhecer às 6h.",
+        "Commit ed905a1: HUD e renderer apresentam relógio, transições e iluminação; testes cobrem meia-noite, anoitecer e amanhecer."
+      ]
     },
     {
       "id": "T17",
@@ -305,12 +351,15 @@
         "T13",
         "T16"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Permitir reparar ou reforçar defesas consumindo os recursos corretos.",
         "Expor o efeito do gerador e da preparação na sobrevivência."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: craft implementa reparos, gerador, alho, pesquisa, melhoria e descanso com verificação de custos e proximidade.",
+        "Commit ed905a1: runtime implementa a interface da bancada; testes verificam recursos e preservação das transições."
+      ]
     },
     {
       "id": "T18",
@@ -323,12 +372,15 @@
       "dependencies": [
         "T13"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Transformar amostras e investigação em progressão verificável.",
         "Apresentar registros autorais com relação clara ao romance."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: pesquisa exige manual e reagentes; story.ts contém diário autoral com fontes por capítulo/página.",
+        "Commit ed905a1: runtime implementa o diário e as notificações de descoberta."
+      ]
     },
     {
       "id": "T19",
@@ -341,12 +393,15 @@
       "dependencies": [
         "T18"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Integrar o encontro narrativo à campanha e à investigação.",
         "Entregar desfechos coerentes e explicar liberdades da adaptação."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: chooseRuth e ENDINGS implementam compreensão, lenda e derrota, distinguindo adaptação e romance.",
+        "tests/model.test.ts verifica exigência de pesquisa e escolha; tests/campaign.test.ts chega a Ruth por deslocamento normal."
+      ]
     },
     {
       "id": "T20",
@@ -362,12 +417,14 @@
         "T15",
         "T16"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Integrar assets ao mapa e distinguir ameaça, abrigo e itens.",
         "Produzir feedback de movimento, ataque, coleta e mudança de período."
       ],
-      "evidence": []
+      "evidence": [
+        "Commits ef2ec8f e ed905a1: painter, renderer e runtime integram arte original, personagens, partículas, ataque, iluminação e câmera."
+      ]
     },
     {
       "id": "T21",
@@ -380,12 +437,15 @@
       "dependencies": [
         "T14"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Produzir sons originais e permitir silenciar a experiência.",
         "Iniciar áudio somente após interação do usuário."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: src/game/audio.ts sintetiza efeitos e ambiência com Web Audio, sem samples externos.",
+        "src/game/runtime.ts oferece volume/silêncio, início após interação e descarte do áudio ao sair."
+      ]
     },
     {
       "id": "T22",
@@ -400,12 +460,15 @@
         "T18",
         "T19"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Expor saúde, tempo, recursos e objetivo atual com boa legibilidade.",
         "Explicar controles e permitir pausar ou reiniciar a campanha."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: runtime e src/ui/game.css implementam HUD, inventário, objetivo, tutorial, modais e pausa.",
+        "A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29."
+      ]
     },
     {
       "id": "T23",
@@ -419,12 +482,15 @@
         "T10",
         "T19"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Salvar progresso relevante e permitir continuar uma partida válida.",
         "Tratar dados ausentes, incompatíveis ou corrompidos sem travar o jogo."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: serialize e loadSave implementam save versionado e validação; tests/model.test.ts cobre retomada e dados corrompidos.",
+        "Commit ed905a1: runtime integra localStorage, salvamento periódico e continuação."
+      ]
     },
     {
       "id": "T24",
@@ -437,12 +503,15 @@
       "dependencies": [
         "T22"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Entregar controles de toque ou informar limites reais de suporte.",
         "Permitir navegação dos menus por teclado, contraste e redução de efeitos."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: runtime e estilos implementam controles de toque, foco nos modais, rótulos acessíveis e redução de movimento.",
+        "Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29."
+      ]
     },
     {
       "id": "T25",
@@ -456,12 +525,14 @@
         "T05",
         "T09"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Apresentar proposta, controles, créditos e relação com o livro.",
         "Abrir o jogo no navegador e adaptar layout para telas menores."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: src/ui/landing.ts, landing.css, main.ts e index.html implementam apresentação, controles, créditos e abertura do jogo por importação dinâmica."
+      ]
     },
     {
       "id": "T26",
@@ -475,12 +546,15 @@
         "T03",
         "T25"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Disponibilizar cronograma e arquivos de documentação acessíveis.",
         "Mostrar estado real das etapas e links remotos apenas quando existentes."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit ed905a1: scripts/render-schedule.mjs e public/cronograma.html implementam Gantt interativo com as 37 tarefas e status derivados do JSON.",
+        "src/ui/landing.ts contém o acesso ao cronograma; scripts/prepare-public.mjs prepara documentação para o site."
+      ]
     },
     {
       "id": "T27",
@@ -498,12 +572,16 @@
         "T19",
         "T23"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Verificar invariantes de recursos, ciclo, vitória, derrota e persistência.",
         "Incluir casos de borda que possam comprometer a campanha."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 4cfefb7: tests/model.test.ts reúne 23 testes de regras, progressão, navegação, combate e persistência.",
+        "tests/campaign.test.ts acrescenta o 24º teste: campanha completa em Sobrevivência por entradas normais, sem teleporte, alteração do relógio, injeção de recursos ou exclusão de inimigos.",
+        "Execução verificada na sessão: 24 testes aprovados; campanha de 595,9 segundos simulados, 41 eliminações e saúde mínima 54. Esses segundos pertencem à simulação automatizada, não ao tempo real de desenvolvimento nem a uma partida manual."
+      ]
     },
     {
       "id": "T28",
@@ -519,12 +597,14 @@
         "T24",
         "T25"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Jogar os fluxos disponíveis, conferir console e inspecionar a tela.",
         "Verificar inicialização, controles, pausa, reinício e layout estreito."
       ],
-      "evidence": []
+      "evidence": [
+        "QA no navegador: site em 390×844 e 844×390; jogo com mapa, diário, oficina, retomada, pistola e passagem às 18:00. HUD compacto reinspecionado sem sobreposição. Limite: toque em aparelho físico não testado. Ver docs/validacao.md e commit 81e1c72."
+      ]
     },
     {
       "id": "T29",
@@ -538,12 +618,14 @@
         "T27",
         "T28"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Resolver falhas observadas em navegação, combate e progressão.",
         "Confirmar que a campanha é compreensível, alcançável e reiniciável."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 81e1c72: renderização Canvas 2D corrigida, cenário estático em cache, subpassos de simulação, coordenadas de mira e HUD compacto. Os 24 testes passaram; campanha legítima alcançou Compreensão em 595,9 segundos simulados."
+      ]
     },
     {
       "id": "T30",
@@ -556,12 +638,14 @@
       "dependencies": [
         "T29"
       ],
-      "status": "pending",
+      "status": "completed",
       "acceptance": [
         "Documentar execução, arquitetura, comandos, assets e limitações.",
         "Atualizar status das tarefas somente com evidências verificadas."
       ],
-      "evidence": []
+      "evidence": [
+        "README.md, LICENSE, THIRD_PARTY_NOTICES.md e docs/validacao.md consolidam execução, autoria, 24 testes e limites da avaliação; notas literárias e guia atualizados."
+      ]
     },
     {
       "id": "T31",
@@ -574,12 +658,15 @@
       "dependencies": [
         "T30"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "acceptance": [
         "Executar typecheck, testes e build finais do mesmo código entregue.",
         "Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias."
       ],
-      "evidence": []
+      "evidence": [
+        "package.json define build com TypeScript, geração do cronograma, preparação da documentação pública e Vite.",
+        "Build e empacotamento definitivos devem corresponder ao código após a QA; essa verificação final ainda está em andamento."
+      ]
     },
     {
       "id": "T32",
@@ -592,12 +679,15 @@
       "dependencies": [
         "T31"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "acceptance": [
         "Revisar histórico real e associar etapas às alterações.",
         "Preservar autoria e datas reais sem recriar evolução fictícia."
       ],
-      "evidence": []
+      "evidence": [
+        "git log confirma cinco commits reais: 6e94497 (estrutura), 701e8a5 (leitura/plano), ef2ec8f (arte), 4cfefb7 (modelo/testes) e ed905a1 (integração).",
+        "Há ajustes e arquivos posteriores no checkout; revisão final e registro dessas alterações ainda em andamento."
+      ]
     },
     {
       "id": "T33",
@@ -610,12 +700,15 @@
       "dependencies": [
         "T32"
       ],
-      "status": "pending",
+      "status": "blocked",
       "acceptance": [
         "Validar conta, proprietário e nome do repositório.",
         "Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível."
       ],
-      "evidence": []
+      "evidence": [
+        "Conexão GitHub confirmada para DevArthur16, mas a integração disponível não oferece criação de repositório; a CLI gh está sem autenticação.",
+        "A tentativa em https://github.com/new foi redirecionada ao login. Nenhum repositório desta entrega foi publicado no GitHub."
+      ]
     },
     {
       "id": "T34",
@@ -628,12 +721,15 @@
       "dependencies": [
         "T33"
       ],
-      "status": "pending",
+      "status": "blocked",
       "acceptance": [
         "Habilitar Pages com GitHub Actions e executar workflow.",
         "Confirmar deploy bem-sucedido e acesso pelo endereço real do site."
       ],
-      "evidence": []
+      "evidence": [
+        "Commit 701e8a5: .github/workflows/pages.yml e scripts/github-publish.mjs estão preparados.",
+        "Bloqueada pela falta de repositório e sessão autorizada para publicação; deploy do GitHub Pages e URL acessível ainda não foram confirmados."
+      ]
     },
     {
       "id": "T35",
@@ -647,12 +743,15 @@
         "T03",
         "T33"
       ],
-      "status": "pending",
+      "status": "blocked",
       "acceptance": [
         "Criar ou reutilizar projeto com issues, datas, status e dependências descritas.",
         "Vincular o projeto ao repositório e preservar itens existentes."
       ],
-      "evidence": []
+      "evidence": [
+        "As 37 tarefas estão em docs/tarefas.json, e scripts/github-publish.mjs prepara importação de issues, datas, fases e estados.",
+        "A integração conectada não oferece criação de Projects; o navegador exige login. Nenhum GitHub Project foi criado."
+      ]
     },
     {
       "id": "T36",
@@ -665,12 +764,15 @@
       "dependencies": [
         "T35"
       ],
-      "status": "pending",
+      "status": "blocked",
       "acceptance": [
         "Selecionar layout Roadmap e campos Start date e Target date.",
         "Conferir cronograma por datas; manter Gantt por horas na documentação."
       ],
-      "evidence": []
+      "evidence": [
+        "O Gantt local está implementado em public/cronograma.html, com dependências, filtros e critérios de aceite.",
+        "A view Roadmap no GitHub Projects ainda não foi criada nem configurada, pois o Project remoto está bloqueado por acesso."
+      ]
     },
     {
       "id": "T37",
@@ -689,7 +791,9 @@
         "Fornecer jogo, site, repositório e projeto quando realmente disponíveis.",
         "Informar separadamente qualquer etapa ainda bloqueada e como retomá-la."
       ],
-      "evidence": []
+      "evidence": [
+        "Entrega final pendente de fechamento da QA, empacotamento e apresentação dos resultados com os bloqueios externos claramente identificados."
+      ]
     }
   ]
 }

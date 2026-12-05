@@ -8,3 +8,7 @@ artifacts/
 .github-publish-state.json
 *.bundle
 *.zip
+public/docs/
+public/legal/
+public/downloads/
+public/projeto.html

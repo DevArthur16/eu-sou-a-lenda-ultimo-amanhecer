@@ -37,11 +37,11 @@ flowchart TD
 
 ## Uso do Excalibur
 
-O runtime cria um `ex.Engine` com resolução lógica de **1280 × 720**, limite de 60 FPS e um `SurvivalScene`. A cena possui um `ex.Actor` no plano de coordenadas da tela, com um gráfico `ex.Canvas` de redesenho contínuo. O callback da cena chama o runtime a cada atualização; o gráfico delega o desenho ao `WorldRenderer`.
+O runtime cria um `ex.Engine` com resolução lógica de **1280 × 720**, limite de 60 FPS e um `SurvivalScene`. A cena possui um `ex.Actor` no plano de coordenadas da tela, com um gráfico `ex.Canvas` de redesenho contínuo. O contexto Canvas 2D do Excalibur garante compatibilidade com dispositivos sem WebGL. O callback da cena chama o runtime a cada atualização; o gráfico delega o desenho ao `WorldRenderer`.
 
 O Excalibur fornece o ciclo de vida, a cena, o ator de apresentação e o contexto de desenho. Os inimigos e os recursos são estruturas do modelo, desenhadas pelo renderer; não são anunciados como dezenas de atores físicos independentes do motor. Colisão e navegação são regras próprias em `world.ts`. Essa escolha mantém a simulação testável no Node, sem exigir DOM, WebGL ou áudio para testar recursos e progressão.
 
-A resolução lógica é estável. O CSS dimensiona o canvas na interface, e as coordenadas do ponteiro são convertidas do retângulo exibido para o espaço lógico antes de serem convertidas para o mundo. O mapa tem **2560 × 2048 unidades**. O renderer controla uma câmera independente que acompanha Neville e respeita os limites desse mapa.
+A resolução lógica é estável. O CSS dimensiona o canvas na interface, e as coordenadas do ponteiro são convertidas do retângulo exibido para o espaço lógico antes de serem convertidas para o mundo. O mapa tem **2560 × 2048 unidades**. O renderer controla uma câmera independente que acompanha Neville e respeita os limites desse mapa. Terreno, vias, construções estáticas, carros e árvores são desenhados em caches reutilizados; personagens, abrigo, luz e efeitos permanecem dinâmicos.
 
 ## Estado, entrada e eventos
 
@@ -49,7 +49,7 @@ A resolução lógica é estável. O CSS dimensiona o canvas na interface, e as 
 
 O runtime agrega teclado, mouse e controles de toque no contrato `Input`. Esse objeto informa direção, mira, corrida, ataque, interação, troca de arma, alimentação, medicamento e esquiva. A função `step(state, input, delta)` aplica as regras e produz uma fila de eventos.
 
-O `delta` usado pela simulação é limitado a **0,05 segundo** por atualização. Isso reduz saltos grandes após frames lentos. Não há avanço retroativo de tempo ao voltar a uma aba: ao perder foco ou ficar oculta, a interface pausa a partida. Enquanto um modal de pausa, mapa, diário, oficina ou diálogo estiver aberto, o runtime deixa de chamar a simulação.
+Cada passo da simulação é limitado a **0,05 segundo**. O runtime subdivide o tempo de cada frame em passos desse tamanho, até um limite de recuperação de **0,25 segundo**, para preservar o ritmo em dispositivos mais lentos. Entradas pontuais são aplicadas apenas no primeiro passo. Não há avanço retroativo de tempo ao voltar a uma aba: ao perder foco ou ficar oculta, a interface pausa a partida. Enquanto um modal de pausa, mapa, diário, oficina ou diálogo estiver aberto, o runtime deixa de chamar a simulação.
 
 Eventos como `toast`, `sound`, `chapter`, `workshop`, `ruth`, `save`, `ending` e `diary` comunicam consequências ao runtime. A fila é consumida e esvaziada, separando a regra que aconteceu da maneira como ela aparece na tela ou no som. Isso também permite verificar a regra sem executar seus efeitos de interface.
 

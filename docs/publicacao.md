@@ -6,7 +6,7 @@ Este guia descreve o procedimento reproduzível de publicação. A existência d
 
 ## 1. Conferir a versão local
 
-Requisitos: Node.js 22 ou superior, npm, Git e [GitHub CLI](https://cli.github.com/). Na pasta do projeto:
+Requisitos: **Node.js 22.12 ou superior**, npm, Git e [GitHub CLI](https://cli.github.com/). A versão mínima dentro da linha 22 atende ao requisito do Vite instalado pelo lockfile. Na pasta do projeto:
 
 ```sh
 npm ci
@@ -85,7 +85,7 @@ O script habilita `build_type: workflow` e dispara `.github/workflows/pages.yml`
 4. Envia o artefato estático ao Pages.
 5. Publica a versão no ambiente `github-pages`.
 
-A configuração usa as ações oficiais `checkout@v6`, `setup-node@v6`, `configure-pages@v6`, `upload-pages-artifact@v5` e `deploy-pages@v5`, verificadas nas fontes oficiais em 5 de dezembro de 2026. O Node usado para compilar o projeto é o 22; o runtime interno das ações é gerenciado pelo GitHub.
+A configuração usa as ações oficiais `checkout@v6`, `setup-node@v6`, `configure-pages@v6`, `upload-pages-artifact@v5` e `deploy-pages@v5`, verificadas nas fontes oficiais em 5 de dezembro de 2026. O workflow solicita a linha Node 22 e resolve uma versão disponível dessa linha; o ambiente local deve usar pelo menos 22.12. O runtime interno das ações é gerenciado pelo GitHub.
 
 Na aba **Actions**, abra **Publicar GitHub Pages** e confira a execução correspondente ao SHA enviado. Só trate o site como publicado depois do job `deploy` terminar com sucesso e o endereço retornado abrir o site e iniciar o jogo. Em **Settings → Pages**, a fonte deve aparecer como **GitHub Actions**.
 
