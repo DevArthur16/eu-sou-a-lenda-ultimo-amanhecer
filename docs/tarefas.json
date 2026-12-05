@@ -721,13 +721,14 @@
       "dependencies": [
         "T33"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Habilitar Pages com GitHub Actions e executar workflow.",
         "Confirmar deploy bem-sucedido e acesso pelo endereço real do site."
       ],
       "evidence": [
-        "Repositório e workflow de Pages preparados; publicação e verificação ainda em andamento."
+        "GitHub Pages publicado e verificado antes da confirmação explícita neste despacho.",
+        "Registro da confirmação: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47575695732"
       ]
     },
     {
@@ -742,14 +743,14 @@
         "T03",
         "T33"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Criar ou reutilizar projeto com issues, datas, status e dependências descritas.",
         "Vincular o projeto ao repositório e preservar itens existentes."
       ],
       "evidence": [
-        "As 37 tarefas estão sendo registradas como issues com critérios, datas e dependências.",
-        "Project em configuração: https://github.com/users/DevArthur16/projects/1/views/1"
+        "As 37 tarefas foram organizadas no GitHub Project: https://github.com/users/DevArthur16/projects/1/views/1",
+        "Configuração confirmada antes deste despacho."
       ]
     },
     {
@@ -763,13 +764,14 @@
       "dependencies": [
         "T35"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Selecionar layout Roadmap e campos Start date e Target date.",
         "Conferir cronograma por datas; manter Gantt por horas na documentação."
       ],
       "evidence": [
-        "Gantt do site pronto; configuração e verificação do Roadmap no GitHub em andamento."
+        "Roadmap conferido com Start date e Target date: https://github.com/users/DevArthur16/projects/1/views/1",
+        "Detalhamento por horas preservado no Gantt do site."
       ]
     },
     {
@@ -784,7 +786,7 @@
         "T34",
         "T36"
       ],
-      "status": "in_progress",
+      "status": "completed",
       "acceptance": [
         "Fornecer jogo, site, repositório e projeto quando realmente disponíveis.",
         "Informar separadamente qualquer etapa ainda bloqueada e como retomá-la."
@@ -792,7 +794,7 @@
       "evidence": [
         "Jogo, código, documentação e histórico preservados no repositório: https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer",
         "Project: https://github.com/users/DevArthur16/projects/1/views/1",
-        "Entrega dos endereços definitivos em andamento."
+        "Pages e Project confirmados; links e instruções de entrega disponíveis."
       ]
     }
   ],
@@ -801,7 +803,9 @@
     "source_commit": "a41ebe4802b2d1d96670efe7c5dcee8c08e16e84",
     "import_run_url": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47574235684",
     "project_url": "https://github.com/users/DevArthur16/projects/1/views/1",
-    "pages_verified": false,
-    "project_verified": false
+    "pages_verified": true,
+    "project_verified": true,
+    "pages_confirmation_run": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47575695732",
+    "project_confirmation_run": "https://github.com/DevArthur16/eu-sou-a-lenda-ultimo-amanhecer/actions/runs/47575695732"
   }
 }
