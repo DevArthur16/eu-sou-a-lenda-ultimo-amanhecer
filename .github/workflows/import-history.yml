@@ -1,0 +1,201 @@
+name: Importar histórico e sincronizar planejamento
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_url:
+        description: URL real do GitHub Project (opcional até a configuração)
+        required: false
+        type: string
+      project_ready:
+        description: Project, 37 tarefas e Roadmap já foram conferidos
+        required: true
+        default: false
+        type: boolean
+      pages_ready:
+        description: Deploy do GitHub Pages já foi concluído e verificado
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: import-history-and-plan
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Abrir a branch main com histórico completo
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Preparar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Importar os commits originais sem reescrever histórico
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_path='ultimo-amanhecer-history.bundle'
+          expected_bundle_sha='ff737f6b2c2aaadce88f086cf6f752fc845117430d7a834b92ce0e9c6936ed3a'
+          original_commit='a41ebe4802b2d1d96670efe7c5dcee8c08e16e84'
+          test -f "$bundle_path"
+          actual_bundle_sha="$(sha256sum "$bundle_path" | cut -d ' ' -f 1)"
+          test "$actual_bundle_sha" = "$expected_bundle_sha"
+          git bundle verify "$bundle_path"
+          git fetch "$bundle_path" refs/heads/main:refs/remotes/original-campaign/main
+          test "$(git rev-parse refs/remotes/original-campaign/main)" = "$original_commit"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git merge-base --is-ancestor "$original_commit" HEAD; then
+            echo 'O histórico original já está presente; importação preservada.'
+          else
+            git merge --no-ff --no-commit --allow-unrelated-histories "$original_commit"
+            if ! git diff --cached --quiet HEAD -- .github/workflows; then
+              git merge --abort
+              echo 'Importação recusada: os workflows devem ser previamente idênticos aos originais.' >&2
+              exit 1
+            fi
+            git commit -m 'chore: importa os oito commits originais preservando autoria e datas'
+            git push origin HEAD:main
+          fi
+          git merge-base --is-ancestor "$original_commit" HEAD
+      - name: Criar ou atualizar as issues e evidências
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH_PROJECT_URL: ${{ inputs.project_url }}
+          PUBLISH_PROJECT_READY: ${{ inputs.project_ready }}
+          PUBLISH_PAGES_READY: ${{ inputs.pages_ready }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const repo = process.env.GITHUB_REPOSITORY;
+          const expectedRepo = 'DevArthur16/eu-sou-a-lenda-ultimo-amanhecer';
+          if (repo !== expectedRepo) throw new Error('Repositório inesperado.');
+          if (!process.env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN ausente.');
+          const repoURL = 'https://github.com/' + repo;
+          const plan = JSON.parse(readFileSync('docs/tarefas.json', 'utf8'));
+          if (plan.tasks.length !== 37 || new Set(plan.tasks.map(t => t.id)).size !== 37) throw new Error('Plano inválido.');
+          const previous = plan.publication || {};
+          const pagesReady = process.env.PUBLISH_PAGES_READY === 'true' || previous.pages_verified === true;
+          const projectReady = process.env.PUBLISH_PROJECT_READY === 'true' || previous.project_verified === true;
+          const projectURL = (process.env.PUBLISH_PROJECT_URL || previous.project_url || '').trim();
+          if (projectURL) {
+            const parsed = new URL(projectURL);
+            if (parsed.origin !== 'https://github.com' || !/^\/users\/DevArthur16\/projects\/\d+(?:\/views\/\d+)?\/?$/i.test(parsed.pathname) || parsed.search || parsed.hash) throw new Error('URL de Project inválida.');
+          }
+          if (projectReady && !projectURL) throw new Error('Confirmação de Project exige sua URL.');
+          const runURL = repoURL + '/actions/runs/' + process.env.GITHUB_RUN_ID;
+          const importedSHA = 'a41ebe4802b2d1d96670efe7c5dcee8c08e16e84';
+          plan.publication = { ...previous, repository_url: repoURL, source_commit: importedSHA, import_run_url: previous.import_run_url || runURL, project_url: projectURL || null, pages_verified: pagesReady, project_verified: projectReady };
+          if (pagesReady && !previous.pages_verified) plan.publication.pages_confirmation_run = runURL;
+          if (projectReady && !previous.project_verified) plan.publication.project_confirmation_run = runURL;
+          const byTask = new Map(plan.tasks.map(t => [t.id, t]));
+          function setTask(id, complete, evidence) { const t = byTask.get(id); t.status = complete ? 'completed' : 'in_progress'; t.evidence = evidence; }
+          setTask('T33', true, ['Repositório público: ' + repoURL, 'Histórico original importado e verificado até ' + importedSHA + ', preservando os commits; push normal sem force.', 'Execução de importação: ' + plan.publication.import_run_url]);
+          setTask('T34', pagesReady, pagesReady ? ['GitHub Pages publicado e verificado antes da confirmação explícita neste despacho.', 'Registro da confirmação: ' + plan.publication.pages_confirmation_run] : ['Repositório e workflow de Pages preparados; publicação e verificação ainda em andamento.']);
+          setTask('T35', projectReady, projectReady ? ['As 37 tarefas foram organizadas no GitHub Project: ' + projectURL, 'Configuração confirmada antes deste despacho.'] : ['As 37 tarefas estão sendo registradas como issues com critérios, datas e dependências.', projectURL ? 'Project em configuração: ' + projectURL : 'Criação/configuração do Project em andamento.']);
+          setTask('T36', projectReady, projectReady ? ['Roadmap conferido com Start date e Target date: ' + projectURL, 'Detalhamento por horas preservado no Gantt do site.'] : ['Gantt do site pronto; configuração e verificação do Roadmap no GitHub em andamento.']);
+          setTask('T37', pagesReady && projectReady, ['Jogo, código, documentação e histórico preservados no repositório: ' + repoURL, projectURL ? 'Project: ' + projectURL : 'Link do Project ainda em preparação.', pagesReady && projectReady ? 'Pages e Project confirmados; links e instruções de entrega disponíveis.' : 'Entrega dos endereços definitivos em andamento.']);
+          for (const id of ['T22', 'T24']) byTask.get(id).evidence = byTask.get(id).evidence.map(s => s.replace('A implementação está concluída; o refinamento visual do HUD em telas baixas permanece nas tarefas T28–T29.', 'HUD compacto corrigido e reinspecionado no commit 81e1c72; ver docs/validacao.md.').replace('Responsividade observada durante a QA da sessão; a validação e o refinamento final continuam em T28–T29.', 'Responsividade e HUD compacto conferidos; toque em aparelho físico não testado, conforme docs/validacao.md.'));
+          plan.notes = plan.notes.map(s => s.includes('autenticação e publicação dependem') ? 'Publicação e Project só são concluídos após confirmação explícita e verificação externa.' : s);
+
+          async function api(method, path, body) {
+            const response = await fetch('https://api.github.com/repos/' + repo + path, { method, headers: { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+            if (!response.ok) throw new Error('GitHub API ' + response.status + ': ' + method + ' ' + path + '. Não houve repetição automática da mutação.');
+            return response.status === 204 ? null : response.json();
+          }
+          const existing = [];
+          for (let page = 1; ; page++) { const batch = await api('GET', '/issues?state=all&per_page=100&page=' + page); existing.push(...batch.filter(i => !i.pull_request)); if (batch.length < 100) break; }
+          const map = new Map();
+          for (const task of plan.tasks) {
+            const start = '<!-- ultimo-amanhecer:' + task.id + ' -->';
+            const matches = existing.filter(i => (i.body || '').includes(start));
+            if (matches.length > 1) throw new Error('Issues duplicadas para ' + task.id);
+            if (matches.length) map.set(task.id, matches[0]);
+            else if (existing.some(i => i.title === '[' + task.id + '] ' + task.title)) throw new Error('Título existente sem marcador: ' + task.id + '. Revisar antes de importar.');
+          }
+          for (const task of plan.tasks) {
+            const start = '<!-- ultimo-amanhecer:' + task.id + ' -->';
+            const end = '<!-- /ultimo-amanhecer:' + task.id + ' -->';
+            const done = task.status === 'completed';
+            const dependencies = task.dependencies.map(id => map.has(id) ? id + ': #' + map.get(id).number : id);
+            const managed = [start, '## ' + task.id + ' — ' + task.title, '', '## Planejamento', '', '- **Fase:** ' + task.phase, '- **Início planejado:** ' + task.start_date + ' às ' + task.start_time, '- **Término planejado:** ' + task.target_date + ' às ' + task.end_time, '- **Fuso:** America/Manaus (UTC−4)', '- **Estado registrado:** ' + (done ? 'Concluída' : 'Em andamento'), '', 'As horas pertencem à linha-base planejada; não são apontamentos de horas trabalhadas.', '', '## Dependências', '', dependencies.length ? dependencies.map(s => '- ' + s).join('\n') : 'Sem dependências.', '', '## Critérios de aceite', '', ...task.acceptance.map(s => '- [' + (done ? 'x' : ' ') + '] ' + s), '', '## Evidências', '', ...task.evidence.map(s => '- ' + s), '', 'Fonte: `docs/tarefas.json`. Execução registrada separadamente das estimativas.', end].join('\n');
+            let issue = map.get(task.id);
+            let body = managed;
+            if (issue) { const old = issue.body || ''; const a = old.indexOf(start), b = old.indexOf(end, a); if (a < 0 || b < 0) throw new Error('Bloco gerenciado incompleto: ' + task.id); body = old.slice(0, a) + managed + old.slice(b + end.length); }
+            const title = '[' + task.id + '] ' + task.title;
+            if (!issue) { issue = await api('POST', '/issues', { title, body }); map.set(task.id, issue); }
+            const patch = {};
+            if (issue.body !== body) patch.body = body;
+            if (issue.title !== title) patch.title = title;
+            if (done && (issue.state !== 'closed' || issue.state_reason !== 'completed')) { patch.state = 'closed'; patch.state_reason = 'completed'; }
+            if (!done && issue.state !== 'open') { patch.state = 'open'; patch.state_reason = 'reopened'; }
+            if (Object.keys(patch).length) { issue = await api('PATCH', '/issues/' + issue.number, patch); map.set(task.id, issue); }
+            console.log(task.id + ': #' + issue.number + ' ' + issue.state);
+          }
+          const issueRecords = plan.tasks.map(t => { const i = map.get(t.id); return { task_id: t.id, number: i.number, url: i.html_url, node_id: i.node_id, state: i.state, project_status: t.status === 'completed' ? 'Done' : 'In progress', phase: t.phase, start_date: t.start_date, target_date: t.target_date }; });
+          writeFileSync('docs/github-issues.json', JSON.stringify({ repository: repo, source_commit: importedSHA, project_url: projectURL || null, issues: issueRecords }, null, 2) + '\n');
+          writeFileSync('docs/tarefas.json', JSON.stringify(plan, null, 2) + '\n');
+          const csv = value => '"' + String(value).replaceAll('"', '""') + '"';
+          const rows = [['ID','Title','Phase','Start date','Target date','Start time','End time','Timezone','Dependencies','Status','Acceptance','Evidence'], ...plan.tasks.map(t => [t.id,t.title,t.phase,t.start_date,t.target_date,t.start_time,t.end_time,plan.timezone,t.dependencies.join(' | '),t.status,t.acceptance.join(' | '),t.evidence.join(' | ')])];
+          writeFileSync('docs/tarefas.csv', '\uFEFF' + rows.map(row => row.map(csv).join(',')).join('\n') + '\n');
+          const statusNames = { completed: 'Concluída', in_progress: 'Em andamento', pending: 'Pendente', blocked: 'Bloqueada' };
+          let schedule = readFileSync('docs/cronograma.md', 'utf8');
+          const completed = plan.tasks.filter(t => t.status === 'completed').length;
+          const summary = '## Situação documentada da execução\n\n**' + completed + ' de 37 tarefas concluídas.** O repositório e os commits originais estão publicados. Pages: ' + (pagesReady ? 'verificado' : 'em andamento') + '. Project/Roadmap: ' + (projectReady ? 'verificado' : 'em andamento') + '.\n\n[Repositório](' + repoURL + ')' + (projectURL ? ' · [Project/Roadmap](' + projectURL + ')' : '') + '\n\nAs datas e horas das barras são a linha-base planejada, não horas trabalhadas. A confirmação de Pages e Project depende dos campos explícitos do despacho e não é inferida da criação das issues.\n\n';
+          schedule = schedule.replace(/## Situação documentada da execução\n[\s\S]*?(?=## Diagrama de Gantt)/, summary);
+          for (const t of plan.tasks) { const marker = t.status === 'completed' ? 'done, ' : t.status === 'in_progress' ? 'active, ' : ''; schedule = schedule.replace(new RegExp('(:)(?:done, |active, |crit, )?' + t.id.toLowerCase() + ',', 'g'), ':' + marker + t.id.toLowerCase() + ','); }
+          const table = '## Dependências e critérios de aceite\n\n| ID | Entrega | Estado | Dependências | Aceite |\n| --- | --- | --- | --- | --- |\n' + plan.tasks.map(t => '| ' + [t.id,t.title,statusNames[t.status],t.dependencies.join(', ') || '—',t.acceptance.join(' ')].join(' | ') + ' |').join('\n') + '\n\n';
+          schedule = schedule.replace(/## Dependências e critérios de aceite\n[\s\S]*?(?=## Commits)/, table);
+          const evidence = '## Evidências por tarefa\n\n' + plan.tasks.map(t => '### ' + t.id + ' — ' + t.title + '\n\n**Estado:** ' + statusNames[t.status] + '.\n\n' + t.evidence.map(s => '- ' + s).join('\n')).join('\n\n') + '\n\n';
+          schedule = schedule.replace(/## Evidências por tarefa\n[\s\S]*?(?=## Como registrar)/, evidence);
+          schedule = schedule.replace('A publicação depende da autenticação e das permissões do GitHub.', 'O estado da publicação é confirmado separadamente para repositório, Pages e Project.');
+          writeFileSync('docs/cronograma.md', schedule);
+          let readme = readFileSync('README.md', 'utf8');
+          const publication = '## Estado da publicação\n\n[Repositório e commits](' + repoURL + ')' + (projectURL ? ' · [Project/Roadmap](' + projectURL + ')' : '') + '\n\nO histórico original foi importado preservando os commits. **GitHub Pages:** ' + (pagesReady ? 'publicado e verificado' : 'publicação/verificação em andamento') + '. **GitHub Project/Roadmap:** ' + (projectReady ? 'configurado e verificado' : 'configuração/verificação em andamento') + '.\n\nAs 37 tarefas estão registradas em [docs/github-issues.json](docs/github-issues.json), com datas, critérios e evidências nos corpos das issues. O Gantt por horas está em [docs/cronograma.md](docs/cronograma.md) e em `cronograma.html` no site.\n\nO pedido menciona Google Sites e Google Projects, mas fornece links de GitHub Pages e GitHub Projects; a entrega segue os serviços dos links.\n\n';
+          if (!/## Estado da publicação\n[\s\S]*?(?=## Jogar)/.test(readme)) throw new Error('Seção de publicação do README não localizada.');
+          writeFileSync('README.md', readme.replace(/## Estado da publicação\n[\s\S]*?(?=## Jogar)/, publication));
+          let prepare = readFileSync('scripts/prepare-public.mjs', 'utf8');
+          const oldParagraph = 'O jogo e esta documentação estão disponíveis nesta versão de revisão. A criação do repositório no GitHub, o endereço GitHub Pages e o quadro GitHub Projects aguardam a autenticação no navegador. O cronograma registra essas etapas como bloqueadas; elas serão atualizadas após a publicação.';
+          const htmlEscape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+          const publicText = 'Código e histórico disponíveis no <a href="' + htmlEscape(repoURL) + '">repositório GitHub</a>.' + (projectURL ? ' Cronograma remoto: <a href="' + htmlEscape(projectURL) + '">GitHub Project / Roadmap</a>.' : ' O GitHub Project está em configuração.') + ' GitHub Pages: ' + (pagesReady ? 'publicação verificada.' : 'publicação em andamento.') + ' Project/Roadmap: ' + (projectReady ? 'configuração verificada.' : 'verificação em andamento.');
+          const safePublicText = publicText.replaceAll('`', '\\`').replaceAll('${', '\\${');
+          const replacement = '<!-- publication-status:start -->' + safePublicText + '<!-- publication-status:end -->';
+          if (prepare.includes(oldParagraph)) prepare = prepare.replace(oldParagraph, replacement);
+          else if (prepare.includes('<!-- publication-status:start -->')) prepare = prepare.replace(/<!-- publication-status:start -->[\s\S]*?<!-- publication-status:end -->/, () => replacement);
+          else throw new Error('Parágrafo de publicação do site não localizado.');
+          writeFileSync('scripts/prepare-public.mjs', prepare);
+          console.log('Plano sincronizado: ' + completed + '/37 concluídas; Pages=' + pagesReady + '; Project=' + projectReady + '.');
+          NODE
+      - name: Atualizar o Gantt estático e verificar a sintaxe
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/prepare-public.mjs
+          node scripts/render-schedule.mjs
+      - name: Publicar apenas os registros e links alterados
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- docs/github-issues.json docs/tarefas.json docs/tarefas.csv docs/cronograma.md README.md scripts/prepare-public.mjs public/cronograma.html
+          if ! git diff --cached --quiet HEAD -- .github/workflows; then
+            echo 'Atualização inesperada de workflow; nenhuma publicação realizada.' >&2
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo 'O plano já está atualizado; nenhum commit vazio foi criado.'
+          else
+            git commit -m 'docs: sincroniza issues planejamento e evidencias da publicacao'
+            git push origin HEAD:main
+          fi
