@@ -7,6 +7,7 @@ export class WorldRenderer {
   camera={x:605,y:900};reduceMotion=false;
   private ground=document.createElement('canvas');
   private light=document.createElement('canvas');
+  private treeImages=new Map<number,HTMLCanvasElement>();
   constructor(){
     this.ground.width=WORLD.w;this.ground.height=WORLD.h;this.light.width=VIEW.w;this.light.height=VIEW.h;
     const c=this.ground.getContext('2d')!;drawGround(c,WORLD.w,WORLD.h,1976);
@@ -36,6 +37,10 @@ export class WorldRenderer {
     c.font='600 14px monospace';c.fillStyle='rgba(197,197,166,.25)';c.fillText('LOS ANGELES · 1976',80,1130);
     // Original crosswalks.
     c.fillStyle='rgba(202,202,171,.23)';for(let i=0;i<7;i++){c.fillRect(1135,985+i*27,23,13);c.fillRect(1345,985+i*27,23,13);}
+    // Static architecture is painted once; only the home roof changes on entry.
+    for(const b of BUILDINGS)if(b.id!=='home')drawBuilding(c,b,0,1);
+    for(const car of CARS)drawCar(c,car.x,car.y,car.a,car.c);
+    for(const tree of TREES){const sprite=document.createElement('canvas');sprite.width=240;sprite.height=240;drawTree(sprite.getContext('2d')!,120,120,tree.scale,tree.seed);this.treeImages.set(tree.seed,sprite);}
   }
   screenToWorld(x:number,y:number):Point{return{x:x+this.camera.x-VIEW.w/2,y:y+this.camera.y-VIEW.h/2};}
   update(s:GameState,dt:number){
@@ -55,13 +60,12 @@ export class WorldRenderer {
     for(let i=0;i<8;i++){c.fillStyle=i%2?'#71805b':'#586a4e';c.fillRect(HOME.x-64,HOME.y+35+i*18,28,9);}
     c.fillStyle='#818a82';c.beginPath();c.ellipse(804,702,23,32,0,0,Math.PI*2);c.fill();c.strokeStyle='#acb0a0';c.lineWidth=3;c.stroke();
     c.fillStyle='#6d745f';c.fillRect(789,818,36,30);c.fillStyle=s.generator>0?'#edc879':'#38403b';c.fillRect(798,826,7,4);
-    for(const b of BUILDINGS){if(b.x>left+w+100||b.x+b.w<left-100||b.y>top+h+100||b.y+b.h<top-100)continue;
+    for(const b of BUILDINGS){if(b.id!=='home'||b.x>left+w+100||b.x+b.w<left-100||b.y>top+h+100||b.y+b.h<top-100)continue;
       if(b.id==='home'&&atHome(s.player)){this.homeInterior(c,s);drawBuilding(c,b,time,.10);}else drawBuilding(c,b,time,1);
     }
     c.save();c.translate(DOOR.x,DOOR.y-10);c.fillStyle='#8e7754';
     const boards=Math.ceil(s.barricade/36);for(let i=0;i<boards;i++){c.save();c.translate(-30,-18+i*7);c.rotate(i%2?.13:-.1);c.fillRect(0,0,60,5);c.fillStyle='#34392e';c.fillRect(4,1,2,2);c.fillRect(54,1,2,2);c.fillStyle='#8e7754';c.restore();}c.restore();
     if(s.garlic>0){c.strokeStyle='#acb991';c.lineWidth=2;c.beginPath();c.arc(DOOR.x,DOOR.y-14,37,0,Math.PI);c.stroke();for(let a=0;a<7;a++){const t=a/6*Math.PI;c.fillStyle='#c5c5a7';c.beginPath();c.ellipse(DOOR.x+Math.cos(t)*37,DOOR.y-10+Math.sin(t)*14,4,6,0,0,7);c.fill();}}
-    for(const car of CARS)if(distance(car,this.camera)<900)drawCar(c,car.x,car.y,car.a,car.c);
     for(const l of [...LOOT,...s.dropped])if(!s.lootTaken.includes(l.id)&&distance(l,this.camera)<850){
       drawLoot(c,l.x,l.y,l.kind,time);
       if(distance(l,s.player)<185){c.fillStyle='#dbc391';c.font='10px system-ui';c.textAlign='center';c.fillText(l.kind==='book'?'MANUAL':l.kind==='sample'?'AMOSTRAS':l.kind==='wood'?'MADEIRA':l.kind==='food'?'ALIMENTOS':l.kind==='fuel'?'COMBUSTÍVEL':l.kind==='garlic'?'ALHO':l.kind==='ammo'?'MUNIÇÃO':'REMÉDIOS',l.x,l.y+29);}
@@ -83,7 +87,7 @@ export class WorldRenderer {
     }}].sort((a,b)=>a.y-b.y);for(const f of figures)f.draw();
     for(const b of s.bullets){c.strokeStyle='#fbe3a1';c.lineWidth=2;c.beginPath();c.moveTo(b.x-b.vx*.018,b.y-b.vy*.018);c.lineTo(b.x,b.y);c.stroke();}
     if(s.attackArc>0){const p=s.player;c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.strokeStyle=`rgba(247,219,165,${s.attackArc*.75})`;c.lineWidth=3;c.beginPath();c.arc(0,0,69,-.9,.9);c.stroke();c.restore();}
-    for(const t of TREES)if(distance(t,this.camera)<850){c.save();if(distance(t,s.player)<60)c.globalAlpha=.35;drawTree(c,t.x,t.y,t.scale,t.seed);c.restore();}
+    for(const t of TREES)if(distance(t,this.camera)<850){c.save();if(distance(t,s.player)<60)c.globalAlpha=.35;c.drawImage(this.treeImages.get(t.seed)!,t.x-120,t.y-120);c.restore();}
     for(const x of [370,1430,2040])drawLamp(c,x,1200,time);
     for(const v of s.particles){c.fillStyle=v.color;c.globalAlpha=clamp(v.life/v.max,0,1);c.fillRect(v.x,v.y,v.size,v.size);}c.globalAlpha=1;
     this.worldLabels(c,s);

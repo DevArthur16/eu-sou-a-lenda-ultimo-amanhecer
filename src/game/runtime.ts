@@ -59,7 +59,7 @@ export class GameRuntime {
       <div id="toast" class="game-toast" role="status"></div>
       <div id="interact-prompt" class="interact-prompt"></div>
       <footer class="game-bottom"><div class="vitals"><div class="vital health">${icon('heart')}<div><span>SAÚDE <b id="health-text">100</b></span><div class="vital-track"><i id="health-bar"></i></div></div></div><div class="vital stamina">${icon('bolt')}<div><span>FÔLEGO <b id="stamina-text">100</b></span><div class="vital-track"><i id="stamina-bar"></i></div></div></div><span class="hunger-line">ALIMENTAÇÃO <b id="hunger-text">100%</b> <kbd>F</kbd></span></div>
-        <div class="inventory" aria-label="Inventário">${(['wood','food','medicine','fuel','garlic','sample','ammo'] as Resource[]).map(r=>`<div title="${RESOURCE_NAMES[r]}">${icon(r)}<strong id="inv-${r}">0</strong><span>${RESOURCE_NAMES[r]}</span></div>`).join('')}</div>
+        <div class="inventory" aria-label="Inventário">${(['wood','food','medicine','fuel','garlic','sample','ammo'] as Resource[]).map(r=>{const use=r==='food'||r==='medicine';return`<${use?'button':'div'} ${use?`data-action="use-${r}" aria-label="${r==='food'?'Consumir alimento (F)':'Usar medicamento (R)'}"`:''} title="${RESOURCE_NAMES[r]}">${icon(r)}<strong id="inv-${r}">0</strong><span>${RESOURCE_NAMES[r]}</span></${use?'button':'div'}>`;}).join('')}</div>
         <button class="weapon-card" data-action="swap" aria-label="Alternar arma (Q)"><span id="weapon-icon">${icon('stake')}</span><span><small>EQUIPADO</small><strong id="weapon-name">ESTACA</strong><small id="weapon-detail">SILENCIOSA · CORPO A CORPO</small></span><kbd>Q</kbd></button>
       </footer>
       <div class="game-hints"><span><kbd>W A S D</kbd> mover</span><span><kbd>SHIFT</kbd> correr</span><span><kbd>ESPAÇO</kbd> atacar</span><span><kbd>E</kbd> interagir</span><span><kbd>R</kbd> remédio</span><span id="saved-indicator">SALVO NESTE NAVEGADOR</span></div>
@@ -68,9 +68,10 @@ export class GameRuntime {
     </main>`;
     this.modal=this.root.querySelector('#game-modal')!;
     this.engine=new ex.Engine({canvasElementId:'world-canvas',width:VIEW.w,height:VIEW.h,displayMode:ex.DisplayMode.Fixed,backgroundColor:ex.Color.fromHex('#17231e'),suppressPlayButton:true,suppressConsoleBootMessage:true,antialiasing:true,pixelRatio:1,maxFps:60});
+    this.engine.useCanvas2DFallback();
     const owner=this;
     class SurvivalScene extends ex.Scene {
-      onInitialize(){const display=new ex.Actor({x:0,y:0,anchor:ex.vec(0,0),coordPlane:ex.CoordPlane.Screen});display.graphics.use(new ex.Canvas({width:VIEW.w,height:VIEW.h,cache:false,draw:c=>owner.renderer.draw(c,owner.state)}));this.add(display);}
+      onInitialize(){this.backgroundColor=ex.Color.fromHex('#17231e');const display=new ex.Actor({x:0,y:0,anchor:ex.vec(0,0),coordPlane:ex.CoordPlane.Screen});display.graphics.forceOnScreen=true;display.graphics.use(new ex.Canvas({width:VIEW.w,height:VIEW.h,cache:false,draw:c=>owner.renderer.draw(c,owner.state)}));this.add(display);}
       onPreUpdate(_engine:ex.Engine,delta:number){owner.update(delta/1000);}
     }
     this.engine.add('survival',new SurvivalScene());
@@ -90,7 +91,7 @@ export class GameRuntime {
     window.addEventListener('keyup',e=>this.held.delete(e.code),{signal});
     window.addEventListener('blur',()=>{this.clearInput();if(!this.paused&&!this.state.ending)this.showPause('O jogo foi pausado ao sair da janela.');},{signal});
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&!this.paused&&!this.state.ending)this.showPause('O jogo foi pausado.');},{signal});
-    canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),p=this.renderer.screenToWorld((e.clientX-r.left)/r.width*VIEW.w,(e.clientY-r.top)/r.height*VIEW.h);this.aim=Math.atan2(p.y-this.state.player.y,p.x-this.state.player.x);this.pointerSeen=true;},{signal});
+    canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),fit=getComputedStyle(canvas).objectFit,scale=fit==='contain'?Math.min(r.width/VIEW.w,r.height/VIEW.h):Math.max(r.width/VIEW.w,r.height/VIEW.h),ox=(r.width-VIEW.w*scale)/2,oy=(r.height-VIEW.h*scale)/2,p=this.renderer.screenToWorld((e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale);this.aim=Math.atan2(p.y-this.state.player.y,p.x-this.state.player.x);this.pointerSeen=true;},{signal});
     canvas.addEventListener('pointerdown',e=>{if(e.button===0&&!this.paused){this.attackHeld=true;canvas.focus();void this.audio.start();}},{signal});
     window.addEventListener('pointerup',()=>this.attackHeld=false,{signal});
     canvas.addEventListener('contextmenu',e=>e.preventDefault(),{signal});
@@ -98,16 +99,18 @@ export class GameRuntime {
       const el=(e.target as HTMLElement).closest<HTMLElement>('[data-action]');if(!el)return;
       const a=el.dataset.action;
       if(a==='pause')this.showPause();if(a==='resume')this.resume();if(a==='journal')this.showJournal();if(a==='map')this.showMap();
-      if(a==='sound'){this.audio.setMuted(!this.audio.muted);this.saveSettings();this.updateUI();}
+      if(a==='sound'){this.audio.setMuted(!this.audio.muted);this.saveSettings();if(this.modalType==='pause')this.showPause();this.updateUI();}
       if(a==='fullscreen'){const shell=this.$('.game-shell');if(!document.fullscreenElement)void shell.requestFullscreen().catch(()=>this.toast('Tela cheia não está disponível neste navegador.'));else void document.exitFullscreen();}
       if(a==='swap'&&!this.paused)this.pressed.add('KeyQ');
+      if(a==='use-food'&&!this.paused)this.pressed.add('KeyF');
+      if(a==='use-medicine'&&!this.paused)this.pressed.add('KeyR');
       if(a==='home')this.showWorkshop();
       if(a==='exit'){if(this.modalType!=='intro')this.save();this.dispose();this.onExit();}
       if(a==='begin'){const chosen=this.root.querySelector<HTMLInputElement>('input[name="difficulty"]:checked')?.value as Difficulty;this.state=createGame(chosen||'survival');this.renderer.reset(this.state);this.resume();this.save();this.chapter('LOS ANGELES, 1976','O primeiro dia do resto da sua vida.');}
       if(a==='restart'){this.state=createGame(this.state.difficulty);this.renderer.reset(this.state);this.showIntro();}
       if(a==='listen'){chooseRuth(this.state,'listen');this.handleEvents();}
       if(a==='resist'){chooseRuth(this.state,'resist');this.handleEvents();}
-      if(a==='wait'){if(nearHome(this.state.player)&&!isNight(this.state)&&this.state.hour<17.95){this.state.hour=17.95;this.state.player.x=DOOR.x;this.state.player.y=850;this.renderer.reset(this.state);this.resume();this.toast('O sol já toca os telhados. Prepare-se.');}}
+      if(a==='wait'){if(nearHome(this.state.player)&&!isNight(this.state)&&this.state.hour<17.95){this.state.hour=17.9999;this.state.player.x=DOOR.x;this.state.player.y=850;this.renderer.reset(this.state);this.resume();this.toast('O sol já toca os telhados. Prepare-se.');}}
       const recipe=el.dataset.craft as CraftAction|undefined;if(recipe){craft(this.state,recipe);this.handleEvents();this.showWorkshop();this.updateUI();}
     },{signal});
     this.root.addEventListener('input',e=>{const t=e.target as HTMLInputElement;if(t.id==='volume-setting'){this.audio.setVolume(Number(t.value)/100);void this.audio.start();this.saveSettings();}if(t.id==='motion-setting'){this.renderer.reduceMotion=t.checked;this.saveSettings();}},{signal});
@@ -128,8 +131,11 @@ export class GameRuntime {
       const has=(...keys:string[])=>keys.some(k=>this.held.has(k));const pressed=(k:string)=>this.pressed.has(k);
       const mx=(has('KeyD','ArrowRight')?1:0)-(has('KeyA','ArrowLeft')?1:0)+this.touchMove.x,my=(has('KeyS','ArrowDown')?1:0)-(has('KeyW','ArrowUp')?1:0)+this.touchMove.y;
       if(!this.pointerSeen){const enemy=this.state.enemies.filter(e=>distance(e,this.state.player)<220).sort((a,b)=>distance(a,this.state.player)-distance(b,this.state.player))[0];if(enemy&&this.attackHeld)this.aim=Math.atan2(enemy.y-this.state.player.y,enemy.x-this.state.player.x);else if(Math.hypot(mx,my)>.1)this.aim=Math.atan2(my,mx);}
-      step(this.state,{...EMPTY_INPUT,mx,my,aim:this.aim,sprint:has('ShiftLeft','ShiftRight')||this.touchSprint,attack:this.attackHeld||has('Space'),interact:pressed('KeyE'),swap:pressed('KeyQ'),heal:pressed('KeyR'),eat:pressed('KeyF'),dodge:pressed('AltLeft')},dt);
-      this.pressed.clear();this.handleEvents();this.renderer.update(this.state,Math.min(.05,dt));
+      const frameInput={...EMPTY_INPUT,mx,my,aim:this.aim,sprint:has('ShiftLeft','ShiftRight')||this.touchSprint,attack:this.attackHeld||has('Space'),interact:pressed('KeyE'),swap:pressed('KeyQ'),heal:pressed('KeyR'),eat:pressed('KeyF'),dodge:pressed('AltLeft')};
+      // Fixed-size physics substeps preserve real elapsed time on slower devices.
+      let remaining=Math.min(dt,.25),first=true;
+      while(remaining>0&&!this.paused&&!this.state.ending){const slice=Math.min(.05,remaining);step(this.state,first?frameInput:{...frameInput,interact:false,swap:false,heal:false,eat:false,dodge:false},slice);remaining-=slice;first=false;this.handleEvents();}
+      this.pressed.clear();this.renderer.update(this.state,Math.min(.25,dt));
       this.saveTimer+=dt;if(this.saveTimer>12){this.saveTimer=0;this.save();}
       this.stepTimer+=dt;if(this.state.player.moving&&this.stepTimer>.33){this.stepTimer=0;this.audio.play('step');}
     }
@@ -167,7 +173,7 @@ export class GameRuntime {
       <div class="intro-pillars"><div>${icon('sun')}<strong>Durante o dia</strong><span>Recolha suprimentos e encontre o manual na biblioteca.</span></div><div>${icon('home')}<strong>Antes da noite</strong><span>Reforce a casa. Renove o alho. Abasteça o gerador.</span></div><div>${icon('sample')}<strong>A cada descoberta</strong><span>Pesquise três etapas e encontre Ruth no terceiro dia.</span></div></div>
       <fieldset class="difficulty"><legend>ESCOLHA SUA JORNADA</legend><label><input type="radio" name="difficulty" value="story"><span><strong>História</strong><small>Mais tempo. Menos dano. Espaço para descobrir.</small></span></label><label><input type="radio" name="difficulty" value="survival" checked><span><strong>Sobrevivência</strong><small>Recursos contados. Cada volta para casa importa.</small></span></label></fieldset>
       <div class="intro-controls"><span><kbd>W A S D</kbd> mover</span><span><kbd>MOUSE</kbd> mirar</span><span><kbd>CLICK / ESPAÇO</kbd> atacar</span><span><kbd>E</kbd> interagir</span><span><kbd>Q</kbd> trocar arma</span></div>
-      <div class="modal-actions"><button class="primary" data-action="begin">Começar meu primeiro dia</button><button class="subtle" data-action="exit">Voltar ao site</button></div><p class="modal-footnote">Campanha de aproximadamente 12–18 minutos. Progresso salvo neste navegador. Use fones para ouvir a noite.</p>`,true);
+      <div class="modal-actions"><button class="primary" data-action="begin">Começar meu primeiro dia</button><button class="subtle" data-action="exit">Voltar ao site</button></div><p class="modal-footnote">Campanha de aproximadamente 10–18 minutos. Progresso salvo neste navegador. Use fones para ouvir a noite. No celular, prefira a tela na horizontal.</p>`,true);
   }
   private showPause(message='O mundo pode esperar um instante.'){
     this.showModal('pause',`<span class="tiny-label">DIA ${this.state.day} · ${clockText(this.state.hour)}</span><h1 id="modal-title">Um pouco de silêncio.</h1><p class="modal-lead">${escape(message)}</p><div class="pause-buttons"><button class="primary" data-action="resume">Continuar jornada</button><button data-action="map">Mapa do bairro</button><button data-action="journal">Caderno de Neville</button>${nearHome(this.state.player)?'<button data-action="home">Preparar o abrigo</button>':''}</div>

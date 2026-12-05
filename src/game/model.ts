@@ -70,7 +70,7 @@ function damagePlayer(s:GameState,damage:number):void {
   emit(s,'sound','hurt');particles(s,s.player,'#b75d42',10);
   if(s.player.health<=0)finish(s,'fall');
 }
-export function finish(s:GameState,ending:Ending):void {s.ending=ending;emit(s,'ending',ending);emit(s,'save');}
+export function finish(s:GameState,ending:Ending):void {s.ending=ending;if(ending!=='fall')addDiary(s,'legend');emit(s,'ending',ending);emit(s,'save');}
 export function chooseRuth(s:GameState,choice:'listen'|'resist'):void {
   s.ruthMet=true;addDiary(s,'ruth');
   finish(s,choice==='listen'&&s.research>=3?'understanding':'legend');
@@ -78,7 +78,7 @@ export function chooseRuth(s:GameState,choice:'listen'|'resist'):void {
 export function useFood(s:GameState):boolean {
   if(s.inventory.food<1){emit(s,'toast','Sem alimentos. Procure o mercado.');return false;}
   if(s.player.hunger>=95){emit(s,'toast','Você ainda está alimentado.');return false;}
-  s.inventory.food--;s.player.hunger=clamp(s.player.hunger+45,0,100);s.player.health=clamp(s.player.health+8,0,100);emit(s,'toast','Alimento consumido. Fôlego recuperado.');emit(s,'sound','craft');return true;
+  s.inventory.food--;s.player.hunger=clamp(s.player.hunger+45,0,100);s.player.health=clamp(s.player.health+8,0,100);emit(s,'toast','Alimento consumido. Alimentação e saúde recuperadas.');emit(s,'sound','craft');return true;
 }
 export function useMedicine(s:GameState):boolean {
   if(s.inventory.medicine<1){emit(s,'toast','Sem medicamentos. Procure a clínica.');return false;}
@@ -131,7 +131,7 @@ function interact(s:GameState):void {
 function collect(s:GameState,l:Loot):void {
   if(s.lootTaken.includes(l.id))return;
   s.lootTaken.push(l.id);s.stats.supplies+=l.amount;
-  if(l.kind==='book'){s.book=true;addDiary(s,'library');emit(s,'toast','Manual encontrado. A pesquisa no abrigo está disponível.');}
+  if(l.kind==='book'){s.book=true;addDiary(s,'library');addDiary(s,'microscope');emit(s,'toast','Manual encontrado. A pesquisa no abrigo está disponível.');}
   else{s.inventory[l.kind]+=l.amount;emit(s,'toast',`+${l.amount} ${RESOURCE_NAMES[l.kind]} · ${l.label}`);}
   emit(s,'sound','loot');particles(s,l,'#dfbd76',12,55);emit(s,'save');
 }

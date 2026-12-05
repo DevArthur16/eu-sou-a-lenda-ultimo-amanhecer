@@ -7,7 +7,7 @@ export class Soundscape {
   volume=.35;muted=false;
   async start(){
     if(!this.context){
-      this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.volume;this.master.connect(this.context.destination);
+      this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.muted?0:this.volume;this.master.connect(this.context.destination);
       this.drone=this.context.createOscillator();this.drone.type='sine';this.drone.frequency.value=55;
       this.droneGain=this.context.createGain();this.droneGain.gain.value=.025;this.drone.connect(this.droneGain);this.droneGain.connect(this.master);this.drone.start();
     }
