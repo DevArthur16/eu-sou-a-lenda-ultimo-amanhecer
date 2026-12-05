@@ -1,0 +1,695 @@
+{
+  "project": "Eu Sou a Lenda: Último Amanhecer",
+  "timezone": "America/Manaus",
+  "baseline": "2026-12-05",
+  "schedule_kind": "planned",
+  "notes": [
+    "As horas são estimativas de planejamento, não um registro retroativo de trabalho.",
+    "As etapas de autenticação e publicação dependem de acesso ao GitHub; os horários são condicionais.",
+    "Status devem ser atualizados apenas quando houver evidência de execução.",
+    "Datas do GitHub Projects têm granularidade diária; o Gantt por horas fica nesta documentação."
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Ler integralmente o romance anexado",
+      "phase": "Pesquisa",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "17:15",
+      "end_time": "17:45",
+      "dependencies": [],
+      "status": "pending",
+      "acceptance": [
+        "Ler os 21 capítulos e registrar as quatro partes do PDF de 148 páginas.",
+        "Referenciar páginas do PDF nas notas de adaptação sem redistribuir o livro."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T02",
+      "title": "Definir a adaptação e o escopo da campanha",
+      "phase": "Pesquisa",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "17:45",
+      "end_time": "18:00",
+      "dependencies": [
+        "T01"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Relacionar mecânicas a Neville, à pesquisa, ao abrigo, a Ruth e à inversão do monstro.",
+        "Distinguir alterações de gameplay e acontecimentos do romance."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T03",
+      "title": "Criar cronograma, tarefas e critérios de aceite",
+      "phase": "Planejamento",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "17:15",
+      "end_time": "17:45",
+      "dependencies": [],
+      "status": "pending",
+      "acceptance": [
+        "Entregar JSON, CSV e Gantt com todas as etapas e dependências.",
+        "Separar planejamento, evidências de execução e bloqueios externos."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T04",
+      "title": "Iniciar repositório e política de commits",
+      "phase": "Engenharia",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "17:15",
+      "end_time": "17:25",
+      "dependencies": [],
+      "status": "pending",
+      "acceptance": [
+        "Configurar branch main, .gitignore e identidade de autoria transparente.",
+        "Registrar commits incrementais de etapas efetivamente implementadas."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T05",
+      "title": "Preparar Excalibur, TypeScript e build",
+      "phase": "Engenharia",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "17:25",
+      "end_time": "17:45",
+      "dependencies": [
+        "T04"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Fixar dependências e incluir lockfile reproduzível.",
+        "Disponibilizar comandos dev, typecheck, test e build."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T06",
+      "title": "Definir identidade visual e paleta",
+      "phase": "Arte",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:00",
+      "end_time": "18:10",
+      "dependencies": [
+        "T02"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Estabelecer direção visual coerente com subúrbio abandonado e ameaça noturna.",
+        "Usar apenas arte original desenhada ou assets identificados de itch.io."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T07",
+      "title": "Desenhar cenário, edifícios e vegetação",
+      "phase": "Arte",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:10",
+      "end_time": "18:45",
+      "dependencies": [
+        "T06"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Desenhar ruas, casas, carros, árvores e detalhes de decadência.",
+        "Documentar origem e arquivo-fonte de cada categoria de asset."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T08",
+      "title": "Desenhar personagens, recursos e efeitos",
+      "phase": "Arte",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:10",
+      "end_time": "18:45",
+      "dependencies": [
+        "T06"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Representar Neville, vampiros e personagens necessários à campanha.",
+        "Distinguir recursos e estados de interação visualmente."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T09",
+      "title": "Desenhar capa e ícone do site",
+      "phase": "Arte",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:10",
+      "end_time": "18:35",
+      "dependencies": [
+        "T06"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Entregar ilustração original de abertura e favicon.",
+        "Manter legibilidade dos textos sobre a composição visual."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T10",
+      "title": "Implementar estado de jogo e campanha",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:00",
+      "end_time": "18:20",
+      "dependencies": [
+        "T02",
+        "T05"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Centralizar regras, inventário e progressão em estado consistente.",
+        "Definir estados de menu, jogo, pausa, derrota e conclusão."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T11",
+      "title": "Construir mapa, câmera e colisões",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:20",
+      "end_time": "18:45",
+      "dependencies": [
+        "T10"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Explorar um mapa com marcos reconhecíveis e abrigo localizável.",
+        "Impedir atravessar obstáculos sólidos e sair dos limites."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T12",
+      "title": "Implementar movimento e interação",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:45",
+      "end_time": "19:00",
+      "dependencies": [
+        "T11"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Mover, correr e interagir por controles documentados.",
+        "Respeitar distância de interação e impedir entrada de jogo durante menus."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T13",
+      "title": "Implementar coleta e inventário",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:00",
+      "end_time": "19:20",
+      "dependencies": [
+        "T12"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Coletar recursos com retorno visual e uso posterior.",
+        "Evitar duplicação de loot e recursos negativos."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T14",
+      "title": "Implementar combate e dano",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:00",
+      "end_time": "19:25",
+      "dependencies": [
+        "T12"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Oferecer ataque com alcance, intervalo e retorno visual.",
+        "Aplicar dano, proteção temporária e derrota de maneira consistente."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T15",
+      "title": "Implementar IA e pressão inimiga",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:25",
+      "end_time": "19:50",
+      "dependencies": [
+        "T14"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Inimigos perseguem, atacam e respeitam obstáculos relevantes.",
+        "Controlar população e dificuldade para preservar desempenho e legibilidade."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T16",
+      "title": "Implementar relógio, dia e noite",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:45",
+      "end_time": "19:05",
+      "dependencies": [
+        "T11"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Exibir horário e sinalizar a transição para o anoitecer.",
+        "Alterar iluminação, risco e progressão conforme o período."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T17",
+      "title": "Implementar abrigo, oficina e defesa",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:20",
+      "end_time": "19:50",
+      "dependencies": [
+        "T13",
+        "T16"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Permitir reparar ou reforçar defesas consumindo os recursos corretos.",
+        "Expor o efeito do gerador e da preparação na sobrevivência."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T18",
+      "title": "Implementar pesquisa e diário",
+      "phase": "Narrativa",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:20",
+      "end_time": "19:45",
+      "dependencies": [
+        "T13"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Transformar amostras e investigação em progressão verificável.",
+        "Apresentar registros autorais com relação clara ao romance."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T19",
+      "title": "Implementar Ruth, escolhas e desfechos",
+      "phase": "Narrativa",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:45",
+      "end_time": "20:10",
+      "dependencies": [
+        "T18"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Integrar o encontro narrativo à campanha e à investigação.",
+        "Entregar desfechos coerentes e explicar liberdades da adaptação."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T20",
+      "title": "Integrar arte, animações e atmosfera",
+      "phase": "Jogo",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:50",
+      "end_time": "20:15",
+      "dependencies": [
+        "T07",
+        "T08",
+        "T15",
+        "T16"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Integrar assets ao mapa e distinguir ameaça, abrigo e itens.",
+        "Produzir feedback de movimento, ataque, coleta e mudança de período."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T21",
+      "title": "Criar efeitos sonoros e controles de áudio",
+      "phase": "Interface",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:50",
+      "end_time": "20:10",
+      "dependencies": [
+        "T14"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Produzir sons originais e permitir silenciar a experiência.",
+        "Iniciar áudio somente após interação do usuário."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T22",
+      "title": "Implementar HUD, tutorial e pausa",
+      "phase": "Interface",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "20:10",
+      "end_time": "20:35",
+      "dependencies": [
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Expor saúde, tempo, recursos e objetivo atual com boa legibilidade.",
+        "Explicar controles e permitir pausar ou reiniciar a campanha."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T23",
+      "title": "Implementar salvamento local e retomada",
+      "phase": "Interface",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "20:10",
+      "end_time": "20:30",
+      "dependencies": [
+        "T10",
+        "T19"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Salvar progresso relevante e permitir continuar uma partida válida.",
+        "Tratar dados ausentes, incompatíveis ou corrompidos sem travar o jogo."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T24",
+      "title": "Adaptar controles de toque e acessibilidade",
+      "phase": "Interface",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "20:35",
+      "end_time": "20:55",
+      "dependencies": [
+        "T22"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Entregar controles de toque ou informar limites reais de suporte.",
+        "Permitir navegação dos menus por teclado, contraste e redução de efeitos."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T25",
+      "title": "Construir site de apresentação e acesso ao jogo",
+      "phase": "Site",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "18:45",
+      "end_time": "19:30",
+      "dependencies": [
+        "T05",
+        "T09"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Apresentar proposta, controles, créditos e relação com o livro.",
+        "Abrir o jogo no navegador e adaptar layout para telas menores."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T26",
+      "title": "Integrar cronograma e documentação ao site",
+      "phase": "Site",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "19:30",
+      "end_time": "19:50",
+      "dependencies": [
+        "T03",
+        "T25"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Disponibilizar cronograma e arquivos de documentação acessíveis.",
+        "Mostrar estado real das etapas e links remotos apenas quando existentes."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T27",
+      "title": "Escrever testes de regras e progressão",
+      "phase": "Qualidade",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "20:30",
+      "end_time": "21:00",
+      "dependencies": [
+        "T13",
+        "T14",
+        "T16",
+        "T17",
+        "T19",
+        "T23"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Verificar invariantes de recursos, ciclo, vitória, derrota e persistência.",
+        "Incluir casos de borda que possam comprometer a campanha."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T28",
+      "title": "Validar jogo no navegador e responsividade",
+      "phase": "Qualidade",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "20:55",
+      "end_time": "21:20",
+      "dependencies": [
+        "T20",
+        "T21",
+        "T24",
+        "T25"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Jogar os fluxos disponíveis, conferir console e inspecionar a tela.",
+        "Verificar inicialização, controles, pausa, reinício e layout estreito."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T29",
+      "title": "Corrigir falhas e equilibrar a campanha",
+      "phase": "Qualidade",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "21:20",
+      "end_time": "21:45",
+      "dependencies": [
+        "T27",
+        "T28"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Resolver falhas observadas em navegação, combate e progressão.",
+        "Confirmar que a campanha é compreensível, alcançável e reiniciável."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T30",
+      "title": "Consolidar documentação e evidências",
+      "phase": "Entrega",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "21:45",
+      "end_time": "22:00",
+      "dependencies": [
+        "T29"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Documentar execução, arquitetura, comandos, assets e limitações.",
+        "Atualizar status das tarefas somente com evidências verificadas."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T31",
+      "title": "Executar build final e empacotar entrega",
+      "phase": "Entrega",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:00",
+      "end_time": "22:15",
+      "dependencies": [
+        "T30"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Executar typecheck, testes e build finais do mesmo código entregue.",
+        "Gerar pacote utilizável sem incluir PDF, credenciais ou dependências temporárias."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T32",
+      "title": "Conferir commits e rastreabilidade",
+      "phase": "Entrega",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:15",
+      "end_time": "22:25",
+      "dependencies": [
+        "T31"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Revisar histórico real e associar etapas às alterações.",
+        "Preservar autoria e datas reais sem recriar evolução fictícia."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T33",
+      "title": "Autenticar GitHub e publicar o repositório",
+      "phase": "Publicação",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:25",
+      "end_time": "22:35",
+      "dependencies": [
+        "T32"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Validar conta, proprietário e nome do repositório.",
+        "Enviar commits sem sobrescrever trabalho remoto; depende de autenticação disponível."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T34",
+      "title": "Publicar e verificar GitHub Pages",
+      "phase": "Publicação",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:35",
+      "end_time": "22:50",
+      "dependencies": [
+        "T33"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Habilitar Pages com GitHub Actions e executar workflow.",
+        "Confirmar deploy bem-sucedido e acesso pelo endereço real do site."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T35",
+      "title": "Criar GitHub Projects e popular tarefas",
+      "phase": "Publicação",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:35",
+      "end_time": "22:55",
+      "dependencies": [
+        "T03",
+        "T33"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Criar ou reutilizar projeto com issues, datas, status e dependências descritas.",
+        "Vincular o projeto ao repositório e preservar itens existentes."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T36",
+      "title": "Configurar Roadmap e conferir Gantt",
+      "phase": "Publicação",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "22:55",
+      "end_time": "23:05",
+      "dependencies": [
+        "T35"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Selecionar layout Roadmap e campos Start date e Target date.",
+        "Conferir cronograma por datas; manter Gantt por horas na documentação."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "T37",
+      "title": "Entregar links, código e instruções",
+      "phase": "Entrega",
+      "start_date": "2026-12-05",
+      "target_date": "2026-12-05",
+      "start_time": "23:05",
+      "end_time": "23:15",
+      "dependencies": [
+        "T34",
+        "T36"
+      ],
+      "status": "pending",
+      "acceptance": [
+        "Fornecer jogo, site, repositório e projeto quando realmente disponíveis.",
+        "Informar separadamente qualquer etapa ainda bloqueada e como retomá-la."
+      ],
+      "evidence": []
+    }
+  ]
+}
